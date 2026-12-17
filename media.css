@@ -1,0 +1,47 @@
+@keyframes descend{from{clip-path:inset(0 80px 80px round 22px)}to{clip-path:inset(0 round 25px)}}
+#island.media:not(.open):not(.listening){width:358px;height:116px;border-radius:25px;animation:descend .29s cubic-bezier(.18,.83,.26,1) backwards;background:radial-gradient(ellipse at 2% 120%,#1b3934,transparent 55%),#09090b}
+#island.media.retract:not(.open):not(.listening){animation:descend .18s ease-in reverse both}
+.media #mini:hover{background:transparent}.media #mini{width:196px;height:34px;display:flex;margin:auto}
+#island:not(.media) #player,#island.peeking #player{display:none}
+#peek{display:flex;gap:7px;margin:4px 12px 0;height:65px}
+#peek button{flex:1;min-width:0;flex-direction:column;gap:3px;background:#ffffff10;font-size:12px}
+#peek button:hover{background:#ffffff24}
+#peek svg{color:var(--mint);width:16px;height:16px}
+#peek small{font-size:10px;color:#c5c6cd;max-width:94px;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+#player{margin:0 15px;animation:rise .25s .05s backwards}
+#transport{height:49px;display:flex;align-items:center;gap:8px}
+#art{width:38px;height:38px;display:grid;place-items:center;background:linear-gradient(135deg,#84f5ca,#408993);color:#0d231d;border-radius:13px}
+#art.video{background:linear-gradient(135deg,#ffbc94,#fc647b);color:#47132a}
+#art svg{width:23px;height:23px}
+#art.turn svg{animation:spin 5s linear infinite}
+#details{min-width:0;flex:1}
+#titleLine,#mediaSource{max-width:100%;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left}
+#titleLine{font-weight:600;font-size:13px;margin-bottom:3px}
+#mediaSource{font-size:11px;color:var(--mint);padding:2px 0;border-radius:4px}
+#mediaSource:disabled{cursor:default;background:none}
+#controls{display:flex;align-items:center;gap:3px}
+#controls button{width:32px;height:34px;position:relative}
+#controls svg{fill:currentColor;width:16px;height:16px}
+#controls #playMedia{width:36px;height:36px;border-radius:50%;background:#f9fafb;color:#0b1110}
+#controls #playMedia:hover{background:var(--mint);transform:scale(1.06)}
+#controls .seeking svg{width:23px;height:23px;fill:none;stroke-width:1.4}
+.seeking:after{content:'10';position:absolute;font-size:8px;font-weight:600}
+#timeline{display:flex;gap:8px;align-items:center;color:#b1b7ba;font-size:10px;font-variant-numeric:tabular-nums;margin-top:5px}
+#trackBar{height:4px;flex:1;background:#ffffff20;overflow:hidden;border-radius:8px}
+#trackBar i{display:block;height:100%;border-radius:8px;background:var(--mint);transition:width .4s}
+#mediaStatus{color:#b9c8c5;font-size:11px;text-align:center;margin-top:5px;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+#demoMedia{display:block;margin:12px auto;padding:12px 20px;background:#111123aa}
+@media(prefers-reduced-motion:reduce){#art.turn svg,#island.media,#player{animation:none!important}}
+#island #hello,#island #verse{position:absolute;inset:0;background:#000;color:#fff;display:flex;justify-content:center;align-items:center}
+#island #hello{font:italic 23px "Snell Roundhand","Apple Chancery",cursive;pointer-events:none;z-index:2}
+#island #verse{justify-content:flex-start;font-weight:600;font-size:12px;white-space:nowrap;padding:0 13px;min-width:100%}
+#island #verse:before{content:'♫';color:#ffbf61;margin-right:9px}
+#island:not(.running):not(.soon) #mini.singing>:not(#verse){visibility:hidden}
+#island #hello[hidden],#island #verse[hidden],#island.running #verse,#island.soon #verse{display:none}
+#island #lyrics{position:absolute;right:13px;top:8px;z-index:5;color:var(--mint);font-size:10px;padding:4px 6px;background:#ffffff12}
+#player #art:not(.video){position:relative;flex-shrink:0;background:repeating-radial-gradient(#111 0 1px,#33343b 1.5px 2px);border-radius:50%;box-shadow:0 0 0 1px #ffffff36;transition:width .23s,border-radius .23s}
+#player #art:not(.video) svg{background:linear-gradient(145deg,#ffd087,#ee7455);border-radius:50%;width:18px;height:18px}
+#player #art.cassette:not(.video){width:60px;border-radius:7px;background:linear-gradient(#f4ac57 0 25%,#362d2b 25% 78%,#151416 78%);gap:12px;display:flex;justify-content:center;padding-top:3px}
+#player #art.cassette svg{display:none}
+#art.cassette:before,#art.cassette:after{content:'';width:11px;height:11px;border-radius:50%;border:1px solid #eee;background:repeating-conic-gradient(#ddd 0 15deg,#433f39 15deg 60deg)}
+#art.cassette.turn:before,#art.cassette.turn:after{animation:spin 3s linear infinite}

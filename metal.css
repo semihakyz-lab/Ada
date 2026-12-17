@@ -1,0 +1,68 @@
+#nearTitle,#nearValue,#arrival.caseOnly :is(.arrivalTitle,#miniLevels){display:none}
+#arrival.caseOnly :is(#nearTitle,#nearValue){display:block}
+#nearTitle{flex:1;text-align:left;margin-left:14px;font-weight:600}
+#nearValue{font-size:22px;color:var(--mint);font-variant-numeric:tabular-nums}
+#caseWatch{padding:10px 15px;border-radius:16px;background:#ffffff12;margin-left:10px}
+#caseWatch[aria-pressed=true]{background:#69ffca24;color:var(--mint)}
+#caseStatus{font-size:11px;color:#e5edf9;margin-top:8px}
+#sound #meters{height:175px}
+#themes #sample{height:84px}
+#themes > .row{height:43px}
+#themes .heading{height:31px}
+#themes #model{height:36px}
+[data-metal="Gümüş"]{--alloy:#e5e4ff;--mid:#c6c9da;--rim:#9194ae;--tone:#14121e;--light:#faffff}
+[data-metal="Bakır"]{--alloy:#ffb48d;--mid:#ef9066;--rim:#a44930;--tone:#2d0e08;--light:#ffe7cc}
+[data-metal="Altın"]{--alloy:#ffdc95;--mid:#edb657;--rim:#9c6023;--tone:#2b1708;--light:#fff6cf}
+[data-metal="Çelik"]{--alloy:#738c9d;--mid:#344358;--rim:#121829;--tone:white;--light:#c9f5ff}
+body[data-metal]:not([data-metal=""]) #island.open:after,body[data-metal]:not([data-metal=""]) #disc{
+ background:
+ radial-gradient(ellipse 40% 30% at var(--shine-x,30%) var(--shine-y,0%),var(--cursor-halo,#ffffff28),transparent),
+ radial-gradient(ellipse 85% 60% at 12% -28%,var(--alloy),transparent 74%),
+ radial-gradient(ellipse 65% 40% at 96% 116%,var(--rim),transparent 77%),
+ linear-gradient(172deg,#282733ab,#181621cf 43%,#10111ce8 70%,#23232dcc);
+ box-shadow:inset 0 1px 2px #fff9,inset 0 4px 6px #0005,inset 1px -1px 2px var(--rim),inset 0 -6px 11px #0006
+}
+body[data-metal]:not([data-metal=""]) #disc{background-color:#161620}
+body[data-metal]:not([data-metal=""]) :is(#island.open header nav,#panel nav,#island.open .meter,#island.open #toolbox button,#island.open .card:not(.photo),#island.open #sample,#hub){
+ background:radial-gradient(ellipse at var(--shine-x,18%) -60%,var(--cursor-alloy,var(--alloy)),transparent 56%),linear-gradient(174deg,#74829266,#141723aa 45%,#0e101acc 67%,#45435288);
+ box-shadow:inset 0 1px 1px #fff9,inset 0 -1px 1px var(--rim),inset 0 -4px 7px #0007,0 2px 6px #07051142;
+ -webkit-backdrop-filter:none;backdrop-filter:none
+}
+body[data-metal]:not([data-metal=""]) :is(#panel nav,#island.open header nav){border-radius:30px;background-color:#181720}
+body[data-metal]:not([data-metal=""]) #island.open :is(.extra button,.powerRow button,#toolbox button,.meter,.card,.find,#fast button){-webkit-backdrop-filter:none;backdrop-filter:none}
+body[data-metal]:not([data-metal=""]) #island.open :is(header nav button.active,.filter.active,.primary,#shapes button.active,#shine.active,#pull.active,#material button.active,#settings button.active,#start,#caseWatch[aria-pressed=true],#picker button:hover),
+body[data-metal]:not([data-metal=""]) #panel nav button.active,
+body #island.open #themes #finishes button[data-metal]{
+ color:var(--tone)!important;text-shadow:0 1px 1px #fff2!important;font-weight:550;border-radius:30px;
+ background:
+ radial-gradient(ellipse 7% 70% at 6% 45%,transparent 60%,#fff9 70%,transparent 84%),
+ radial-gradient(ellipse 7% 70% at 94% 55%,transparent 54%,#fffa 67%,transparent 82%),
+ radial-gradient(ellipse 42% 40% at var(--shine-x,30%) 0%,var(--cursor-gloss,white),transparent 88%),
+ radial-gradient(ellipse 65% 28% at 53% 106%,var(--light),transparent 90%),
+ linear-gradient(178deg,var(--light),var(--mid) 13%,var(--alloy) 26%,var(--alloy) 46%,var(--rim) 54%,var(--alloy) 62%,var(--mid) 81%,var(--rim) 90%,var(--light))!important;
+ box-shadow:inset 0 1px 2px white,inset 0 0 0 1px #fffd,inset 2px -2px 3px #ffc9aeab,inset -3px 1px 3px #c7eeffbc,0 3px 5px #05051073!important
+}
+#themes #finishes button{min-width:84px}
+#themes #finishes button.active{outline:2px solid white;outline-offset:2px}
+body[data-metal]:not([data-metal=""]) #island.open :is(header nav button.active,.primary) svg{color:inherit}
+body[data-metal]:not([data-metal=""]) #hub{background-color:#191a23}
+body[data-metal]:not([data-metal=""]) #island.open header nav button{padding-inline:12px}
+body[data-metal]:not([data-metal=""]) #island.open #sample,body[data-metal]:not([data-metal=""]) #island.open .meter{position:relative}
+body[data-metal]:not([data-metal=""]) #island.open :is(#sample,.meter)::before,body[data-metal]:not([data-metal=""]) #disc::before{
+ content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;padding:1.5px;
+ background:conic-gradient(from 25deg at var(--rim-x,var(--shine-x,50%)) 48%,#aaddff,var(--light) 7%,transparent 17%,var(--alloy) 23%,#aaffff 26%,transparent 30%,#fee1c0 36%,#fff9 45%,transparent 55%,#e0a8ff 70%,#c2faff 72%,transparent 79%,var(--light) 91%,#aaddff);
+ -webkit-mask:linear-gradient(white,white) content-box,linear-gradient(white,white);-webkit-mask-composite:xor;mask-composite:exclude
+}
+#caseWatch{vertical-align:middle}
+#sound #refresh{margin-top:0;vertical-align:middle}
+
+/* Keep the bevel stationary. All moving reflections use 20% opacity. */
+body[data-metal]:not([data-metal=""]) #island {
+ --cursor-halo:#ffffff08;
+ --cursor-gloss:#ffffff33;
+ --rim-x:50%;
+}
+body[data-metal="Gümüş"] #island{--cursor-alloy:#e5e4ff33}
+body[data-metal="Bakır"] #island{--cursor-alloy:#ffb48d33}
+body[data-metal="Altın"] #island{--cursor-alloy:#ffdc9533}
+body[data-metal="Çelik"] #island{--cursor-alloy:#738c9d33}

@@ -1,0 +1,83 @@
+<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Ada · Pencere yerleşimlerini dene</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0f1117;color:#f7f8fc;font:14px -apple-system,BlinkMacSystemFont,"DejaVu Sans",sans-serif;user-select:none}
+main{margin:auto;max-width:1160px;padding:26px}header,footer,nav,.top,.dots,.tile{display:flex;align-items:center;gap:10px}
+header{justify-content:space-between;margin-bottom:20px}b{font-size:18px}small{color:#a8a9b2}button{font:inherit;font-size:13px;background:#24262f;color:white;border:0;border-radius:12px;padding:11px 14px;cursor:pointer;transition:.2s}
+button:hover,button.sel{background:#73f1c32c;color:#95ffe1}button:active{transform:scale(.94)}
+#desk{height:min(66vh,660px);min-height:340px;position:relative;overflow:hidden;border-radius:24px;background:radial-gradient(ellipse at 20% 100%,#4484b7,transparent 71%),radial-gradient(ellipse at 80% 110%,#ffa87c,transparent 60%),linear-gradient(136deg,#150e35,#63499a 58%,#e37697)}
+#bar{background:#050609f7;backdrop-filter:blur(15px);position:absolute;top:7px;left:50%;transform:translateX(-50%);padding:6px;display:flex;z-index:8;border-radius:22px;box-shadow:0 12px 32px #1d0f3b42;max-width:98%}
+.tile{flex-direction:column;gap:6px;font-size:11px;width:68px;padding:9px 0;white-space:nowrap}
+.zone{width:38px;height:24px;position:relative;border:1px solid #ffffff61;border-radius:5px;overflow:hidden}
+.zone i{position:absolute;background:#bbbcc6;border-radius:3px}
+.tile.sel i,.tile:hover i{background:#76f3c8}
+.win{position:absolute;background:#171821ed;border-radius:15px;box-shadow:0 12px 30px #0b052c52;overflow:hidden;transition:all .38s cubic-bezier(.18,.89,.35,1.09)}
+.top{background:#ffffff0b;height:40px;padding:0 14px;cursor:grab;touch-action:none;font-size:12px;font-weight:600;white-space:nowrap}
+.dots{gap:5px;margin-right:8px}.dots i{width:10px;height:10px;background:#ff665a;border-radius:50%}.dots i:nth-child(2){background:#ffbe43}.dots i:nth-child(3){background:#31cd5c}
+.inner{padding:24px;overflow:hidden;min-width:150px}
+.inner strong{display:block;font-size:clamp(14px,2vw,25px);margin-bottom:15px;letter-spacing:-.5px}
+.inner div{padding:13px 0;border-bottom:1px solid #ffffff13;color:#dddde6;font-size:13px}
+.inner span{display:inline-block;font-size:11px;letter-spacing:1.8px;color:var(--t);margin-bottom:12px}
+#ghost{position:absolute;background:#96f9dc44;border:2px solid #9ffde2;border-radius:17px;box-shadow:inset 0 0 24px #7af4da33;backdrop-filter:blur(8px);z-index:6;pointer-events:none;transition:all .18s}
+footer{margin-top:15px;flex-wrap:wrap}input{accent-color:#7cecca;max-width:100px}#info{color:#b8b9c4;line-height:1.6}label{display:flex;align-items:center;gap:8px;margin-left:auto}
+@media(max-width:720px){main{padding:10px}.tile{width:10vw;font-size:9px}.zone{width:80%}.inner{padding:10px}.top{font-size:10px;padding:0 7px}.dots{display:none}header{flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<main><header><b>Ada <small> / Yerleşim denemesi</small></b><small>Örnek masaüstü · Mac’indeki pencereler değişmez</small></header>
+<div id="desk"><div id="bar"></div><div id="ghost" hidden></div></div>
+<footer><button id="pair">Akıllı eşleştir</button><button id="three">Üç sütun</button><button id="asym">⅔ + ⅓</button><button id="undo">↶ Geri al</button><button id="reset">Sıfırla</button><label>Boşluk <input id="gap" type="range" min="0" max="16" value="8"><output id="num">8</output></label></footer>
+<p id="info">Pencereyi başlık çubuğundan tutup üstteki bir simgeye bırak. Yerleşimi görmek için simgenin üzerinde bekleyebilirsin.</p></main>
+<script>
+const $=id=>document.getElementById(id),desk=$('desk'),bar=$('bar'),ghost=$('ghost')
+let windows=[],recent=[0,1,2],active=null,prev=null,selected=-1
+const names=['Sol ½','Sağ ½','Tam','Odak','Sol ⅔','Sağ ⅔','Sol ⅓','Orta','Sağ ⅓']
+const items=[['Notlar','FİKİRLER','Bir gün İzmir’de','#ffcf6c','○  Sabah vapuru','○  Kemeraltı sokakları','●  Gün batımı'],['Dosyalar','PROJE','Seyahat','#82c8ff','▣  Fotoğraflar','▣  Taslaklar','▣  Kayıtlar'],['Müzik','ŞİMDİ ÇALIYOR','Kıyıda Bir Akşam','#ff93b6','▸  Akşamüstü','02   Son vapur','03   Deniz kokusu']]
+function zone(i,w=desk.clientWidth,h=desk.clientHeight-85,g=Number($('gap').value),top=85){
+ let [start,parts,span]=[[0,2,1],[1,2,1],[0,1,1],[0,1,1],[0,3,2],[1,3,2],[0,3,1],[1,3,1],[2,3,1]][i]
+ let step=(w-g)/parts
+ return i===3?[g+.15*(w-2*g),top+g+.085*(h-2*g),.7*(w-2*g),.83*(h-2*g)]:[g+start*step,top+g,step*span-g,h-2*g]
+}
+function set(el,rect){['left','top','width','height'].forEach((k,i)=>el.style[k]=rect[i]+'px')}
+function save(){prev=windows.map(w=>[w.offsetLeft,w.offsetTop,w.offsetWidth,w.offsetHeight])}
+function raise(i){recent=[i,...recent.filter(x=>x!==i)];recent.forEach((n,j)=>windows[n].style.zIndex=4-j)}
+function preview(i){
+ selected=i;ghost.hidden=i<0
+ if(i>=0)set(ghost,zone(i))
+ Array.from(bar.children).forEach((b,n)=>b.classList.toggle('sel',n===i))
+}
+function apply(zones){save();zones.forEach((z,i)=>set(windows[recent[i]],zone(z)));preview(-1)}
+names.forEach((name,i)=>{
+ let b=document.createElement('button');b.className='tile';b.innerHTML='<span class="zone"><i></i></span>'+name
+ set(b.querySelector('i'),zone(i,36,22,0,0))
+ b.onmouseenter=()=>preview(i);b.onmouseleave=()=>{if(!active)preview(-1)}
+ b.onclick=()=>apply([i]);bar.append(b)
+})
+items.forEach(([name,tag,title,color,...lines],i)=>{
+ let w=document.createElement('section');w.className='win';w.style.setProperty('--t',color)
+ w.innerHTML='<div class="top"><span class="dots"><i></i><i></i><i></i></span>'+name+'</div><div class="inner"><span>'+tag+'</span><strong>'+title+'</strong>'+lines.map(t=>'<div>'+t+'</div>').join('')+'</div>'
+ w.onpointerdown=()=>raise(i)
+ const handle=w.firstChild
+ handle.onpointerdown=e=>{
+  save();handle.setPointerCapture(e.pointerId);w.style.transition='none'
+  active={x:e.clientX-w.offsetLeft,y:e.clientY-w.offsetTop}
+ }
+ handle.onpointermove=e=>{
+  if(!active)return
+  w.style.left=Math.min(desk.clientWidth-80,Math.max(0,e.clientX-active.x))+'px'
+  w.style.top=Math.min(desk.clientHeight-40,Math.max(0,e.clientY-active.y))+'px'
+  let t=document.elementFromPoint(e.clientX,e.clientY)?.closest('.tile')
+  preview(Array.from(bar.children).indexOf(t))
+ }
+ handle.onpointerup=handle.onpointercancel=()=>{
+  if(!active)return
+  w.style.transition=''
+  if(selected>=0)set(w,zone(selected))
+  active=null;preview(-1)
+ }
+ windows.push(w);desk.append(w)
+})
+function reset(){let w=desk.clientWidth,h=desk.clientHeight-85;windows.forEach((el,i)=>set(el,[w*[.05,.48,.28][i],85+h*[.13,.06,.35][i],w*.46,h*.60]));raise(0);prev=null}
+$('pair').onclick=()=>apply([0,1]);$('three').onclick=()=>apply([6,7,8]);$('asym').onclick=()=>apply([4,8])
+$('undo').onclick=()=>{if(prev){let old=prev;save();windows.forEach((el,i)=>set(el,old[i]))}}
+$('gap').oninput=e=>{$('num').textContent=e.target.value}
+$('reset').onclick=window.onresize=reset;reset()
+</script></html>

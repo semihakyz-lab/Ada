@@ -1,0 +1,277 @@
+#if !APP_STORE
+import SwiftUI
+import ApplicationServices
+
+private struct ManagedWindow {
+    let element: AXUIElement
+    let appID: String
+    func value(_ key: String) -> CFTypeRef? {
+        var out: CFTypeRef?
+        guard AXUIElementCopyAttributeValue(element,key as CFString,&out) == .success else { return nil }
+        return out
+    }
+    var frame: CGRect? {
+        guard let a=value(kAXPositionAttribute), let b=value(kAXSizeAttribute),
+              CFGetTypeID(a)==AXValueGetTypeID(),CFGetTypeID(b)==AXValueGetTypeID() else {return nil}
+        var p=CGPoint.zero, s=CGSize.zero
+        guard AXValueGetValue(a as! AXValue,.cgPoint,&p), AXValueGetValue(b as! AXValue,.cgSize,&s) else {return nil}
+        return CGRect(origin:p,size:s)
+    }
+    var usable:Bool {
+        guard (value(kAXMinimizedAttribute) as? Bool) != true,
+              (value("AXFullScreen") as? Bool) != true else { return false }
+        var writable=DarwinBoolean(false)
+        return AXUIElementIsAttributeSettable(element,kAXSizeAttribute as CFString,&writable) == .success && writable.boolValue
+    }
+    func set(_ rect:CGRect) {
+        var p=rect.origin, size=rect.size
+        guard let xy=AXValueCreate(.cgPoint,&p),let wh=AXValueCreate(.cgSize,&size) else { return }
+        AXUIElementSetAttributeValue(element,kAXSizeAttribute as CFString,wh)
+        AXUIElementSetAttributeValue(element,kAXPositionAttribute as CFString,xy)
+    }
+}
+
+private struct SavedPlacement: Codable {
+    var app: String
+    var ordinal: Int
+    var normalized: CGRect
+}
+private struct SnapBar: View {
+    var selected: SnapZone?
+    var body: some View {
+        HStack(spacing:0) {
+            ForEach(SnapZone.allCases,id:\.self) { zone in
+                VStack(spacing:6) {
+                    let r=zone.frame(in:CGRect(x:0,y:0,width:39,height:25),gap:0)
+                    ZStack(alignment:.topLeading) {
+                        RoundedRectangle(cornerRadius:4).stroke(Color.white.opacity(0.35),lineWidth:1)
+                        RoundedRectangle(cornerRadius:3).fill(selected == zone ? Color.mint : Color.white.opacity(0.5))
+                            .frame(width:r.width,height:r.height).offset(x:r.minX,y:r.minY)
+                    }.frame(width:39,height:25)
+                    Text(zone.rawValue).font(.system(size:11,weight:.medium))
+                }.frame(width:70,height:66)
+                .background(selected == zone ? Color.mint.opacity(0.19) : Color.clear)
+                .cornerRadius(13)
+            }
+        }.foregroundColor(.white).padding(8).background(Color.black.opacity(0.94)).cornerRadius(22)
+    }
+}
+
+final class WindowTilingManager: ObservableObject {
+    @Published var enabled = UserDefaults.standard.bool(forKey:"snap.enabled") {
+        didSet { UserDefaults.standard.set(enabled,forKey:"snap.enabled"); if !enabled { endDrag();clock?.invalidate();clock=nil } else {start()} }
+    }
+    @Published var gap:Double = (UserDefaults.standard.object(forKey:"snap.gap") as? Double) ?? 8 {
+        didSet { UserDefaults.standard.set(gap,forKey:"snap.gap") }
+    }
+    @Published private(set) var status = ""
+    @Published private(set) var names:[String]=[]
+    var canSnap:()->Bool = {true}
+    private var presets:[String:[SavedPlacement]]=[:]
+    private var recent:[ManagedWindow]=[]
+    private var previous:[(ManagedWindow,CGRect)]=[]
+    private var drag:(ManagedWindow,CGPoint,CGRect)?
+    private var active:SnapZone?
+    private var mouseDown=false
+    private var motion:Timer?
+    private var clock:Timer?
+    private var lastPoll:TimeInterval=0
+    private let bar=WindowTilingManager.overlay()
+    private let ghost=WindowTilingManager.overlay()
+    var screenProvider:()->NSScreen? = {NSScreen.screens.first}
+    var anchorProvider:()->CGRect? = {nil}
+    private var screen:NSScreen? { screenProvider() }
+    private var work:CGRect { screen?.visibleFrame ?? .zero }
+
+    init() {
+        if let data=UserDefaults.standard.data(forKey:"snap.presets"),
+           let decoded=try? JSONDecoder().decode([String:[SavedPlacement]].self,from:data) {
+            presets=decoded; names=decoded.keys.sorted()
+        }
+        let frosted=NSVisualEffectView()
+        frosted.material = .hudWindow; frosted.blendingMode = .behindWindow; frosted.state = .active
+        frosted.wantsLayer=true; frosted.layer?.borderWidth=2
+        frosted.layer?.borderColor=NSColor.systemMint.cgColor
+        frosted.layer?.cornerRadius=15; frosted.layer?.masksToBounds=true
+        ghost.contentView=frosted;ghost.alphaValue=0.49
+        bar.level=NSWindow.Level(rawValue: NSWindow.Level.popUpMenu.rawValue+3)
+    }
+    private static func overlay()->NSPanel {
+        let panel=NSPanel(contentRect:.zero,styleMask:[.borderless,.nonactivatingPanel],backing:.buffered,defer:false)
+        panel.ignoresMouseEvents=true; panel.isOpaque=false;panel.backgroundColor = .clear
+        panel.hasShadow=false;panel.hidesOnDeactivate=false;panel.level = .floating
+        panel.collectionBehavior=[.canJoinAllSpaces,.fullScreenAuxiliary,.stationary]
+        return panel
+    }
+    func start() {
+        guard enabled,clock==nil else {return}
+        let timer=Timer(timeInterval:0.055,repeats:true){[weak self] _ in self?.poll()}
+        timer.tolerance=0.012;RunLoop.main.add(timer,forMode:.common);clock=timer
+    }
+    deinit { clock?.invalidate();motion?.invalidate() }
+    func requestPermission() {
+        if AXIsProcessTrusted(){status="Pencere erişimi açık.";return}
+        guard Consent.ask("Pencere yerleşimi için erişim","Ada açık pencerelerin konumunu ve boyutunu okuyup değiştirir. macOS Erişilebilirlik izni bu işlemler için gereklidir.") else{return}
+        let opts=["AXTrustedCheckOptionPrompt":true] as CFDictionary
+        status=AXIsProcessTrustedWithOptions(opts) ? "Pencere erişimi açık." : "Sistem Ayarları’ndan Ada’ya Erişilebilirlik izni ver."
+    }
+    private func windows(_ app:NSRunningApplication,focused:Bool)->[ManagedWindow] {
+        guard app.processIdentifier != getpid(), app.activationPolicy == .regular, !app.isHidden,
+              let bid=app.bundleIdentifier else {return []}
+        let ax=AXUIElementCreateApplication(app.processIdentifier)
+        AXUIElementSetMessagingTimeout(ax,0.09)
+        var value:CFTypeRef?
+        let key=focused ? kAXFocusedWindowAttribute : kAXWindowsAttribute
+        guard AXUIElementCopyAttributeValue(ax,key as CFString,&value) == .success,let value=value else {return []}
+        let list:[AXUIElement]
+        if focused {
+            guard CFGetTypeID(value)==AXUIElementGetTypeID() else {return []}
+            list=[value as! AXUIElement]
+        } else { list=(value as? [AXUIElement]) ?? [] }
+        return list.compactMap { element in
+            AXUIElementSetMessagingTimeout(element,0.09)
+            let win=ManagedWindow(element:element,appID:bid)
+            return win.usable ? win : nil
+        }
+    }
+    private func focused()->ManagedWindow? {
+        guard let app=NSWorkspace.shared.frontmostApplication,let w=windows(app,focused:true).first else {return nil}
+        recent.removeAll{CFEqual($0.element,w.element)};recent.insert(w,at:0)
+        recent=Array(recent.prefix(12));return w
+    }
+    private func candidates()->[ManagedWindow] {
+        _=focused()
+        var list=recent.filter{$0.usable && $0.frame != nil}
+        for app in NSWorkspace.shared.runningApplications {
+            for w in windows(app,focused:false) where !list.contains(where:{CFEqual($0.element,w.element)}) {list.append(w)}
+        }
+        return list.filter{w in w.frame.map{flip($0).intersects(work)} ?? false}
+    }
+    // AX uses top-left coordinates, AppKit uses bottom-left.
+    private func flip(_ rect:CGRect)->CGRect {
+        CGRect(x:rect.minX,y:(NSScreen.screens.first?.frame.maxY ?? 0)-rect.maxY,width:rect.width,height:rect.height)
+    }
+    private func poll() {
+        guard enabled else {return}
+        // Passive pointer movement must never present a permission dialog.
+        guard AXIsProcessTrusted(),canSnap() else { if mouseDown {endDrag()};return }
+        let point=NSEvent.mouseLocation, pressed=NSEvent.pressedMouseButtons & 1 != 0
+        let time=ProcessInfo.processInfo.systemUptime
+        if !pressed {
+            if let (win,_,original)=drag,let zone=active, bar.isVisible {
+                apply([(win,flip(zone.frame(in:work,gap:gap)))],original:[(win,original)])
+            }
+            if mouseDown {endDrag()}
+            if time-lastPoll>0.8 {lastPoll=time;_=focused()}
+            return
+        }
+        guard enabled else {return}
+        if !mouseDown {
+            mouseDown=true
+            guard let win=focused(),let f=win.frame else {return}
+            let title=flip(f)
+            if title.insetBy(dx:-4,dy:-4).contains(point) && title.maxY-point.y<=64 { drag=(win,point,f) }
+            return
+        }
+        guard let (win,start,initial)=drag else {return}
+        let anchor=anchorProvider()
+        let x=max(work.minX,min((anchor?.midX ?? work.midX)-323,work.maxX-646))
+        let y=min(work.maxY,anchor?.maxY ?? work.maxY)-82
+        let area=CGRect(x:x,y:y,width:646,height:82)
+        guard area.insetBy(dx:-10,dy:-42).contains(point) else {hideOverlay();return}
+        if !bar.isVisible {
+            guard hypot(point.x-start.x,point.y-start.y)>9,let frame=win.frame,
+                  hypot(frame.minX-initial.minX,frame.minY-initial.minY)>3,
+                  abs(frame.width-initial.width)<3,abs(frame.height-initial.height)<3 else {return}
+            bar.contentView=NSHostingView(rootView:SnapBar(selected:nil))
+            bar.setFrame(area,display:true);bar.orderFrontRegardless()
+        }
+        let index=Int(floor((point.x-area.minX-8)/70))
+        let zone:SnapZone? = SnapZone.allCases.indices.contains(index) && point.y>=area.minY ? SnapZone.allCases[index] : nil
+        if active != zone {
+            active=zone
+            (bar.contentView as? NSHostingView<SnapBar>)?.rootView=SnapBar(selected:zone)
+            guard let zone=zone else {ghost.orderOut(nil);return}
+            ghost.setFrame(zone.frame(in:work,gap:gap),display:true);ghost.orderFrontRegardless()
+            if UserDefaults.standard.bool(forKey:"adaHaptics") {
+                NSHapticFeedbackManager.defaultPerformer.perform(.alignment,performanceTime:.now)
+            }
+        }
+    }
+    private func hideOverlay(){active=nil;bar.orderOut(nil);ghost.orderOut(nil)}
+    private func endDrag(){hideOverlay();drag=nil;mouseDown=false}
+    func arrange(_ zones:[SnapZone]) {
+        guard AXIsProcessTrusted() else {requestPermission();return}
+        let wins=candidates()
+        guard wins.count>=zones.count else {status="Bu düzen için yeterli pencere yok.";return}
+        apply(zip(wins,zones).map{($0.0,flip($0.1.frame(in:work,gap:gap)))})
+    }
+    private func apply(_ targets:[(ManagedWindow,CGRect)],original:[(ManagedWindow,CGRect)]?=nil) {
+        motion?.invalidate()
+        let starts=targets.compactMap{w,t in w.frame.map{(w,$0,t)}}
+        guard !starts.isEmpty else {status="Pencere bulunamadı.";return}
+        previous=original ?? starts.map{($0.0,$0.1)}
+        status="Düzen uygulandı. Geri alabilirsin."
+        let start=ProcessInfo.processInfo.systemUptime
+        let reduced=NSWorkspace.shared.accessibilityDisplayShouldReduceMotion
+        let timer=Timer(timeInterval:1/45.0,repeats:true){ timer in
+            let t=reduced ? 1 : min(1,(ProcessInfo.processInfo.systemUptime-start)/0.32)
+            let k=t>=1 ? 1 : 1-exp(-7*t)*(cos(6*t)+sin(6*t))
+            for (w,a,b) in starts {
+                let r=CGRect(x:a.minX+(b.minX-a.minX)*k,y:a.minY+(b.minY-a.minY)*k,
+                             width:a.width+(b.width-a.width)*k,height:a.height+(b.height-a.height)*k)
+                w.set(t>=1 ? b : r.integral)
+            }
+            if t>=1 {timer.invalidate()}
+        }
+        motion=timer;RunLoop.main.add(timer,forMode:.common)
+    }
+    func undo(){
+        guard !previous.isEmpty else {status="Geri alınacak düzen yok.";return}
+        apply(previous)
+    }
+    private func persist(){
+        UserDefaults.standard.set(try? JSONEncoder().encode(presets),forKey:"snap.presets")
+        names=presets.keys.sorted()
+    }
+    func save(_ name:String){
+        guard AXIsProcessTrusted() else {requestPermission();return}
+        let label=name.trimmingCharacters(in:.whitespacesAndNewlines)
+        guard !label.isEmpty,!work.isEmpty else {status="Düzene bir ad ver.";return}
+        guard presets[label]==nil else {status="Bu ad kullanılıyor.";return}
+        var counts=[String:Int]()
+        let saved=candidates().compactMap{ w -> SavedPlacement? in
+            guard let f=w.frame else {return nil}
+            let r=flip(f).intersection(work)
+            guard !r.isEmpty else {return nil}
+            let i=counts[w.appID,default:0];counts[w.appID]=i+1
+            return SavedPlacement(app:w.appID,ordinal:i,normalized:CGRect(x:(r.minX-work.minX)/work.width,
+                y:(r.minY-work.minY)/work.height,width:r.width/work.width,height:r.height/work.height))
+        }
+        guard !saved.isEmpty else {status="Kaydedilecek pencere yok.";return}
+        presets[label]=saved;persist();status="Düzen kaydedildi."
+    }
+    func remove(_ name:String){presets.removeValue(forKey:name);persist()}
+    func restore(_ name:String){
+        guard AXIsProcessTrusted() else {requestPermission();return}
+        let apps=Dictionary(grouping:candidates(),by:{$0.appID})
+        let targets=(presets[name] ?? []).compactMap{ item -> (ManagedWindow,CGRect)? in
+            guard let wins=apps[item.app],wins.indices.contains(item.ordinal) else{return nil}
+            let n=item.normalized
+            return (wins[item.ordinal],flip(CGRect(x:work.minX+n.minX*work.width,y:work.minY+n.minY*work.height,
+                                          width:n.width*work.width,height:n.height*work.height)))
+        }
+        apply(targets)
+    }
+}
+
+#else
+import AppKit
+final class WindowTilingManager:ObservableObject {
+ var screenProvider:()->NSScreen?={nil}
+ var anchorProvider:()->CGRect?={nil}
+ var canSnap:()->Bool={false}
+ func start(){}
+ func undo(){}
+}
+#endif

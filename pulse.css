@@ -1,0 +1,78 @@
+/* The frame stays anchored. WebKit reveals the surface and content separately. */
+@keyframes expandSurface{
+ 0%{clip-path:inset(0 calc((100% - 198px)/2) calc(100% - 36px) round 18px)}
+ 56%{clip-path:inset(0 1px 7% round 28px)}
+ 78%{clip-path:inset(0 0 0 round 27px)}
+ 90%{clip-path:inset(0 1px 1.2% round 26px)}
+ 100%{clip-path:inset(0 round 26px)}
+}
+@keyframes settleSurface{
+ from{clip-path:inset(0 round 26px)}
+ to{clip-path:inset(0 calc((100% - 198px)/2) calc(100% - 36px) round 18px)}
+}
+@keyframes detailIn{from{opacity:0;transform:translateY(-7px) scale(.96);filter:blur(3px)}to{opacity:1;transform:none;filter:none}}
+@keyframes equalize{from{transform:scaleY(.2)}to{transform:scaleY(1)}}
+@keyframes tickIn{from{transform:scale(.55);opacity:0}65%{transform:scale(1.08)}to{transform:none;opacity:1}}
+body.swiftSurface #island:is(.pulse,.media,.listening):not(.open),body.demo #island:is(.pulse,.media,.listening):not(.open){background:#000!important;box-shadow:none!important}
+#island.media:not(.open):not(.listening){width:408px;height:148px;border-radius:28px;animation:expandSurface .46s cubic-bezier(.22,.77,.27,1) both}
+#island.media.retract:not(.open):not(.listening){animation:settleSurface .23s cubic-bezier(.5,0,.75,.45) both}
+#island.media.retract #player,#island.media.retract #peek{opacity:0;transition:opacity .13s}
+#island.media #peek{height:86px;gap:8px;margin:5px 14px}
+#island.media #peek button{border-radius:17px;gap:5px;animation:detailIn .32s .08s backwards}
+#island.media #peek button:nth-child(2){animation-delay:.12s}
+#island.media #peek button:nth-child(3){animation-delay:.16s}
+#island.media #player{margin:0 20px;animation:none}
+#player #transport{height:73px;gap:14px}
+#player #art{width:60px;height:60px;animation:tickIn .4s .05s backwards}
+#player #art:not(.video){background:linear-gradient(128deg,#ffffff09 12%,#ffffff3a 30%,transparent 43%,#0006 55%,#fff2 75%,#fff0 90%),repeating-radial-gradient(#0d0e11 0 1px,#303137 1.4px 2px)}
+#player #art:not(.video) svg{width:28px;height:28px;background:var(--label);color:#19181a}
+#player #art.withCover:not(.cassette) svg{background:var(--cover) center/cover;color:transparent}
+#player #art.cassette:not(.video){height:46px;width:74px;gap:18px}
+#player #details,#player #controls,#player #timeline,#player #mediaStatus{animation:detailIn .32s .11s backwards}
+#player #titleLine{font-size:15px;letter-spacing:-.24px;line-height:19px;margin-bottom:4px}
+#player #mediaSource{color:#a8a9b2;font-size:12px}
+#player #controls{gap:4px;animation-delay:.145s}
+#player #controls #playMedia{width:39px;height:39px}
+#player #controls button:hover{background:#ffffff1c}
+#player #controls #playMedia:hover{background:var(--mint)}
+#player #timeline{height:21px;margin-top:4px;gap:11px;color:#b8b9c1;animation-delay:.17s}
+#player #trackBar,#waveform{height:19px;background:none}
+#waveform{display:flex;gap:1.6px;align-items:center;--progress:0%;background:linear-gradient(to right,var(--label) var(--progress),#42434a var(--progress));-webkit-background-clip:text}
+#waveform i{flex:1;background:#46464a;border-radius:2px}
+#player #trackBar{position:relative;border-radius:0}
+#player #played{position:absolute;inset:0 auto 0 0;mix-blend-mode:color-dodge;background:var(--label);opacity:.8;border-radius:0;transition:width .5s linear}
+#eq{display:flex;align-items:center;gap:2px;height:15px;position:absolute;top:13px;left:24px}
+#eq i{height:14px;width:2.5px;border-radius:2px;background:var(--label);transform:scaleY(.22)}
+.playing #eq i{animation:equalize .43s ease-in-out infinite alternate}
+.playing #eq i:nth-child(2){animation-duration:.28s}
+.playing #eq i:nth-child(3){animation-delay:-.31s}
+.playing #eq i:nth-child(4){animation-duration:.36s}
+.playing #eq i:nth-child(5){animation-delay:-.23s;animation-duration:.51s}
+#island #lyrics{top:10px;right:18px;color:#ddd;background:#ffffff12;padding:4px 9px}
+#island.pulse:not(.open):not(.media):not(.listening){width:344px;height:54px;border-radius:26px;animation:expandSurface .39s cubic-bezier(.22,.77,.27,1) both}
+#island.pulse.shortPulse:not(.open):not(.media):not(.listening){width:284px}
+#island.pulse.returnPulse:not(.open):not(.media):not(.listening){animation:settleSurface .21s ease-in both}
+#island.pulse :is(#mini,#weather,#meetingPill){display:none}
+#pulseCard{width:100%;height:100%;gap:12px;padding:0 16px;color:white;animation:detailIn .27s .085s backwards;text-align:left}
+#pulseCard[hidden]{display:none}
+#pulseIcon,#pulseEnd{color:var(--mint);display:grid;place-items:center;flex-shrink:0}
+#pulseIcon{height:32px;width:32px;border-radius:50%;background:rgba(var(--tint),.14);animation:tickIn .31s .085s backwards}
+#pulseEnd{font-size:13px;font-weight:600;min-width:25px;height:25px;border-radius:13px;background:#ffffff12}
+#pulseLabel{flex:1;min-width:0}
+#pulseLabel>*{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#pulseLabel strong{font-size:13px;font-weight:600;letter-spacing:-.1px}
+#pulseLabel small{margin-top:2px;font-size:11px;color:#a7a7ae}
+#pulseCard[data-kind=timer]{--mint:#ffbd64;--tint:255,189,100}
+#island.returnPulse #pulseCard{opacity:0;transition:opacity .12s}
+#island.listening:not(.open) #arrival>*{animation:detailIn .32s .09s backwards}
+#island.listening:not(.open) #miniLevels{animation-delay:.17s}
+#island:not(.open):not(.media):not(.pulse):not(.listening) #mini{animation:detailIn .18s backwards}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#island:is(.media,.listening,.pulse,.open) #hello{display:none}
+#player #played{display:none}
+#player #waveform{background:none}
+#player #waveform i{background:linear-gradient(to right,var(--label) var(--fill,0%),#444449 var(--fill,0%))}
+#player #art.cassette:not(.video){background:linear-gradient(#f8d38e,#eca35d 25%,#3a332e 26%,#141210 80%,#40342a 81%,#322921);box-shadow:inset 0 0 0 1px #ffffff24}
+#player #art.cassette:before,#player #art.cassette:after{border:3px double #e9dac8;width:10px;height:10px}
+#player #art.cassette{position:relative}
+#player #art.cassette:active{transform:scale(.92)}

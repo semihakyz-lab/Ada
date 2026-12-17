@@ -1,0 +1,122 @@
+<!doctype html><html lang="tr"><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Ada · Çember</title>
+<style>
+*{box-sizing:border-box;user-select:none;-webkit-user-select:none}
+body{margin:0;overflow:hidden;color:white;font:13px -apple-system,BlinkMacSystemFont,"DejaVu Sans",sans-serif}
+body.demo{background:radial-gradient(ellipse at 24% 18%,#aeafff,transparent 50%),radial-gradient(ellipse at 80% 80%,#f69488,transparent 55%),linear-gradient(134deg,#243688,#482777 60%,#dc8a91);height:100vh}
+#panel{width:392px;height:446px;position:absolute;transform-origin:196px 196px;--ease:cubic-bezier(.18,.9,.25,1)}
+.demo #panel{top:50%;left:50%;transform:translate(-50%,-50%)}
+button{font:inherit;color:inherit;border:0;cursor:pointer;padding:0;background:none;outline:0}
+#disc{position:absolute;inset:18px auto auto 18px;border-radius:50%;height:356px;width:356px;background:linear-gradient(145deg,#242430fa,#07070dfc);box-shadow:inset 0 1px 1px #ffffff44,0 8px 17px #05041552;animation:grow .34s var(--ease)}
+#slots{position:absolute;inset:0}
+.slot{position:absolute;inset:0;width:100%;height:100%;background:linear-gradient(140deg,#ffffff10,#ffffff06);transition:background-color .18s,transform .23s var(--ease);animation:appear .32s var(--ease) backwards;animation-delay:var(--delay)}
+.slot:hover,.slot:focus-visible{background-color:var(--bg);transform:scale(1.018)}
+.slot:hover .symbol,.slot:focus-visible .symbol{transform:translateY(-2px) scale(1.13)}
+.item{position:absolute;width:96px;transform:translate(-50%,-50%);display:grid;justify-items:center;gap:7px}
+.symbol{color:var(--accent);transition:transform .28s var(--ease);height:29px;display:grid;place-items:center;font-size:20px;font-weight:650}
+.symbol svg{width:24px;height:24px}.symbol img{height:31px;width:47px;object-fit:cover;border-radius:7px}
+.label{font-size:12px;max-width:94px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+#hub{position:absolute;left:101px;top:101px;width:154px;height:154px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:16px;border-radius:50%;background:radial-gradient(ellipse at top,#272732,#101016 78%);box-shadow:inset 0 1px 1px #ffffff24,0 6px 20px #0006}
+#hub:focus-visible{outline:2px solid #eee}#hub svg{color:var(--accent);height:23px}
+#title{font-weight:600;font-size:15px;line-height:19px;letter-spacing:-.3px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow-wrap:anywhere;max-width:116px}
+#hint{font-size:10px;color:#b6b5c2}#hub>span{max-width:100%}
+nav{position:absolute;top:387px;left:50%;transform:translateX(-50%);background:#101017f7;box-shadow:0 5px 14px #10102240,inset 0 1px 1px #ffffff33;padding:5px;border-radius:25px;display:flex;gap:2px}
+nav button{border-radius:20px;display:flex;align-items:center;gap:6px;padding:9px 9px;white-space:nowrap;font-size:12px;color:#cac9d7;transition:.19s}
+nav button:hover,nav button:focus-visible{background:#ffffff16;color:white}
+nav button.active{background:#eef0f6;color:#18181e;font-weight:600}
+nav svg{width:15px;height:15px}
+#panel.leaving{animation:leave .13s ease-in both;pointer-events:none}
+@keyframes grow{from{transform:scale(.52);opacity:0}72%{transform:scale(1.016)}}
+@keyframes appear{from{opacity:0;transform:rotate(-13deg) scale(.72)}}
+@keyframes leave{to{opacity:0;scale:.9}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<div id="panel" hidden><div id="disc"><div id="slots"></div><button id="hub" aria-label="Kapat"><span id="glyph"></span><span id="title"></span><span id="hint"></span></button></div><nav aria-label="Menüler"></nav></div>
+<script>
+const icons=ICONS_HERE,bridge=window.webkit?.messageHandlers?.wheel
+const $=id=>document.getElementById(id),panel=$('panel'),slots=$('slots'),nav=document.querySelector('nav')
+const palette=['#8ef0ca','#93baff','#ce9bff','#ff9eaa','#ffcf76','#7be0f2']
+let state={},timer,choices=[],current=-1
+const pages=[['Renk','palette'],['Pano','layers'],['Araçlar','grip'],['Kısayol','command']]
+function send(action,value=''){
+ if(panel.classList.contains('leaving'))return
+ const msg={action,value:String(value),session:state.session}
+ if(action==='tab'){if(bridge)bridge.postMessage(msg);else showWheel({...state,page:value});return}
+ panel.classList.add('leaving')
+ timer=setTimeout(()=>{if(bridge)bridge.postMessage(msg);else showWheel(state)},matchMedia('(prefers-reduced-motion: reduce)').matches?0:130)
+}
+function clearWheel(){
+ clearTimeout(timer);panel.hidden=true;panel.classList.remove('leaving');slots.replaceChildren();nav.replaceChildren();state={};choices=[];current=-1;$('title').textContent=''
+}
+function point(radius,angle){return [178+radius*Math.sin(angle),178-radius*Math.cos(angle)].join(' ')}
+function sector(a,w){
+ let b=a-w/2,c=a+w/2
+ return 'path("M '+point(171,b+.009)+' A 171 171 0 0 1 '+point(171,c-.009)+' L '+point(83,c-.018)+' A 83 83 0 0 0 '+point(83,b+.018)+' Z")'
+}
+function focusSlot(i){
+ current=i
+ const page=state.page,item=choices[i]
+ $('title').textContent=item?item[0]:['Renk seçici',state.disabled||(choices.length?'Son '+choices.length+' kopya':'Pano boş'),'Araçlar','Kısayollar'][page]
+ $('glyph').innerHTML=icons[item?.[1]||pages[page][1]]
+ $('hub').style.setProperty('--accent',palette[i<0?page:i])
+ $('hint').textContent=item?['Rengi seç','Kopyala','Çalıştır','Çalıştır'][page]:'Esc · Kapat'
+}
+function showWheel(input){
+ clearWheel();state=input
+ document.body.dataset.metal=['Gümüş','Bakır','Altın','Çelik'].includes(state.mode)?state.mode:'' 
+ const p=state.page
+ choices=[
+ [['HEX','palette','HEX','#'],['RGB','palette','RGB','RGB'],['CMYK','palette','CMYK','◒'],['HSL','palette','HSL','◐'],['SwiftUI','palette','SwiftUI','{ }']],
+ state.disabled?[]:state.clips.slice(0,5).map(x=>[x.label,({image:'image',color:'palette',file:'folder',link:'link',pdf:'file-text'})[x.kind]||'type',x.id,null,x.image]),
+ [[state.store?'Görsel aç':'Alan çek','scan','shot'],['Metni al','scan-text','ocr'],['Uyanık tut','coffee','coffee'],['Ayarlar','settings-2','settings'],...state.store?[]:[['İkiye böl','columns-2','pair'],['Geri al','undo-2','undo']]],
+ state.quick.slice(0,4).map(s=>[s,'command',s])
+ ][p]
+ const n=choices.length,w=Math.PI*2/Math.max(2,n)
+ choices.forEach(([label,icon,value,symbol,img],i)=>{
+  const a=n===2?w*i+Math.PI/2:w*i,b=document.createElement('button')
+  b.className='slot';b.style.setProperty('--accent',palette[i]);b.style.setProperty('--bg',palette[i]+'38')
+  b.style.setProperty('--delay',i*23+'ms')
+  b.style.clipPath=n===1?'circle(171px at center)':n===2?(i?'inset(7px 180px 7px 7px round 171px 0 0 171px)':'inset(7px 7px 7px 180px round 0 171px 171px 0)'):sector(a,w)
+  const item=document.createElement('span');item.className='item'
+  item.style.left=178+126*Math.sin(a)+'px';item.style.top=178-126*Math.cos(a)+'px'
+  const pic=document.createElement('span');pic.className='symbol';pic.setAttribute('aria-hidden','true')
+  if(img){let im=new Image();im.src='data:image/png;base64,'+img;pic.append(im)}
+  else if(p===0 && i>=1 && i<=3){
+   const colors=[[],['#ff655f','#6af08e','#6897ff'],['#4adcfb','#fa54b6','#ffe878','#15161b']][i]
+   if(colors){
+     pic.style.display='flex';pic.style.alignItems='center'
+     for(const color of colors){const dot=document.createElement('i');dot.style.cssText='border-radius:50%;width:15px;height:15px;box-shadow:0 0 0 1px #ffffff50;margin:0 -2px;background:'+color;pic.append(dot)}
+   }else pic.style.cssText='margin:3px;width:23px;height:23px;border-radius:50%;background:conic-gradient(#ff7887,#ffe275,#56f4ab,#71beff,#c899ff,#ff7887);-webkit-mask:radial-gradient(transparent 40%,black 45%)'
+  }
+  else if(symbol)pic.textContent=symbol
+  else pic.innerHTML=icons[icon]
+  const name=document.createElement('span');name.className='label';name.textContent=label
+  item.append(pic,name);b.append(item);slots.append(b)
+  b.onmouseenter=b.onfocus=()=>focusSlot(i);b.onmouseleave=b.onblur=()=>focusSlot(-1)
+  b.onclick=()=>send('choose',value)
+ })
+ pages.forEach(([name,icon],i)=>{
+  if(i===3&&(state.store||!state.hasQuick&&!state.quick.length))return
+  const b=document.createElement('button');b.innerHTML=icons[icon];b.append(name);b.className=i===p?'active':''
+  b.onclick=()=>{if(i!==p)send('tab',i)};nav.append(b)
+ })
+ focusSlot(-1);panel.hidden=false
+}
+$('hub').onclick=()=>send('close')
+document.addEventListener('click',e=>{if(!e.target.closest('button,nav')&&!panel.hidden)send('close')})
+document.onkeydown=e=>{
+ if(panel.hidden||e.metaKey||e.ctrlKey||e.altKey)return
+ if(e.key==='Escape')send('close')
+ else if(/^[1-6]$/.test(e.key))slots.children[Number(e.key)-1]?.click()
+ else if(e.key.startsWith('Arrow')&&choices.length){
+   e.preventDefault();const delta=['ArrowLeft','ArrowUp'].includes(e.key)?-1:1
+   slots.children[current<0?(delta>0?0:choices.length-1):(current+delta+choices.length)%choices.length].focus()
+ }
+}
+if(bridge)bridge.postMessage({action:'ready'})
+else {
+ document.body.classList.add('demo')
+ showWheel({page:0,clips:['#7CE5BF','Sunum.pdf','Toplantı notu','Tasarım','apple.com'].map((label,i)=>({label,kind:['color','pdf','text','file','link'][i],id:String(i)})),quick:['Çalışma','WebP çevir','Okuma']})
+}
+</script></html>

@@ -1,0 +1,99 @@
+<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ada • Eğlence modu</title>
+<style>
+*{box-sizing:border-box}body{margin:0;overflow:hidden;color:#f5f7ff;font:14px -apple-system,BlinkMacSystemFont,system-ui,sans-serif;background:#112745;user-select:none}
+main{height:100dvh;background:radial-gradient(ellipse at 8% 110%,#75bfcb,transparent 58%),radial-gradient(ellipse at 95% 110%,#df926c,transparent 44%),linear-gradient(142deg,#283456,#334b7e 42%,#987fb3);transition:filter .4s}
+canvas{position:absolute;inset:0;pointer-events:none}
+aside{position:fixed;top:14px;left:50%;transform:translateX(-50%);display:flex;gap:20px;align-items:center;justify-content:center;background:#040509;border-radius:24px;padding:10px 18px;z-index:4;font-weight:600;font-variant-numeric:tabular-nums}
+aside small{color:#82e4d7}aside svg{width:22px;fill:#dbedff}
+article{position:absolute;left:50%;top:48%;width:min(410px,90vw);background:linear-gradient(125deg,#22314cf2,#13192ded);box-shadow:0 26px 75px #08172e44,inset 0 1px #ffffff30;border-radius:18px;transform:translate(-50%,-50%);backdrop-filter:blur(24px)}
+header{height:48px;display:grid;place-items:center;cursor:grab;touch-action:none;font-size:12px;color:#c4cede;position:relative;border-bottom:1px solid #ffffff12}
+header:active{cursor:grabbing}header:before{content:'';position:absolute;left:16px;height:10px;width:10px;background:#ff605d;box-shadow:17px 0 #ffbd44,34px 0 #00ca4e;border-radius:50%}
+section{padding:20px 23px 22px}h1{font-size:21px;letter-spacing:-.55px;margin:0}label{display:flex;align-items:center;justify-content:space-between;margin-bottom:17px;font-weight:550}
+input{appearance:none;width:36px;height:21px;border-radius:24px;background:#6a7384;cursor:pointer;margin:0}input:checked{background:#51d5b3}input:after{content:'';display:block;width:17px;height:17px;background:white;border-radius:50%;margin:2px;transition:transform .18s}input:checked:after{transform:translateX(15px)}
+select{font:inherit;background:#394765;color:white;border:0;padding:7px 10px;border-radius:9px;cursor:pointer;max-width:65%}p{color:#d6dff3;line-height:1.6;font-size:13px;margin:16px 0 0;border-top:1px solid #ffffff18;padding-top:14px}
+footer{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);font-size:12px;background:#11213eaa;border-radius:22px;padding:10px 16px;white-space:nowrap;max-width:96vw}
+</style>
+<main></main><aside><svg viewBox="0 0 24 16"><path d="M6 15a5.5 5.5 0 0 1-.3-11A7 7 0 0 1 19 5a5 5 0 1 1 0 10Z"/></svg><span>−3°</span><span id="clock"></span></aside>
+<article><header>Ada · Önizleme</header><section>
+<label><h1>Eğlence modu</h1><input type="checkbox" checked id="enabled" aria-label="Eğlence modu"></label>
+<label>Ekran efekti<select id="mode"><option>Güncel hava</option><option>Güneş</option><option>Yıldızlı gece</option><option>Parçalı bulut</option><option>Bulut</option><option>Sis</option><option>Rüzgâr</option><option>Çisenti</option><option>Yağmur</option><option>Kar</option><option>Donan yağmur</option><option>Dolu</option><option>Fırtına</option></select></label>
+<label>Yoğunluk<select id="level"><option>Hafif</option><option selected>Orta</option><option>Yoğun</option></select></label>
+<p>Karları temizlemek için imleci pencerenin üst kenarında gezdir. Tümünü dökmek için başlık çubuğunu tutup sağa sola salla.</p></section></article>
+<canvas></canvas><footer>Örnek hava · Kar, −3 °C　/　Ada 3.2</footer>
+<script>
+const $=s=>document.querySelector(s),c=$('canvas'),ctx=c.getContext('2d'),win=$('article'),bar=$('header'),mode=$('#mode'),enabled=$('#enabled')
+let w,h,mx=-500,my=-500,ox=mx,oy=my,move=0,last=0,drag=null,oldX=0,dir=0,turns=0,changed=0,pile=[],ps=[],dust=[],cap=0
+const rand=Math.random,pi=Math.PI
+function init(){
+ w=innerWidth;h=innerHeight;let d=Math.min(2,devicePixelRatio)
+ c.width=w*d;c.height=h*d;c.style.width=w+'px';c.style.height=h+'px';ctx.setTransform(d,0,0,d,0,0)
+ ps=Array.from({length:Math.min(480,(1+$('#level').selectedIndex)*w*h/5500)},()=>({x:rand()*w,y:rand()*h,r:rand()*2+1,vx:0,vy:0,seed:rand()*6}))
+ pile=Array.from({length:Math.ceil(win.offsetWidth/5)},(_,i)=>mode.selectedIndex===0||mode.selectedIndex===9?6+Math.sin(i*.28)*2:0)
+ dust=[];cap=0
+}
+onresize=init;mode.onchange=$('#level').onchange=enabled.onchange=init;init()
+function flake(x,y){dust.push({x,y,vx:rand()*200-100,vy:-50-rand()*110,t:.66})}
+function clean(i){if(pile[i]>1){let r=win.getBoundingClientRect();flake(r.left+i*5,r.top-pile[i])}pile[i]=0}
+bar.onpointerdown=e=>{bar.setPointerCapture(e.pointerId);let r=win.getBoundingClientRect();drag=[e.clientX-r.left-r.width/2,e.clientY-r.top-r.height/2];oldX=e.clientX;turns=dir=0}
+bar.onlostpointercapture=()=>drag=null
+onpointermove=e=>{
+ let t=performance.now();ox=mx;oy=my;mx=e.clientX;my=e.clientY;move=1
+ if(cap>1){for(let i=0;i<6;i++)flake(ox,oy);cap=0}
+ if(drag){
+ let x=Math.max(70,Math.min(w-70,mx-drag[0])),y=Math.max(win.offsetHeight/2+6,Math.min(h-35,my-drag[1]))
+ win.style.left=x+'px';win.style.top=y+'px'
+ if(Math.abs(mx-oldX)>32){
+ let sign=Math.sign(mx-oldX)
+ if(t-changed>520)turns=0;else if(dir&&sign!==dir)turns++
+ oldX=mx;dir=sign;changed=t
+ if(turns>=2){pile.forEach((_,i)=>clean(i));turns=0}
+ }
+ }else{
+ let r=win.getBoundingClientRect()
+ if(Math.abs(my-r.top)<26)for(let i=0;i<pile.length;i++)if(Math.abs(r.left+i*5-mx)<28)clean(i)
+ }
+}
+function dot(x,y,r,col){ctx.beginPath();ctx.fillStyle=col;ctx.arc(x,y,r,0,2*pi);ctx.fill()}
+function haze(x,y,r,col){let g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,col);g.addColorStop(1,'transparent');dot(x,y,r,g)}
+function render(ms){
+ let dt=Math.min(.045,(ms-last)*.001);last=ms
+ ctx.clearRect(0,0,w,h);requestAnimationFrame(render)
+ if(!enabled.checked)return
+ let t=ms/1000,k=mode.selectedIndex||9,r=win.getBoundingClientRect(),wet=k>=7,frozen=[9,10,11].includes(k),v=[0,0,0,0,0,0,0,240,580,66,440,380,750][k],wind=k===6?170:k===12?125:18
+ move*=Math.exp(-5*dt)
+ if([1,2,3].includes(k)){haze(w*.79,60,180,k===2?'#bbbaff88':'#ffce7ccc');dot(w*.79,60,21,k===2?'#e8f2ff':'#ffdb87')}
+ if(k>2)for(let i=0;i<6;i++){
+ let x=(i*(w+360)/6+t*(i+8))%(w+360)-180,y=k===5?i*h/6:10+28*Math.sin(i*6.8)
+ ctx.save();ctx.translate(x,y);ctx.scale(1.8,.8);ctx.globalAlpha=(k===3?.36:.64)*(1-move*Math.max(0,1-Math.hypot(mx-x,my-y)/220))
+ for(let j=0;j<7;j++)haze((j-3)*27,24+Math.sin(j*3+i)*14,56+(j%3)*10,k===12?'#43506baf':'#f2f9ffac')
+ ctx.restore()
+ }
+ if(k===12)haze(w*.3,20,300,'rgba(190,205,255,'+Math.pow(Math.max(0,Math.cos(t)),27)*.6+')')
+ for(let p of ps){
+ let dx=p.x-mx,dy=p.y-my,d=Math.max(1,Math.hypot(dx,dy)),push=Math.max(0,1-d/108)*move*dt*2800
+ p.vx=(p.vx+push*dx/d)*Math.exp(-dt*3.8);p.vy=(p.vy+push*dy/d)*Math.exp(-dt*3.8)
+ let sy=p.y
+ p.x+=dt*(wind+p.vx+Math.sin(t+p.seed)*14);p.y+=dt*(p.vy+v*(.63+p.r*.2)+(wet?0:Math.sin(t+p.seed)*6))
+ let i=Math.floor((p.x-r.left)/5),top=r.top-pile[i]
+ if(wet&&i>1&&i<pile.length-2&&sy<=top&&p.y>=top){
+ for(let j=Math.max(2,i-7);j<Math.min(i+8,pile.length-2);j++)pile[j]=Math.min(frozen?12:5,pile[j]+(1-Math.abs(i-j)/8)*(frozen?2.5:.52))
+ if(k===11)flake(p.x,top);p.y=h+20
+ }
+ if(p.x>w+12)p.x=-10;if(p.x< -12)p.x=w+10
+ if(p.y>h+10||p.y< -45){p.y=-4;p.x=rand()*w;p.vy=0}
+ if(wet&&!frozen||k===6||k===5){
+ ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(p.x-(wet?3:36),p.y-(wet?14:0));ctx.strokeStyle=wet?'#ace5ff99':'#ffffff42';ctx.stroke()
+ }else{ctx.globalAlpha=wet?.7:.33+Math.sin(t+p.seed)*.22;dot(p.x,p.y,p.r*.83,k===1?'#ffd880':'white');ctx.globalAlpha=1}
+ }
+ if(wet){
+ ctx.beginPath();ctx.moveTo(r.left+10,r.top)
+ for(let i=2;i<pile.length-2;i++){pile[i]=Math.max(0,pile[i]-dt*(frozen?.012:.1));ctx.lineTo(r.left+i*5,r.top-pile[i]*(frozen?1:.85+.15*Math.sin(i*.3+2*t)))}
+ ctx.lineTo(r.right-10,r.top);ctx.closePath();ctx.fillStyle=frozen?'#f0f8ff':'#55cfffbc';ctx.fill()
+ }
+ if(k===9&&move<.04&&!drag){cap=Math.min(6,cap+dt*1.8);ctx.fillStyle='white';ctx.beginPath();ctx.ellipse(mx+2,my-2,cap*1.6,cap*.6,0,0,pi*2);ctx.fill()}
+ dust=dust.filter(f=>{f.t-=dt;f.x+=dt*f.vx;f.vy+=dt*700;f.y+=dt*f.vy;dot(f.x,f.y,1.9,'#fff');return f.t>0})
+}
+function clock(){$('#clock').textContent=new Date().toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'})}
+clock();setInterval(clock,10000);requestAnimationFrame(render)
+</script></html>

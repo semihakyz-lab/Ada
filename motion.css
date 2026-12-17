@@ -1,0 +1,72 @@
+@keyframes unfold{from{clip-path:inset(0 35% 91% round 24px);opacity:.6}to{clip-path:inset(0 round 30px)}}
+@keyframes rise{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes beat{0%,100%{transform:scale(1)}45%{transform:scale(.94)}}
+@keyframes flipIn{from{opacity:.3;transform:translateY(-4px)}}
+@keyframes wave{50%{transform:skew(-11deg) scaleY(.52)}}
+@keyframes join{from{clip-path:inset(0 141px 28px 141px round 18px)}to{clip-path:inset(0 round 32px)}}
+@keyframes fillBar{from{transform:scaleX(0)}}
+@keyframes charge{from{stroke-dashoffset:100}}
+@keyframes ping{from{box-shadow:0 0 0 0 #73f1c355}to{box-shadow:0 0 0 11px #73f1c300}}
+@keyframes spin{to{transform:rotate(360deg)}}
+#island.open{animation:unfold .34s cubic-bezier(.18,.8,.25,1)}
+#island:not(.open):not(.listening){animation:beat .23s}
+#island.folding{animation:unfold .18s reverse both}
+.page:not([hidden]),#toast:not([hidden]),#empty:not([hidden]),.message{animation:rise .23s both}
+.card,.blank{animation:rise .26s backwards;animation-delay:var(--delay,0ms);transition:transform .2s,border-color .2s,background .2s}
+.card:hover{transform:translateY(-1px);background-color:#26262c}
+.card img{transition:transform .45s}.card:hover img{transform:scale(1.07)}
+button,.find,.pin,.del{transition:opacity .18s,color .2s,transform .18s,background .18s,border-color .2s}
+button:active{transform:scale(.95)}button svg{transition:transform .24s}button:hover svg{transform:scale(1.12)}
+.pin.active svg{transform:rotate(28deg)}.icon:hover svg{transform:rotate(-10deg) scale(1.1)}
+.mark i{animation:wave .65s ease-in-out 2}.mark i:nth-child(2){animation-delay:.12s}.mark i:nth-child(3){animation-delay:.24s}
+button:hover .mark i,.running .mark i{animation-iteration-count:infinite}
+.running #start{animation:ping 2s infinite}
+#memo{transition:box-shadow .25s}#memo:focus{box-shadow:inset 0 0 0 1px #73f1c345}
+#miniPods{color:var(--mint)}
+#island.listening:not(.open){width:480px;height:64px;border-radius:32px;margin:0 auto;animation:join .46s cubic-bezier(.15,.84,.22,1) backwards;background:linear-gradient(115deg,#11251f,#09090b 47%)}
+#island.listening.leaving:not(.open){animation:join .26s ease-in reverse both}
+#island.listening:not(.open) #mini,#island:not(.listening) #arrival{display:none}
+#arrival{display:flex;justify-content:space-between;width:100%;height:100%;padding:0 19px;white-space:nowrap}
+.open #arrival{position:absolute;z-index:5;left:102px;bottom:13px;width:480px;height:64px;background:#101b18;border-radius:32px;animation:rise .28s;box-shadow:0 4px 24px #0009}
+#arrival .badge{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;color:var(--mint);background:#73f1c31c;animation:ping 1s 2}
+.badge svg{width:23px;height:23px}
+.arrivalTitle{text-align:left;flex:1;min-width:0;margin:0 7px}
+.arrivalTitle strong,.arrivalTitle small{display:block;overflow:hidden;text-overflow:ellipsis}
+.arrivalTitle small{font-size:11px;color:var(--mint);margin-top:3px}
+#miniLevels{display:flex;gap:15px;align-items:center;color:#aeafb9;font-size:11px}
+.cell{width:63px;text-align:left}.cell b{color:white;float:right}
+.cell i{display:block;clear:both;position:relative;top:4px;height:4px;border-radius:8px;background:#ffffff21}
+.cell em{display:block;height:100%;border-radius:8px;background:var(--ink);transform-origin:left;animation:fillBar .65s ease-out both}
+#sound{text-align:center;padding:15px 0;background:radial-gradient(ellipse,#73f1c310,transparent 70%)}
+#deviceName{margin:6px auto;font-size:22px;max-width:540px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#sound small{color:var(--dim);font-size:12px}
+#meters{height:200px;display:flex;align-items:center;justify-content:center;gap:16px}
+.meter{width:150px;padding:18px 10px;background:#ffffff07;border-radius:23px;border:1px solid #ffffff0c;animation:rise .3s backwards}
+.ring{position:relative;width:96px;height:96px;display:grid;place-items:center;margin:0 auto 10px;font-weight:600;font-size:22px;letter-spacing:-1px}
+.ring svg{width:100%;height:100%;position:absolute;transform:rotate(-90deg);inset:0}
+.ring circle+circle{animation:charge .85s ease-out both}
+#refresh{padding:10px 17px;margin-top:5px}#refresh.busy svg{animation:spin 1s linear infinite}
+#demoConnect{display:block;margin:24px auto;padding:12px 20px;background:#111123aa}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(prefers-reduced-motion:no-preference){
+ :root{--spring:cubic-bezier(.18,.88,.25,1);--soft:cubic-bezier(.2,.72,.16,1)}
+ @keyframes openIsland{0%{clip-path:inset(0 243px 388px round 18px)}55%{clip-path:inset(0 6px 51px round 33px)}100%{clip-path:inset(0 round 30px)}}
+ @keyframes enterPanel{from{opacity:0;transform:translateY(9px) scale(.985)}to{opacity:1;transform:none}}
+ @keyframes glide{from{opacity:0;transform:translateY(7px)}}
+ @keyframes selectTab{0%{transform:scale(.9)}70%{transform:scale(1.025)}}
+ #island.open{animation:openIsland .38s var(--soft) backwards}
+ #island.open.folding{animation:openIsland .18s ease-in reverse both}
+ #island:not(.open):not(.listening):not(.media){animation:enterPanel .23s var(--spring)}
+ #island.open .page:not([hidden]){animation:enterPanel .26s var(--soft) both;transform-origin:50% 0}
+ #island.open nav button.active{animation:selectTab .28s var(--spring)}
+ #toolbox button,#peek button,#fast button,.meter,#boardContents:not([hidden]),#boardClosed:not([hidden]),#eventCard,#lens,#dropbox{animation:glide .29s var(--spring) backwards}
+ :is(#peek,#toolbox,#fast,#meters)>:nth-child(2){animation-delay:35ms}
+ :is(#peek,#toolbox,#fast,#meters)>:nth-child(3){animation-delay:65ms}
+ :is(#toolbox,#fast)>:nth-child(n+4){animation-delay:90ms}
+ #island button{transition:transform .22s var(--spring),background-color .18s,color .16s,opacity .18s}
+ #island :is(#toolbox,#fast,#peek) button:hover{transform:translateY(-2px)}
+ #island :is(#toolbox,#fast,#peek) button:active{transform:scale(.96)}
+ .card img{transition:transform .36s var(--soft)}
+ #toast:not([hidden]){animation:glide .24s var(--soft) both}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

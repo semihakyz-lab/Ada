@@ -1,0 +1,45 @@
+<section id="themes" class="page extra" hidden>
+<div class="heading">Görünüm</div>
+<div id="sample"><div id="model"><span id="sampleSky"></span><span id="sampleClock"></span><span id="sampleCount" hidden></span></div></div>
+<div class="row"><b>Menü yüzeyi</b><div class="flex" id="material"><button onclick="mod('styleMode',this.textContent)">Otomatik</button><button onclick="mod('styleMode',this.textContent)">Pitch Black</button><button onclick="mod('styleMode',this.textContent)">Liquid Glass</button></div></div>
+<div class="row"><b>Liquid Metal</b><div class="flex" id="finishes"><button data-metal="Gümüş" onclick="mod('styleMode',this.textContent)">Gümüş</button><button data-metal="Bakır" onclick="mod('styleMode',this.textContent)">Bakır</button><button data-metal="Altın" onclick="mod('styleMode',this.textContent)">Altın</button><button data-metal="Çelik" onclick="mod('styleMode',this.textContent)">Çelik</button></div></div>
+<div class="row"><b>Renk</b><div id="colors" class="flex"></div></div>
+<div class="row"><b>Şekil</b><div id="shapes" class="flex"></div></div>
+<div class="row"><b>Kenar ışığı</b><button id="shine" onclick="setStyle('glow',!stylePrefs.glow)"></button><b>Manyetik hareket</b><button id="pull" onclick="setStyle('pull',!stylePrefs.pull)"></button></div>
+</section>
+<section id="shelf" class="page extra" hidden>
+<div class="heading">Dosya rafı<span id="airStatus" role="status"></span><button id="sendShelf" data-icon="radio" onclick="mod('airdropAll')" hidden>Tümünü AirDrop ile gönder</button></div>
+<button type="button" id="dropbox" onclick="mod('chooseFiles')"><span data-icon="folder-open"></span><strong>Dosya seç veya buraya sürükle</strong><small>Birden fazla dosya veya klasör ekleyebilirsin.</small></button>
+<div id="files"></div>
+</section>
+<section id="mirror" class="page extra" hidden>
+<div class="heading">Ayna</div>
+<div id="lens"><span data-icon="camera"></span><span id="cameraHint">Kamera bekleniyor…</span></div>
+<small>Bu ekrandan ayrılınca kamera kapanır. Görüntü kaydedilmez.</small>
+</section>
+<section id="agenda" class="page extra" hidden>
+<div class="heading">Takvim</div>
+<div id="eventCard"><span data-icon="calendar-clock"></span><h2 id="eventTitle"></h2><span id="eventInfo"></span>
+<button id="join" onclick="mod('join')" hidden>Toplantıya katıl</button></div>
+<div class="row"><small>5 dakika kala küçük adada geri sayım göster.</small><button id="connect" onclick="mod('agenda',!meeting.on)"></button></div>
+</section>
+<section id="capture" class="page extra" hidden>
+<div class="heading">Ekran görüntüsü</div>
+<div class="flex shotTools"><button onclick="mod('shoot')" data-icon="scan" id="shoot">Alan seç</button><button onclick="mod('image')" data-icon="image">Son pano görseli</button><button onclick="undoInk()" data-icon="undo-2" title="Son çizgiyi geri al"></button><div id="pens" class="flex"></div></div>
+<div id="paper"><small>Alan seç veya pano geçmişinden bir görsel aç.</small><canvas id="canvas" hidden></canvas></div>
+<div id="shotActions" class="flex" hidden><button onclick="mod('ocr')" data-icon="scan-text">Metni kopyala</button><button onclick="mod('copyShot')" data-icon="copy">Kopyala</button><button onclick="mod('airdrop',-1)" data-icon="radio">AirDrop</button><button data-index="-1" id="dragShot" data-icon="grip">Sürükle</button></div>
+</section>
+<section id="actions" class="page extra" hidden>
+<div class="heading">Otomasyonlar</div>
+<div id="actionBody">
+<div id="commands" hidden><strong>Özel komutlar</strong><div id="userScripts" class="flex"></div></div>
+<strong>Apple Kısayolları</strong>
+
+<div class="row sub"><strong>Hızlı işlemlere en fazla dört kısayol ekle</strong><button onclick="mod('shortcuts')" data-icon="refresh-cw">Yenile</button></div>
+<div id="shortcutList"></div></div>
+</section>
+<section id="devices" class="page extra" hidden>
+<div class="heading">Ses ve mikrofon</div>
+<div id="mixers"></div>
+<div class="row"><button onclick="mod('devices')" data-icon="refresh-cw">Yenile</button></div>
+</section>

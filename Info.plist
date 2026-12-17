@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+<key>CFBundleExecutable</key><string>Ada</string>
+<key>CFBundleIdentifier</key><string>local.ada.island</string>
+<key>CFBundleName</key><string>Ada</string>
+<key>CFBundleIconFile</key><string>Ada.icns</string>
+<key>CFBundlePackageType</key><string>APPL</string>
+<key>CFBundleShortVersionString</key><string>3.9.0</string>
+<key>CFBundleVersion</key><string>34</string>
+<key>LSMinimumSystemVersion</key><string>12.0</string>
+<key>LSUIElement</key><true/>
+<key>NSHighResolutionCapable</key><true/>
+<key>NSPrincipalClass</key><string>NSApplication</string>
+<key>NSBluetoothAlwaysUsageDescription</key><string>Ada, kulaklık bağlantısını ve pil seviyelerini göstermek için Bluetooth erişimi kullanır. İstersen yakındaki kutuların pil yayınları da izlenir.</string>
+<key>NSAppleEventsUsageDescription</key><string>Ada, medya panelinde oynatılan içeriği göstermek ve oynatmayı kontrol etmek için açık oynatıcılara erişir.</string>
+<key>NSCameraUsageDescription</key><string>Ayna modu canlı önizleme için kamerayı kullanır. Kayıt yapılmaz.</string>
+<key>NSCalendarsUsageDescription</key><string>Ada sıradaki çevrim içi toplantı bağlantısını ve saatini gösterir.</string>
+<key>NSCalendarsFullAccessUsageDescription</key><string>Ada toplantıları ve katılım bağlantılarını okumak için takvim erişimi ister. Etkinlikleri değiştirmez.</string>
+</dict></plist>

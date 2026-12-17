@@ -1,0 +1,38 @@
+<section id="hub" class="page" hidden>
+<div class="sectionTitle">Hızlı işlemler</div>
+<div id="fast">
+<button id="ocrQuick" data-icon="scan-text" onclick="mod('instantOCR')" title="Seçtiğin alandaki metni kopyala">Metin yakala</button>
+<button data-icon="coffee" id="awake" onclick="mod('coffee')" aria-pressed="false" title="Mac’in uykuya geçmesini önle">Uyanık tut</button>
+<button class="directOnly" data-icon="columns-2" onclick="mod('pair')" title="İki pencereyi yan yana yerleştir">Yan yana diz</button>
+<button class="directOnly" data-icon="undo-2" onclick="mod('undo')" title="Önceki pencere düzenine dön">Düzeni geri al</button>
+<button data-icon="rates" onclick="select('rates')">Döviz kurları</button>
+</div>
+<div id="launchers" class="flex" hidden></div>
+<div class="sectionTitle row">Araçlar<div class="row"><button id="goStudio" onclick="select('studio')">✦ Ada’ya sor</button><button id="goSky" onclick="select('skyPanel')">Eğlence modu</button></div></div>
+<div id="toolbox"></div>
+</section>
+<section id="rates" class="page extra" hidden>
+<div class="heading">Döviz kurları</div>
+<div class="row"><span id="fxDate"></span><button onclick="mod('exchange')" data-icon="refresh-cw">Kurları yenile</button></div>
+<div id="currencyList"></div>
+<small>Avrupa Merkez Bankası günlük referans kurları. Yenilemek için onayınla internete bağlanır.</small>
+</section>
+<section id="skyPanel" class="page extra" hidden>
+<div class="heading">Eğlence modu<button onclick="mod('skyWidget')" id="skyWidget">Rüzgâr ve fizik ↗</button><button id="skyToggle" role="switch" aria-label="Eğlence modu" onclick="mod('skyToggle')">Kapalı</button></div>
+<div id="skyChoices"></div>
+<div class="row"><span>Yoğunluk</span><div id="skyLevels" class="flex"><button onclick="mod('skyLevel',0)">Hafif</button><button onclick="mod('skyLevel',1)">Orta</button><button onclick="mod('skyLevel',2)">Yoğun</button></div>
+<button id="skySweep" onclick="mod('skySweep');notify('Birikimler temizlendi')">Birikimleri temizle</button></div>
+<small id="skyTip"></small>
+</section>
+
+<section id="studio" class="page extra" hidden>
+<div class="heading">Ada’ya sor <small>Gemini</small><button id="copyReply" hidden onclick="copyResponse()">Yanıtı kopyala</button></div>
+<form id="askForm" class="row">
+<input id="askText" maxlength="2000" autocomplete="off" placeholder="Bir soru yaz…" aria-label="Gemini’ye soru" required>
+<button id="translate" type="button" aria-pressed="false" onclick="translation()" title="Türkçeye çevir">Çevir</button>
+<button id="askSend" class="primary">Gönder</button>
+</form>
+<small>Gönderirken onayın ve kendi Gemini API anahtarın gerekir. Anahtar kaydedilmez.</small>
+<div id="reply" role="status"></div>
+<div class="row" id="widgetToggles"><b>Masaüstü</b><button id="deskClock" onclick="mod('deskClock')">Saat ve tarih</button><button id="deskWeather" onclick="mod('deskWeather')">Hava kartı</button><button onclick="mod('weatherSettings')">Şehir seç</button></div>
+</section>

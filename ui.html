@@ -1,0 +1,268 @@
+<!doctype html><html lang="tr"><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Ada · Dinamik pano</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#f4f5f7;font:13px -apple-system,BlinkMacSystemFont,"DejaVu Sans",sans-serif;-webkit-user-select:none;user-select:none;--mint:#73f1c3;--dim:#9b9ba5}
+body.demo{min-height:100vh;padding-top:55px;background:radial-gradient(ellipse at 85% 110%,#feab7a,transparent 56%),radial-gradient(ellipse at 12% 110%,#717cea,transparent 52%),linear-gradient(158deg,#071630,#413582 48%,#d66994);background-attachment:fixed}
+button,input,textarea{font:inherit;color:inherit;border:none;background:none}button{cursor:pointer;padding:0;display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:12px;transition:background .15s}
+button:hover{background:#ffffff18}button:focus-visible{outline:2px solid var(--mint)}svg{height:17px;width:17px;flex-shrink:0;pointer-events:none}
+#island{position:relative;background:#09090b;border:0;margin:auto;width:198px;height:36px;border-radius:20px;overflow:hidden}
+body:not(.demo){overflow:hidden;background:transparent}
+#mini,#arrival{border-radius:inherit}
+#mini:hover,#arrival:hover{background:transparent}
+#mini:focus-visible,#arrival:focus-visible{outline:none;background-color:#193a31}
+#mini:active,#arrival:active{transform:none}
+#island.open{width:684px;height:424px;border-radius:30px;padding:16px 20px;background:radial-gradient(ellipse at 0 0,#15221f,transparent 37%),#0b0b0e;animation:pop .22s ease-out}
+@keyframes pop{from{transform:scale(.94);opacity:.7}to{transform:scale(1);opacity:1}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+.row,header,footer,nav,.tools,.mark,.slot,.tag{display:flex;align-items:center}
+.row,header,footer,.tools,.slot{justify-content:space-between}
+#mini{width:100%;height:100%;padding:0 13px;justify-content:space-between;letter-spacing:.2px;font-weight:600}
+.mark{gap:3px;height:26px;justify-content:center;width:27px}
+.mark i{width:4px;background:var(--mint);border-radius:5px;transform:skew(-11deg);height:11px}
+.mark i:nth-child(2){height:22px}.mark i:nth-child(3){height:16px}.mark i:last-child{height:8px}
+.tag{gap:6px;color:var(--mint);font-size:12px}
+.open #mini,#island:not(.open) #desk,[hidden]{display:none!important}
+header{height:39px;margin:0 1px 13px}
+.brand{font-size:21px;font-weight:700;letter-spacing:-.8px;gap:9px}
+nav{background:#ffffff0c;border-radius:15px;padding:4px;gap:2px}
+nav button{padding:8px 15px;font-weight:500;color:#aaaab3}
+nav button.active{background:#ffffff15;color:white;box-shadow:0 1px 4px #0006}
+nav .active svg,.active{color:var(--mint)}
+.icon{width:32px;height:32px;color:#b6b6c0}
+.tools{height:36px;margin-bottom:13px;gap:6px}
+.find{height:35px;flex:1;display:flex;align-items:center;gap:8px;padding:0 11px;border-radius:12px;background:#ffffff0c;color:#9999a4;border:1px solid #ffffff0d}
+.find:focus-within{border-color:#73f1c380}input{width:100%;outline:none;color:white;min-width:0}input::placeholder,textarea::placeholder{color:#94949e}
+.filter{padding:8px 10px;color:#b4b4bd;font-size:12px}
+.filter.active,.primary,.primary:hover{background:#73f1c31a;color:var(--mint)}
+#grid{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;height:257px;grid-auto-rows:124px;overflow:auto;scrollbar-width:none}
+::-webkit-scrollbar{display:none}
+.card,.blank{position:relative;min-width:0;border-radius:17px;overflow:hidden}
+.blank{border:1px dashed #ffffff1d;display:grid;place-items:center;color:#565660}
+.card{background:#1c1c21;border:1px solid #ffffff10;transition:border .2s}
+.card:hover{border-color:#73f1c390}
+.tile{display:flex;flex-direction:column;justify-content:space-between;align-items:stretch;text-align:left;width:100%;height:100%;padding:11px;position:relative}
+.tile:focus-visible{outline-offset:-3px}
+.tile svg{color:var(--tone)}.tile .tag{color:var(--tone);font-size:11px;font-weight:600;gap:4px}
+.copy{font-size:13px;line-height:17px;font-weight:500;overflow-wrap:anywhere;overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;white-space:pre-wrap}
+.slot{font-size:10px;color:#aaaab5}.slot b{font-weight:500;color:#cccdd4}
+.card img,.wash{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.wash{background:linear-gradient(#000a,transparent 42%,transparent 55%,#000c)}
+.photo .slot,.photo .slot b,.photo .tag,.photo .tag svg{color:white}
+.pin,.del{position:absolute;right:6px;top:6px;width:24px;height:24px;border-radius:8px;opacity:0;background:#131319ed}
+.del{top:34px;color:#ff9a98}
+.pin svg,.del svg{width:14px}.pin.active,.card:hover button,.card:focus-within button{opacity:1}
+.pin.active svg{fill:var(--mint)}
+footer{height:43px;color:var(--dim);font-size:11px;gap:10px}
+footer button{padding:5px 7px}footer svg{width:14px}#notice{color:var(--mint)}
+#empty{position:absolute;left:0;right:0;top:200px;pointer-events:none;text-align:center}
+#empty span{display:inline-block;border:1px solid #ffffff19;padding:15px 20px;border-radius:15px;background:#1b1b21;box-shadow:0 10px 45px #0007}
+.page{height:335px}
+#notes textarea{background:#19191d;padding:18px;resize:none;width:100%;height:278px;border-radius:18px;outline:none;line-height:1.6;font-size:15px}
+#notes .row,#settings .row{height:55px;border-top:1px solid #ffffff12}
+#settings button,#focus button,#notes button{padding:9px 13px;background:#ffffff0d}
+#settings button.active,#focus button.active{background:#73f1c31a}
+#settings small{color:var(--dim);display:block;margin-top:4px}
+#focus{text-align:center;padding-top:24px;background:radial-gradient(ellipse,#73f1c314,transparent 65%)}
+#dial{font-size:96px;font-weight:300;font-variant-numeric:tabular-nums;letter-spacing:-5px;margin:25px auto}
+#focus #start{background:var(--mint);color:#082119;font-weight:650;padding:12px 27px}
+#toast{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);padding:10px 20px;background:#36363e;border-radius:16px}
+MOTION_CSS
+MEDIA_CSS
+MODULES_CSS
+QUICK_CSS
+GLASS_CSS
+</style>
+<div id="island">
+<button hidden id="pulseCard"><span id="pulseIcon"></span><span id="pulseLabel"><strong id="pulseName"></strong><small id="pulseDetail"></small></span><span id="pulseEnd"></span></button>
+<button hidden id="meetingPill" onclick="mod('join')" data-icon="calendar-clock"><span id="meetingTime"></span></button>
+<button id="mini" onclick="send('toggle')"><span id="sky" aria-hidden="true"></span><span id="clock"></span><span id="verse" hidden></span><span id="hello" hidden>merhaba</span><span id="miniRight"><span id="miniTime" hidden></span><span id="miniPods" class="row" data-icon="earbuds" hidden></span><span class="tag" id="total" hidden></span></span><span hidden id="spark"></span></button>
+<button hidden id="weather"></button>
+<div id="peek" hidden>
+<button id="peekBoard" data-icon="layers" onclick="peekBoardAction()"><span>Pano</span><small></small></button>
+<button id="peekAudio" data-icon="earbuds" onclick="inspectAudio()"><span>Kulaklık</span><small></small></button>
+<button id="peekMedia" data-icon="play" onclick="send('mediaAccess')"><span>Medya</span><small></small></button>
+</div>
+<section id="player"><span id="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><button hidden id="lyrics" title="Zamanlı LRC dosyası aç" onclick="send('lyrics',chosen.id)">♪ Sözler</button>
+<div id="transport"><button id="art" aria-label="Plak veya kaset" onclick="switchSkin()"></button><div id="details"><div id="titleLine"></div><button id="mediaSource" onclick="switchPlayer()"></button></div>
+<div id="controls"><button id="previous" onclick="control('previous')"></button><button id="playMedia" onclick="control('toggle')"></button><button id="next" onclick="control('next')"></button></div></div>
+<div id="timeline"><span id="elapsed"></span><div id="trackBar"><span id="waveform"></span><i id="played"></i></div><span id="duration"></span></div><div id="mediaStatus"></div>
+</section>
+<button id="arrival" onclick="inspectAudio()" aria-live="polite"><span class="badge" data-icon="earbuds"></span><span class="arrivalTitle"><strong id="arrivalName"></strong><small>✓ Kulaklık bağlandı</small></span><span id="miniLevels"></span><span id="nearTitle">Yakındaki kutu</span><b id="nearValue"></b></button>
+<div id="desk">
+<header><div class="row brand"><span class="mark"><i></i><i></i><i></i><i></i></span>Ada</div>
+<nav><button data-tab="board" data-icon="layers">Pano</button><button data-tab="focus" data-icon="timer">Odak</button><button data-tab="notes" data-icon="notebook-pen">Notlar</button><button id="toolsNav" title="Araçlar · ⌘K" data-tab="hub" data-icon="layout-grid">Araçlar</button></nav>
+<div class="row"><button class="icon" data-tab="settings" data-icon="settings-2" title="Ayarlar"></button><button class="icon" data-icon="chevron-up" onclick="fold()" title="Küçült · Esc"></button></div></header>
+<section id="forecast" class="page extra" hidden><div class="heading"><span id="forecastTitle"></span></div><div id="forecastCard"><strong id="forecastValue"></strong><b id="condition"></b><span id="conditionsInfo"></span><button onclick="mod('weatherSettings')">Şehir seçimi</button></div></section>
+MODULES_HTML
+QUICK_HTML
+<section id="board" class="page">
+<button id="boardActive" role="switch" aria-checked="false" aria-label="Pano aktif" onclick="send(state.locked?'unlock':'pause')">Aktif<i></i></button>
+<div id="boardClosed" hidden>Kapalı</div>
+<div id="boardContents">
+<div class="tools"><label class="find"><span data-icon="search" class="row"></span><input id="query" placeholder="Panoda ara" type="search" autocomplete="off"></label>
+<button class="filter" data-filter="all">Tümü</button><button class="filter" data-filter="text">Metin</button><button class="filter" data-filter="image">Görsel</button><button class="filter" data-filter="file">Dosya</button><button class="filter" data-filter="pin" title="Sabitlenenler" data-icon="pin"></button></div>
+<div id="picker" class="row powerRow"><b>Renk seçici</b><button id="magnify" onclick="mod('lens')" title="Tek kare ekran örneğinde büyüterek seç">Büyüteç</button><div class="flex"><button onclick="mod('pick','HEX')">#HEX</button><button onclick="mod('pick','RGB')">RGB</button><button onclick="mod('pick','CMYK')" title="Yaklaşık baskı yüzdeleri">CMYK</button><button onclick="mod('pick','HSL')">HSL</button><button onclick="mod('pick','SwiftUI')">SwiftUI</button></div></div>
+<div id="grid"></div><div id="empty"><span></span></div>
+<footer><span id="usage"></span><span id="notice"></span><span id="keys"></span></footer></div>
+</section>
+<section id="notes" class="page" hidden><textarea id="memo" placeholder="Aklındakileri buraya yaz…" maxlength="50000" spellcheck="false"></textarea><div class="row"><span id="noteMode">Yerel şifreli not</span><button data-icon="copy" onclick="copyNote()">Notu kopyala</button></div></section>
+<section id="focus" class="page" hidden><div id="presets"></div><div id="dial">25:00</div><button id="start" onclick="run()">Başlat</button> <button onclick="resetTimer(minutes)" data-icon="rotate-ccw">Sıfırla</button><label id="focusAwake"><input type="checkbox" id="keep" onchange="lease()">Bu turda uyanık tut</label></section>
+<section id="sound" class="page" hidden><h2 id="deviceName">Kulaklık bağlı değil</h2><small id="airHint">Kulaklığını bağla ve Ada’ya Bluetooth erişimi ver.</small><div id="meters"></div><button class="primary" data-icon="refresh-cw" id="refresh" onclick="send('refreshAudio')">Yenile</button><button id="caseWatch" hidden onclick="send('caseWatch')" aria-pressed="false">Yakındaki kutuyu izle</button><div id="caseStatus"></div></section>
+<section id="settings" class="page" hidden>
+<div class="row"><div>Tercihler<small>Görünüm, kısayollar, konum ve gizlilik</small></div><button id="nativeSettings" onclick="mod('settings')" data-icon="settings-2">Tercihleri aç</button></div>
+<div class="row">Pano kapasitesi<div id="sizes"></div></div>
+<div class="row"><div>Pano ve notlar<small>Şifreli saklama veya çıkışta silme</small></div><div class="flex"><button id="unlock" hidden onclick="send('unlock')">Arşivi aç</button><button id="persist" onclick="send('save')"></button><button id="notePolicy" onclick="send('memoryNote')"></button><button id="ttl" onclick="send('expire')">30 dk</button></div></div>
+<div class="row">Pano geçmişi ve sabitler<button id="erase" onclick="erase()">Tümünü sil</button></div>
+<div class="row"><div>Ada’yı gizle<small>Menü çubuğundan tekrar gösterebilirsin.</small></div><button onclick="mod('hide')">Gizle</button></div>
+</section>
+<div id="dropTargets" hidden>
+<div class="dropHeader">Dosyayı nereye bırakmak istersin?</div>
+<div id="keepTarget"><span class="dropIcon" data-icon="folder-open"></span><strong>Rafta tut</strong><small>Diğer masaüstlerinden eriş</small></div>
+<div id="airTarget"><span class="dropIcon" data-icon="radio"></span><strong>AirDrop</strong><small>Alıcıyı macOS’te seç</small></div>
+</div><div id="toast" hidden></div></div></div>
+<script>
+const icons=ICONS_HERE,icon=k=>icons[k]||'', $=id=>document.getElementById(id),all=s=>document.querySelectorAll(s)
+const bridge=window.webkit?.messageHandlers?.ada
+let state={},tab='board',filter='all',shown=[],flash='',timeout,minutes=25,left=1500,end=0
+AUDIO_JS
+MEDIA_JS
+PULSE_JS
+MODULES_JS
+WEATHER_JS
+QUICK_JS
+function send(action,value){if(bridge)bridge.postMessage({action,value:value??null});else demo(action,value)}
+all('[data-icon]').forEach(b=>b.insertAdjacentHTML('afterbegin',icon(b.dataset.icon)))
+all('[data-tab]').forEach(b=>b.onclick=()=>select(b.dataset.tab))
+all('[data-filter]').forEach(b=>b.onclick=()=>{filter=b.dataset.filter;draw();$('grid').scrollTop=0})
+function select(name){
+ changeModule(name);tab=name;all('.page').forEach(p=>p.hidden=p.id!==name)
+ all('[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===name))
+ if(name==='studio'||name==='skyPanel'||name==='rates'||modules.some(m=>m[0]===name))$('toolsNav').classList.add('active')
+ $('erase').textContent='Tümünü sil'
+ if(name==='sound')renderAudioAccess()
+ if(name==='notes')$('memo').focus()
+ if(name==='board'&&!state.paused&&!state.locked)$('query').focus()
+}
+function notify(text){
+ clearTimeout(timeout);flash=text;$('notice').textContent=text;$('toast').textContent=text;$('toast').hidden=!text||tab==='board'
+ timeout=setTimeout(()=>{flash='';$('notice').textContent='';$('toast').hidden=true;tick()},1750)
+}
+function receive(next){
+ let opening=next.open&&!state.open
+ if(next.open||next.paused||next.locked)activity.clear()
+ if(next.open!==state.open){closeMedia(true);stopArrival()}
+ if(!next.open && state.open){$('askText').value='';$('reply').textContent='';$('copyReply').hidden=true;$('askSend').disabled=false}
+ state=next;renderPeek();renderAudioAccess();$('island').classList.toggle('open',state.open)
+ if(opening){$('memo').value=state.note;$('query').value='';filter='all';select(openForecast?'forecast':openAudio?'sound':'board');openForecast=false;openAudio=false;$('grid').scrollTop=0}
+ if(!state.open && (shown.length||$('grid').childElementCount||$('memo').value||$('query').value)){$('grid').replaceChildren();shown=[];$('memo').value='';$('query').value=''}
+ if(state.open){
+ const active=!state.paused&&!state.locked
+ $('boardActive').setAttribute('aria-checked',String(active))
+ $('boardActive').title=state.locked?'Şifreli arşivi aç':active?'Pano takibini kapat':'Pano takibini aç'
+ $('boardContents').hidden=!active
+ $('boardClosed').hidden=active
+ $('boardClosed').textContent=state.locked?'Arşiv kilitli':'Kapalı'
+ if(active)draw()
+ else{
+  shown=[];filter='all';state.items=[];$('query').value='';$('grid').replaceChildren()
+ }
+ $('usage').textContent=state.count+' / '+state.limit
+ $('keys').textContent=state.hot?(state.boardKey||'⌃⌥V')+'  Aç / kapat    ·    ⌘1–9  Kopyala':'⌘1–9  Kopyala'
+ $('unlock').hidden=!state.locked
+ $('memo').disabled=!!state.locked
+
+ $('noteMode').textContent=state.locked?'Arşiv kilitli · Ayarlar → Arşivi aç':state.memoryNote?'Çıkışta silinir':'Bu Mac’te şifreli saklanır'
+ $('notePolicy').textContent=state.memoryNote?'Not · Bellek':'Not · Şifreli'
+ $('ttl').classList.toggle('active',!!state.expire)
+ $('ttl').textContent=state.expire?'30 dk ✓':'30 dk'
+ $('ttl').title='30 dakika sonra pano ve notları temizle'
+ for(const id of ['ttl','persist','notePolicy','erase'])$(id).disabled=!!state.locked
+ document.body.classList.toggle('store',!!state.store)
+ if(state.store){$('shoot').textContent='Görsel aç';$('ocrQuick').textContent='Dosyadan OCR'}
+ $('persist').textContent=state.save?'Pano · Şifreli':'Pano · Bellek';$('persist').classList.toggle('active',state.save)
+ $('sizes').innerHTML=[5,10,15,20,30,50].map(n=>'<button class="'+(state.limit===n?'active':'')+'" onclick="capacity('+n+')">'+n+'</button>').join(' ')
+ }
+ const count=state.paused||state.locked?0:Number(state.count)||0
+ for(const id of ['total','sampleCount']){
+  const el=$(id);el.hidden=count<1
+  if(el.dataset.count!==String(count)){el.dataset.count=String(count);el.innerHTML=count?icon('layers')+count:''}
+ }
+ if(!state.open)moduleEvent('drop',false)
+ if(next.notice&&!state.open&&!reduced.matches&&count)$('total').animate([{transform:'scale(.82)'},{transform:'scale(1.15)'},{transform:'none'}],{duration:330})
+ $('mini').title=next.notice||'Ada’yı aç'
+ if(!state.open&&next.notice&&next.notice!=='Kaydedildi'){
+  const done=next.notice==='Süre doldu'
+  activity.enqueue(done?'timer':'notice',done?'Odak tamamlandı':'Ada',done?'Mola zamanı':next.notice,done?'timer':'layers')
+ }
+ notify(next.notice||'');tick()
+}
+let pending=0,lastMinute=-1
+function capacity(n){
+ if(state.count>n&&pending!==n){pending=n;notify('Eski kayıtlar silinir. Onay için tekrar tıkla.');setTimeout(()=>pending=0,3000);return}
+ pending=0;send('limit',n)
+}
+function erase(){
+ let b=$('erase')
+ if(b.textContent==='Silinsin mi?'){send('clear');b.textContent='Tümünü sil'}
+ else{b.textContent='Silinsin mi?';setTimeout(()=>b.textContent='Tümünü sil',3500)}
+}
+const types={text:['type','Metin','#bca7ff'],link:['link','Bağlantı','#7bbaff'],file:['folder','Dosya','#ffcb80'],color:['palette','Renk','#ffa6c4'],image:['image','Görsel','#83edc3'],pdf:['file-text','PDF','#ff9889']}
+function age(t){let m=Math.max(0,Math.floor((Date.now()-t)/60000));return m<1?'Şimdi':m<60?m+' dk':m<1440?Math.floor(m/60)+' sa':Math.floor(m/1440)+' gün'}
+function draw(){
+ if(state.paused||state.locked)return
+ let q=$('query').value.toLocaleLowerCase('tr')
+ shown=state.items.filter(i=>(filter==='all'||(filter==='pin'?i.pin:filter==='text'?['link','color','text'].includes(i.kind):filter==='file'?['pdf','file'].includes(i.kind):i.kind===filter))&&i.label.toLocaleLowerCase('tr').includes(q)).sort((a,b)=>Number(b.pin)-Number(a.pin))
+ all('[data-filter]').forEach(b=>b.classList.toggle('active',filter===b.dataset.filter))
+ let grid=$('grid')
+ const old=new Map([...grid.children].filter(el=>el.dataset.key).map(el=>[el.dataset.key,el]))
+ const batch=document.createDocumentFragment()
+ shown.forEach((i,j)=>{
+ const key=[i.id,i.time,Number(i.pin),j].join(':')
+ if(old.has(key)){batch.append(old.get(key));return}
+ let [symbol,title,tone]=types[i.kind],card=document.createElement('div'),photo=i.image||i.kind==='color'
+ card.className='card'+(photo?' photo':'');card.style.setProperty('--tone',tone)
+ if(i.image){let img=new Image();img.src='data:image/png;base64,'+i.image;card.append(img)}
+ if(i.kind==='color')card.style.backgroundColor=i.label
+ if(photo)card.insertAdjacentHTML('beforeend','<div class="wash"></div>')
+ card.insertAdjacentHTML('beforeend','<button class="tile"><span class="tag">'+icon(symbol)+title+'</span><span class="copy"></span><span class="slot"><span>'+age(i.time)+'</span><b>'+(j<9?'⌘'+(j+1):'')+'</b></span></button><button class="pin '+(i.pin?'active':'')+'" title="'+(i.pin?'Sabitlemeyi kaldır':'Sabitle')+'">'+icon('pin')+'</button><button class="del" title="Sil">'+icon('trash-2')+'</button>')
+ let [tile,pin,del]=card.querySelectorAll('button')
+ tile.title=i.label.slice(0,500);tile.querySelector('.copy').textContent=i.image?'':i.label
+ if(i.kind==='color')tile.querySelector('.copy').style.textShadow='0 1px 5px black'
+ if(i.kind==="color"){let convert=document.createElement("button");convert.className="convertHex";convert.textContent="Kodlar";convert.title="Renk kodlarını göster";convert.onclick=()=>mod("inspectHex",i.label);card.append(convert)}
+ tile.onclick=()=>send('copy',i.id);pin.onclick=()=>send('pin',i.id);del.onclick=()=>send('remove',i.id)
+ card.style.setProperty('--delay',Math.min(9,j)*21+'ms');card.dataset.key=key;batch.append(card)
+ })
+ for(let n=shown.length;n<(q||filter!=='all'?10:state.limit);n++){
+  const el=document.createElement('div');el.className='blank';el.textContent=n+1;batch.append(el)
+ }
+ grid.replaceChildren(batch)
+ $('empty').hidden=!!shown.length;$('empty').firstChild.textContent=state.clipIssue||(state.count?'Eşleşen kayıt yok':'⌘C ile bir metin, görsel veya dosya kopyala')
+}
+$('query').oninput=()=>{draw();$('grid').scrollTop=0}
+$('memo').oninput=()=>send('note',$('memo').value)
+function copyNote(){$('memo').select();notify(document.execCommand('copy')?'Kopyalandı':'⌘C ile kopyala')}
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&state.open){e.preventDefault();fold()}
+ if(tab==='board'&&state.open&&!state.paused&&!state.locked){
+ let item=e.metaKey?shown[Number(e.key)-1]:e.key==='Enter'&&e.target===$('query')?shown[0]:null
+ if(item){e.preventDefault();send('copy',item.id)}
+ }
+})
+function lease(){if(bridge)mod('focusLease',$('keep').checked&&end?Math.ceil((end-Date.now())/1000):0)}
+function resetTimer(n){if(end&&bridge)mod('focusLease',0);minutes=n;left=n*60;end=0;$('presets').innerHTML=[5,15,25,45,60].map(t=>'<button class="'+(t===n?'active':'')+'" onclick="resetTimer('+t+')">'+t+' dk</button>').join(' ');tick()}
+function run(){if(end)end=0;else{if(!left)left=minutes*60;end=Date.now()+left*1000}lease();tick()}
+function tick(){
+ if(end){left=Math.max(0,Math.ceil((end-Date.now())/1000));if(!left){end=0;lease();send('bell')}}
+ let fmt=n=>String(n).padStart(2,'0'),t=fmt(Math.floor(left/60))+':'+fmt(left%60),d=new Date()
+ $('island').classList.toggle('running',!!end);animateText($('dial'),t);$('start').textContent=end?'Duraklat':left&&left!==minutes*60?'Devam et':'Başlat'
+ const now=fmt(d.getHours())+':'+fmt(d.getMinutes())
+ animateText($('clock'),now)
+ $('sampleClock').textContent=now
+ $('miniTime').hidden=!end
+ if(end)$('miniTime').textContent=t
+}
+setTimeout(welcome,200);audioUpdate({});resetTimer(25);setInterval(()=>{if(end||state.open||new Date().getMinutes()!==lastMinute){tick();lastMinute=new Date().getMinutes()}if(sheet)renderVerse();if(chosen)updateProgress();if(meeting.at)countdown()},500);setInterval(()=>{if(state.open)all('.slot span').forEach((el,j)=>el.textContent=age(shown[j].time))},30000)
+DEMO_HERE
+send('ready')
+</script></html>

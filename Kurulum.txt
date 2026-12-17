@@ -1,0 +1,303 @@
+ADA 3.9.0   •   macOS 12 ve üzeri   •   Intel ve Apple Silicon
+
+3.9.0 İLE GELENLER
+Menü çubuğu → Ada → Güncellemeleri denetle…
+GitHub sorgusunu ve varsa yeni paketin indirilmesini ayrı ayrı onayla.
+Doğrulanmış kurucu açıldığında Ada kapanır. Kurulumu kurucuda tamamla.
+3.8.1 ve önceki sürümler için bu paketi ilk kez elle kurman gerekir.
+
+3.8 İLE GELENLER
+Pano → Büyüteç ile ekrandan renk seç. İlk kullanımda Ekran Kaydı
+gerekebilir. İzin olmadan macOS damlalığı kullanılabilir. Tercihler →
+Gizlilik üzerinden büyüteci kapatabilirsin. Seçim sırasında Esc iptal eder.
+Tonları, kontrastı ve son sekiz rengi açılan kartta gör.
+
+Müzik çalarken Ada’nın üzerine gel. Plak veya kaset için kapağa tıkla.
+Müzik ve Spotify için Sözler düğmesiyle zamanlı bir .lrc dosyası seç.
+Sözleri durdurmak için aynı düğmeye tekrar bas.
+
+Araçlar → Ada’ya sor bölümünden saat ve hava kartını aç.
+Gemini soruları ve çeviri için kendi API anahtarın gerekir.
+Her gönderim ayrıca onaylanır. Ücretlendirme Google planına bağlıdır.
+
+3.7 İLE GELENLER
+Pano → Renk seçici veya ⌃⌥C ile renk seç. Kod otomatik kopyalanır.
+İmlecin yanındaki kartta başka bir biçime tıkla. Kart, imleç dışarıdayken
+beş saniye sonra kapanır. Panodaki #RGB ve #RRGGBB kartlarında Kodlar
+düğmesi aynı seçimi açar. CMYK değerleri yaklaşık ekran dönüşümüdür.
+
+Araçlar → Eğlence modu → Yüzeylerde birikim seçeneğini aç.
+Yağış sürdükçe yüzeyler yüklenir. Rüzgâr ve yoğunluğu değiştirerek
+tepelerin nasıl yayıldığını izle. İmleçle temizle seçeneğiyle bir
+bölgeyi kazıyabilir veya Temizle düğmesiyle tüm birikimi silebilirsin.
+Ekranın en üstüne dayalı çentiğin üzerinde görünür alan olmayabilir.
+
+LIQUID METAL
+Araçlar → Görünüm → Liquid Metal bölümünde Gümüş, Bakır, Altın veya Çelik
+seç. Renkli yansımalar menüler ve çemberde görünür. Ada siyah kalır.
+İmleç ışığı Hareketi Azalt açıkken durur. Yüzeyler kamera kullanmaz.
+
+ÇEMBER MENÜ
+Control + Option + C   Renk biçimini seç, ardından ekrandaki renge tıkla.
+HEX, RGB, CMYK, HSL veya SwiftUI kodu sistem panosuna kopyalanır.
+CMYK değeri yaklaşık bir dönüşümdür. Matbaa profilini hesaba katmaz.
+Control + Option + B   Son 5 kopyadan birini seç. Yapıştırmak için ⌘V kullan.
+Pano kapalı veya kilitliyken bu menü de geçmişi göstermez.
+Control + Option + A   Ekran görüntüsü, OCR, uyanık tutma, tercihler ve
+doğrudan sürümde pencere düzeni. Sabitlenmiş Apple Kısayolları ayrı sekmede.
+Yön tuşları ve Enter ile veya saat yönünde 1–6 ile seç. Esc ile kapat.
+Tercihler → Kısayollar yolunu izle. Her satırda mevcut kısayola tıklayıp
+⌃, ⌥ veya ⌘ ile birlikte bir tuşa bas. Shift ekleyebilirsin. Değişiklik
+hemen kaydedilir. Çakışma olursa eski kısayol korunur. Esc ile vazgeç.
+Satırın sonundaki menüden kısayolu kapatabilir veya varsayılana dönebilirsin.
+ Hareketi Azalt tercihi çember için de geçerlidir.
+
+HIZLI BAŞLANGIÇ
+ZIP dosyasını aç. Ada Kurulumu uygulamasını çift tıkla.
+İlk kurulumda sözleşmeyi okuyup kabul ediyorsan kutuyu işaretle. Aynı koşullarla güncellerken tekrar onay gerekmez.
+Pano → Aktif anahtarını aç. Tercihler → Gizlilik bölümünde kulaklık,
+medya ve cam kontrastını isteğe bağlı olarak etkinleştir. Kurulum ayrıntıları aşağıda.
+Menü çubuğundaki kapsül simgesi, gizlenmiş Ada'yı göstermek ve Tercihler'e
+ulaşmak için her zaman kullanılabilir. ⌃⌥V ana paneli açar. Panelde ⌘K hızlı
+işlemleri, Esc küçük adayı getirir. Eject görünürlüğü değiştirir.
+
+MASAÜSTÜ VE TAM EKRAN GEÇİŞLERİ
+• Tercihler › Konum › Geçişlerde ekrana sabitle varsayılan olarak açıktır.
+  Değiştirirsen Ada’dan çıkıp yeniden aç. Bu seçenek seçtiğin ekranı ve
+  konumu korur. Üst ortayı istiyorsan Üst ortaya sıfırla düğmesini kullan.
+• “3.5 · Sabit katman bağlı · 0 masaüstü” bağımsız katmana üyeliğin ve
+  masaüstlerinden ayrılmanın denetlendiğini gösterir. Görsel doğrulama için
+  iki masaüstü arasında yarım kaydırıp bekle. Aynı denemeyi iki tam ekran
+  uygulama arasında yap. Ada seçilen konumda sabit kalmalı.
+• E1 gerekli sistem işlevi yok, E2 katman oluşturulamadı, E3 katman üyeliği
+  doğrulanamadı, E4 diğer masaüstlerinden ayrılma doğrulanamadı demektir.
+  “Standart pencere” görünüyorsa geçiş boyunca ada kayabilir veya kaybolabilir.
+  Sabitleme macOS’in belgelenmemiş SkyLight işlevlerini kullanır. macOS
+  güncellemeleriyle davranış değişebilir. Sorun yaşarsan Ada açılırken
+  Option (⌥) tuşunu ilk görünene kadar basılı tutarak standart modda başlat.
+• Uygulamanın yerel imzası vardır. Apple noter onayı yoktur.
+
+GÖRÜNÜRLÜK VE CAM
+• Tercihler › Kısayollar'da mevcut kısayol düğmesine tıklayıp kombinasyona bas.
+  ⏏ seçeneği için satır menüsünden Varsayılana dön’ü seç. Eject olayı
+  göndermeyen klavyelerde farklı bir kombinasyon seç. Çakışan kombinasyon
+  kabul edilmez. Kısayol kaydından Esc ile çıkabilirsin.
+• Eject simgesini engellemek için macOS’in etkin olay dinleme izni gerekir.
+  Erişilebilirlik izni verildiğinde dinleyici otomatik bağlanır.
+  Yalnızca pasif dinleme çalışıyorsa sistem simgesi görünebilir. macOS bazı
+  klavyelerde Eject olayını uygulamalara iletmeyebilir.
+• Ada gizliyken isteğe bağlı ince ışık çizgisi kalır. AirPods bildirimi geçicidir.
+  Rafı kullanmak için dosya sürükle. Rafı küçültünce önceki gizli duruma dönülür.
+• Tercihler › Konum’dan ekranı ve üstteki hizalamayı seç. Yatay ve dikey
+  sürgülerle konumu ayarla. Üst ortaya sıfırla ana ekrana döner.
+  Ada tüm masaüstlerinde aynı pencereyi kullanır. Gizle ile yukarı çekilir.
+  Hareketi Azalt açıksa yalnızca solma geçişi uygulanır.
+• Otomatik tema seçili ekranın çentiğini ve hizalamayı dikkate alır.
+  Liquid Glass’ta küçük ada ve medya uzantısı siyahtır. Açılan menüler
+  kenara kadar camdır. macOS 26 ve üzerinde mevcutsa NSGlassEffectView,
+  eski sürümlerde macOS bulanıklığı ve ışık katmanları kullanılır.
+  Otomatik kontrast ve Ekran Kaydı izni açıksa yalnızca Ada altındaki küçük
+  alandan parlaklık örneklenir. Örnek kaydedilmez. İzin yoksa koyu zemin
+  kullanılır. Erişilebilirlik › Saydamlığı azalt cam menüyü opak yapar.
+  Müzik uygulaması yerel kapak verisini sunarsa oynatıcıda baskın renk kullanılır.
+  Harici kapak görselleri internetten indirilmez.
+
+PENCERELER
+• Tercihler › Pencereler'de sürükleyerek yerleşimi aç ve macOS'in Erişilebilirlik
+  iznini ver. Küçük Ada'ya doğru pencerenin üst kısmını sürükle. Bir bölgenin
+  önizlemesini gördükten sonra bırak. Menü ve Dock dışındaki kullanılabilir alan
+  esas alınır. Tam alan seçeneği ayrı bir tam ekran Space'i oluşturmaz.
+• Akıllı eşleştirme son izlenen iki uygun pencereyi kullanır. Yeterli geçmiş
+  yoksa ana ekrandaki erişilebilir pencerelerden seçim yapılır. Üç sütun,
+  asimetrik ikili düzen, odak, 0–16 pt boşluk ve Geri al seçenekleri vardır.
+  Pencere sayısı veya uygulamanın asgari boyutu yerleşimi sınırlayabilir.
+• Şablonlar açık pencereleri uygulama kimliği ve sıra numarasıyla eşler.
+  Aynı uygulamanın pencere sırası değişirse farklı bir belge yerleşebilir.
+  Kapalı uygulamalar otomatik başlatılmaz. Mevcut düzeni kaydetmeden önce
+  ekranda saklamak istediğin pencereleri açık tut. Geri alma oturumluk ve tek adımlıdır.
+
+HIZLI İŞLEMLER
+• Araçlar → Döviz kurları bölümünde Kurları yenile seçeneğini kullan.
+  Onay verirsen Avrupa Merkez Bankasının günlük referans kurları ve tarihi gösterilir.
+• Metin yakala ile alan seç. Vision tanınan metni yerel olarak panoya kopyalar.
+  Pano kaydı açıksa geçmişe de eklenir. 
+• Pano › Renk seçici satırından HEX, RGB, CMYK veya SwiftUI biçimini seç.
+  Ekranda bir renge tıkla. Sonuç panoya kopyalanır. CMYK yüzdeleri sRGB
+  değerlerinden hesaplanır ve matbaanın ICC profiline göre değişebilir.
+• Uyanık tut sistemin boşta uyumasını önler. Elle uyutmayı ve kapak kapanmasını
+  engellemez. Odak sayacındaki Bu turda uyanık tut seçeneği, duraklatma,
+  sıfırlama veya süre bitiminde kendi uyku engelini kaldırır. Bağımsız anahtar
+  açıksa o açık kalır. Kehribar nokta en az bir engel aktifken görünür.
+• Tercihler › Genel › Özel komutlar bölümünde kendi .sh, .applescript veya .scpt dosyanı seç.
+  Komutlar dosya yoluyla kaydedilir. Yalnızca düğmesine bastığında çalışır.
+  Dosyayı değiştirirsen sonraki tıklamada yeni içeriği çalışır. Güvenmediğin
+  dosyaları ekleme. Uygulama değişikliği hiçbir scripti kendiliğinden çalıştırmaz.
+• Bağlamsal araçlar açıksa Xcode, Zoom, Teams, Spotify, Müzik ve Önizleme için
+  ilgili kart Araçlar'ın başına gelir. Araçlar görünürse o bölüme geçilir.
+• Hava durumu varsayılan olarak kapalıdır. Şehir seçip onaylayınca o şehrin koordinatları
+  Open-Meteo’ya gönderilir ve veri her 30 dakikada yenilenir. İnternet
+  gerektirir. Hava verisi kaynağı https://open-meteo.com/ (CC BY 4.0).
+  Kur verisi kaynağı https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml.
+
+ARAÇLAR
+Ada'yı açıp Araçlar'a tıkla. İki parmakla yatay kaydırarak ana bölümler arasında
+gezinebilirsin. Kamerayı açmak için özellikle Ayna düğmesini kullan.
+
+• Araçlar › Görünüm › Çentik, Ada’yı menü çubuğunun yüksekliğinden bağımsız
+  olarak ekranın üst kenarına sabitler. Yatay ayar çalışır. Dikey ayarın
+  diğer şekillere geçtiğinde geri gelir.
+• Görünüm bölümünde altı vurgu rengi ve beş şekil seçeneği var. Otomatik seçenek
+  ana ekrandaki çentiği algılar. Çentiksiz ekranda Ada yüzer. Fiziksel çentikte
+  arka plan tamamen siyah olur. Geniş panelin kenar ışığını ve küçük adanın
+  imlece verdiği tepkiyi ayrı ayrı ayarlayabilirsin.
+• Finder'dan dosyayı veya tarayıcıdan desteklenen bir dosya ya da bağlantıyı ana
+  ekranın üst ortasına sürükle. Raf açılınca bırak. Başka bir Space'e geçip
+  dosya adından sürükle. AirDrop düğmesi alıcı seçimini açar. Çarpı yalnızca
+  raftan kaldırır. Raf oturumluk çalışır. Finder dosyalarının konumu saklanır.
+  Tarayıcının sunduğu geçici dosyaları Ada'dan çıkmadan önce Finder'a kopyala.
+• Ayna modu kamera izni ister. Görüntü kaydedilmez, mikrofon açılmaz.
+• Takvim > Takvimi bağla seçeneği, önümüzdeki 24 saatteki etkinliklerin
+  URL, konum ve not alanlarında desteklenen Zoom, Google Meet ve Teams
+  bağlantılarını arar. Etkinlikleri değiştirmez. Son 5 dakikada küçük adadaki
+  sayaca tıklamak bağlantıyı açar. Erişimi Takvimler izinlerinden yönetebilirsin.
+• Ekran görüntüsü > Alan seç veya ⌃⌥S ile bir alan yakala. Bu kısayol doluysa
+  düğmeyi kullan. macOS ekran kaydı izni isteyebilir. Bu araç sistemin ⌘⇧4
+  kayıt yerini değiştirmez. Son pano görseli, pano geçmişindeki ilk görseli açar.
+  Görüntüye çiz, geri al, metni Vision ile yerel olarak kopyala veya Sürükle
+  düğmesinden mesajlaşma uygulamana bırak. OCR başarısı dil ve görüntüye bağlıdır.
+  Son görüntü geçici klasörde tutulur ve normal çıkışta silinir. Kopyalananlar
+  pano tercihlerine göre ayrıca tutulabilir.
+• Araçlar → Otomasyonlar bölümünde macOS Kısayollar uygulamasından dört işlem seç.
+  Araçlar'daki düğmelerle çalıştırabilirsin. Kısayolun kendi izinleri geçerlidir.
+• Ses ve mikrofon bölümünde bağlı cihazlardan birini seç. Sistem genelindeki
+  çıkış veya giriş aygıtı değişir. Seviye sürgüsü yalnızca yazılımla kontrolü
+  destekleyen aygıtlarda görünür. Yeni bağlanan bir aygıt için Yenile'ye bas.
+
+MEDYA PANELİ
+Ada küçükken imleci üzerinde kısa süre beklet. Oynatıcı algılandığında panel
+aşağı doğru açılır. Panelden ayrılınca kapanır. Üstteki saate tıklamak panoyu açar.
+Birden çok kaynak varsa ⇄ simgeli kaynak adına tıklayarak aralarında geçiş yap.
+
+• Müzik ve Spotify için oynat, duraklat ve parça değiştir.
+• QuickTime, VLC ve doğrudan erişilebilen videolarda 10 saniye geri veya ileri git.
+• Safari ve Chrome için ön pencerenin seçili sekmesi denetlenir. YouTube'da önce
+  videoyu aç. Otomasyon izni verildiğinde Ada, sekme adresini yerel olarak kontrol
+  eder ve tarayıcı izin veriyorsa sayfadaki video veya ses öğesini denetler.
+  Medya başlığı ve konumu geçmişe yazılmaz. Tarayıcı ayarları değiştirilmez.
+• Tarayıcı doğrudan denetime izin vermiyorsa tanınan video sayfalarında sistem
+  medya tuşları görünür. Bunlar macOS'in seçtiği etkin oynatıcıya gider, belirli
+  bir sekmeye yönelmez. İleri ve geri tuşları bazı sitelerde çalışmayabilir.
+  Korumalı içerik ve gömülü oynatıcılar doğrudan kontrolü desteklemeyebilir.
+• Apple TV ve IINA için sistem tuşları kullanılır. macOS 14.2 ve üzerinde
+  desteklenen tarayıcıların ses çıkışı da kontrol edilir. Ses kaydedilmez.
+  Firefox ve Edge bu yolla algılanabilir.
+
+macOS ilk kullanımda Otomasyon izni, sistem medya tuşlarına bastığında
+Erişilebilirlik izni isteyebilir. İzinleri Sistem Ayarları > Gizlilik ve Güvenlik
+bölümünden yönetebilirsin. Erişim verilmezse bazı kaynaklar görünmeyebilir.
+
+KULAKLIK VE HAREKET
+Bluetooth erişimi istendiğinde izin ver. Ada, AirPods adını veya Bluetooth kulaklık
+sınıfını kullanarak bağlı aygıtı seçer. Bildirim adanın merkezinden iki yana açılır ve yaklaşık 8,5
+saniye görünür. Pano açıksa çalışmanı bölmemek için bildirimi altta gösterir.
+Bildirime veya açık Ada'nın sağ üstündeki kulaklık simgesine tıkla.
+Doğrudan dağıtımda Ada önce Bluetooth aygıtının bildirdiği pil yüzdelerini okur.
+Eksik bilgileri Mac'in Sistem Bilgileri raporunda arar. Hiç veri gelmezse
+2, 6 ve 15 saniye arayla yeniden dener. Bağlı cihazın yerel pil alanları yaklaşık
+saniyede bir okunur. Eksik değerler için sistem raporu dakikada bir denenir.
+Kulaklık bölümünde “Yakındaki kutuyu izle” seçeneğine dokunup onay verirsen
+Ada çalışırken yakındaki Bluetooth yayınlarını dinler. Kutu macOS üzerinden
+uyumlu bir yayın gönderirse bağlantı kurulmadan da yaklaşık pilini gösterir.
+Bu değer %10 aralıklıdır ve başka bir kutuya ait olabilir. macOS bazı yayınları
+iletmez. Kapağı açmak tek başına bildirim geleceğini garanti etmez.
+Kapatmak için “Kutu takibi açık” düğmesine bas. Tarama güç tüketimini artırabilir.
+Mac yalnızca ortak yüzde veriyorsa tek gösterge görürsün.
+Kutu kapağını açıp Yenile'yi dene. Eksik değerler çizgiyle gösterilir. Bilgiler
+modele ve macOS sürümüne göre değişir. Aynı anda bir kulaklık gösterilir.
+Hareketi azaltmak için Sistem Ayarları > Erişilebilirlik > Ekran bölümünü kullan.
+
+KURULUM
+Ada’dan çıkıp Ada Kurulumu uygulamasını aç. Sözleşmeyi okuduktan sonra
+onaylıyorsan Kur veya Yedekle ve güncelle düğmesine bas. Son adımda Ada’yı aç.
+Mevcut uygulama aynı klasör altında Ada Yedek ile başlayan bir klasöre taşınır.
+Yerel imzalı paketlerde Apple noter onayı yoktur. macOS açılışı engelleyebilir.
+Çıkışta geçici pano geçmişi kaybolur. Şifreli kayıtlar ve tercihler korunur.
+
+ELLE KURULUM
+ZIP dosyasını aç. Ada.app'i Uygulamalar klasörüne taşı ve çift tıkla.
+Ada, ana ekranın üstünde menü çubuğunun hemen altında görünür. Dock simgesi yoktur.
+Doğrudan sürümde 2.9 veya sonrasının ilk kullanımında Ada kendisini bir kez giriş öğesi olarak kaydetmeyi dener.
+Menü çubuğu › Ada › Oturum açıldığında başlat ile açıp kapatabilirsin.
+Ayarı kapatırsan Ada sonraki çalıştırmalarda yeniden kaydetmez.
+macOS yeni imzayı farklı bir uygulama olarak görebilir. Bu durumda
+Bluetooth için Kulaklık › Bluetooth’u aç, medya için oynatıcının izin
+düğmesini kullan. İzinleri Sistem Ayarları › Gizlilik ve Güvenlik’te
+inceleyebilirsin. macOS’in güvenlik istemlerini Ada yönetemez.
+macOS onay isterse Sistem Ayarları › Genel › Giriş Öğeleri’nden izin ver.
+Ada kullanıcı oturumu açılınca başlar.
+
+Bu paket yalnızca yerel (ad hoc) imzalıdır. Apple tarafından noter onayı verilmemiştir.
+macOS geliştiriciyi doğrulayamazsa yalnızca kaynağına güveniyorsan Sistem Ayarları >
+Gizlilik ve Güvenlik bölümündeki Yine de Aç seçeneğini kullan. macOS 12'de Finder'da
+Control tuşuyla tıklayıp Aç'ı seçebilirsin. Sistem güvenliğini kapatma.
+İstersen kaynak paketindeki build.command dosyasını Xcode komut satırı araçları kurulu
+Mac'te çalıştırarak kendi Ada.app paketini oluşturabilirsin. Arayüzü değiştirirsen
+önce python3 prepare.py ile Ada.html dosyasını yeniden oluştur.
+
+KULLANIM
+• Ada'ya tıkla veya Control + Option + V ile aç. Esc ile küçült.
+• Metin, bağlantı, #HEX renk, görsel, PDF veya Finder'dan bir ya da birkaç dosya kopyala.
+• Kutuyu tıkla veya ilk dokuz kutudan biri için ⌘1–9 kullan. Sonra hedef uygulamada ⌘V'ye bas.
+• Arama alanında Enter ilk sonucu panoya alır. Arama, metnin ilk 4096 karakterini tarar.
+• Kutunun üzerine gelerek sabitle veya sil. Sabitler kapasiteye dahildir. Hepsi sabitlenirse yeni
+  kayıt için yer açmak gerekir. Ayarlardan 5, 10, 15, 20, 30 veya 50 kutu seçebilirsin.
+• Odak sekmesinden 5–60 dakikalık sayaç başlat. Ada küçüldüğünde kalan süreyi gösterir.
+• Notlar şifreli veya bellekte tutulabilir. Çıkmak için ayarlar simgesi > Ada’dan çık yolunu izle.
+
+GİZLİLİK VE SINIRLAR
+Pano izleme onayla başlar. Geçmişin varsayılanı bellek, notunki şifreli kayıttır.
+Ayarlar → Pano ve notlar satırından ikisini ayrı ayrı değiştirebilirsin.
+30 dk seçeneği sabitler dahil geçmişi ve notları süreleri dolduğunda temizler.
+Arşiv kilitliyse Ayarlar → Arşivi aç düğmesini kullan. Silmeden önce anahtara
+erişebildiğini kontrol et. Ayrıntılar Sozlesme.txt dosyasındadır.
+Pano geçmişini silmek sistem panosunu değiştirmez. Ada pano geçmişini sunucuya göndermez.
+Gizli olarak işaretlenmemiş parolalar ve özel veriler kaydedilebilir. Hassas içerik
+kopyalamadan önce Aktif anahtarını kapat. macOS pano erişimi isterse bu özellik için gereklidir.
+Ada yalnızca çalışırken yeni kopyalamaları izler. Yaklaşık 0,30 saniyeden hızlı kopyalamalar
+atlanabilir. Tek kayıt sınırı 32 MB, toplam ham içerik sınırı yaklaşık 128 MB'dir.
+Dosyaların yolları saklanır. Adı veya yeri değişen dosyaları yeniden kopyala.
+Bu sürüm Linux'ta çapraz derlendi. Gerçek macOS üzerinde çalışma testi yapılmadı.
+
+Ada 3.5 kullanım notları
+-----------------------
+• ⏏ Ada’yı gizler veya gösterir. Tuşları Tercihler → Kısayollar bölümünde değiştirebilirsin.
+• Ada açıkken ⌘K ile Araçlar ve Pano arasında geçiş yapabilirsin.
+• Özel komutlar, kendi seçtiğin dosyalarla toplu işlemler yapmanı sağlar. Tercihler → Genel → Özel komutlar bölümünden eklediğin dosyalar Araçlar → Otomasyonlar altında görünür. Çalıştırmadan önce Ada onayını ister.
+• Hava durumu için tercihlerde şehir seçip Open-Meteo erişimini onayla. Gündüz, gece ve yağış animasyonları son alınan hava verisine göre değişir. Sıcaklığa tıklayarak şehir, rüzgâr ve güncelleme saatini görebilirsin. Birikim görsel bir efekttir. Sistem ayarlarında Hareketi Azalt seçeneği desteklenir.
+• Dosyaları Ada’ya sürükle. Solda bırakırsan rafta kalır. Sağda bırakırsan AirDrop alıcısını macOS üzerinden seçersin. Birden fazla dosyayı raftan birlikte paylaşabilirsin.
+
+Eğlence modu
+------------
+Tercihler → Genel → Eğlence modu ilk kurulumda kapalıdır. Açtığında varsayılan Güncel hava seçeneği, onayladığın şehrin son verisini kullanır. Şehir yoksa bir şehir ya da 12 hazır efektten birini seç. Hazır efektler çevrimdışı çalışır ve Ada’daki gerçek hava bilgisini değiştirmez. Efektler Ada’nın yer aldığı ekranı kaplar. Hareketi Azalt açıkken görüntü sabittir.
+
+Kar yağarken fareyi durdurursan imlecin üstünde kar birikir. Pencerenin üst kenarını fareyle süpürerek karı temizleyebilir veya pencereyi hızlıca sağa sola sallayarak biriken karı dökebilirsin.
+
+Dosyayı Ada’ya sürükleyip soldaki Rafa bırak. AirDrop için sağdaki alana bırakıp macOS penceresinden alıcıyı seç. Dosya rafta da kalır.
+
+Araçlar → Eğlence modu üzerinden açıp kapatabilir, efekt ve yoğunluk seçebilir veya Birikimleri temizle düğmesini kullanabilirsin. Fareyle üzerinden geçmek veya basılı sürüklemek birikimi süpürür. Fare tıklamaları uygulamalara iletilir. Doğrudan sürüm, mevcut Erişilebilirlik izniyle Dock simgelerinin sınırlarını da kullanır. İzin yoksa pencere efektleri çalışmaya devam eder.
+
+3.5 • Araçlar → Eğlence modu → Rüzgâr ve fizik
+Sağ üstteki panelde modu, yoğunluğu ve rüzgârı değiştir. Yüzeylerde birikim anahtarı kar birikimini ve yağmur çarpışmalarını kontrol eder. Pencere içindeki kartlar ve düğmeler hava efektlerinden korunur. Metal kullanılamazsa temel efektler devam eder.
+
+3.5 · Kar küreme
+Araçlar → Eğlence modu → Kar seç. Rüzgâr ve fizik panelinde Yüzeylerde birikim ve İmleçle temizle açıkken imleci pencerenin veya simgenin üst kenarında gezdir. Küreme aracı otomatik belirir. Karı temizlemek için fareye basman gerekmez. Görünen Finder masaüstü ve Dock simgeleri için macOS’in mevcut Erişilebilirlik izni kullanılır. Tam ekranda hava efekti duraklar ve masaüstüne dönünce yeniden başlar.
+
+3.5.1 · Finder’dan rafa ve AirDrop’a
+Dosyayı Ada’ya sürükle ve imleci istediğin kartın içine getir. “Bırakmaya hazır” yazısı ve kartın üzerinde “Buraya bırak” görünce bırak. Sol kart dosyayı rafta tutar. Sağ kart dosyayı rafa ekler ve macOS’in AirDrop alıcı seçimini açar. Dosyanın aslı taşınmaz.
+Araçlar → Dosya rafı → Dosya seç veya buraya sürükle alanına tıklayarak dosya ya da klasör de seçebilirsin. Raftaki AirDrop düğmesi aynı paylaşım penceresini açar.
+
+3.6 · Dış çerçeve ve Dock
+Araçlar → Eğlence modu → Rüzgâr ve fizik yolunu aç. Kar, Yağmur, Kırağı veya Sonbahar seç. “İmleçle temizle” açıkken dış kenara yaklaş. İmleci tıklamadan gezdirerek birikimi temizle. Pencere içi her zaman korumalıdır. Simgelere özel efektler macOS’in sunduğu sınır bilgisine bağlıdır.
+
+3.6.1 · Eğlence modu paneli
+Panelin içindeki × düğmesi pencereyi kapatır. Panel odaktayken Esc veya ⌘W de kullanabilirsin. Araçlar → Eğlence modu → Rüzgâr ve fizik seçeneğine yeniden tıklamak da paneli kapatır. Efekt seçimin korunur. Efektleri durdurmak için Eğlence modu anahtarını kapat. Paneli başlığından sürükleyebilirsin.

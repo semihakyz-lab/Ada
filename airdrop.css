@@ -1,0 +1,18 @@
+#dropTargets{position:absolute;inset:0;z-index:12;isolation:isolate;background:#090b12f7;border-radius:inherit;text-align:center}
+#dropTargets .dropHeader{height:76px;display:grid;place-items:center;font-size:17px;letter-spacing:-.4px;font-weight:600}
+#dropTargets :is(#keepTarget,#airTarget){position:absolute;top:76px;bottom:24px;width:315px;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:24px;gap:9px;border:1px dashed #ffffff30;background:#ffffff08;color:white;transition:box-shadow .24s,background-color .24s;overflow:hidden;animation:rise .24s backwards}
+#keepTarget{left:20px;--ink:100,241,194}
+#airTarget{left:349px;--ink:95,171,255}
+#dropTargets strong{font-size:23px;font-weight:600;letter-spacing:-.7px;z-index:1}
+#dropTargets small{font-size:13px;color:#c5cedf;z-index:1}
+.dropIcon{position:relative;display:grid;place-items:center;width:78px;height:78px;border-radius:50%;background:rgb(var(--ink));color:#07142b;margin-bottom:26px;box-shadow:0 6px 32px rgba(var(--ink),.18),inset 0 2px 2px #fff7;transition:transform .32s cubic-bezier(.18,.84,.3,1.45)}
+.dropIcon svg{width:40px;height:40px;stroke-width:1.65}
+#dropTargets[data-target=shelf] #keepTarget,#dropTargets[data-target=air] #airTarget{border:1px solid rgba(var(--ink),.58);background:radial-gradient(ellipse at 50% 38%,rgba(var(--ink),.2),transparent 75%),rgba(var(--ink),.075);box-shadow:inset 0 0 35px rgba(var(--ink),.08)}
+#dropTargets[data-target=shelf] #keepTarget .dropIcon,#dropTargets[data-target=air] #airTarget .dropIcon{transform:scale(1.13)}
+#dropTargets[data-target=shelf] #keepTarget .dropIcon:before,#dropTargets[data-target=air] #airTarget .dropIcon:before,#dropTargets[data-target=air] #airTarget .dropIcon:after{content:"";position:absolute;inset:0;border-radius:50%;border:1px solid rgba(var(--ink),.52);animation:airwaves 1.8s ease-out infinite}
+#dropTargets[data-target=air] #airTarget .dropIcon:after{animation-delay:-.9s}
+@keyframes airwaves{from{transform:scale(1);opacity:1}to{transform:scale(2.55);opacity:0}}
+#shelf #sendShelf{margin-left:auto;color:#94cfff;background:#549cff22;padding:8px 12px}
+#airStatus{font-size:12px;font-weight:500;letter-spacing:0;color:var(--mint)}
+#airStatus:not(:empty){animation:rise .2s}
+#files button:nth-child(2):hover svg{animation:ping .8s 2;border-radius:100%}

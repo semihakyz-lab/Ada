@@ -1,0 +1,54 @@
+name: Ada macOS
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-15
+    strategy:
+      matrix:
+        variant: [Direct, Store]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Test
+        run: |
+          bash -n Installer/build.sh
+          swiftc Native/Updates/ReleasePolicy.swift Tests/ReleasePolicyTests.swift -o /tmp/release-tests && /tmp/release-tests
+          swiftc Native/Preferences/StartupPolicy.swift Tests/StartupTests.swift -o /tmp/login-tests && /tmp/login-tests
+          swiftc Installer/Install.swift Tests/SetupTests.swift -o /tmp/setup-tests && /tmp/setup-tests
+          swiftc Native/Input/ShortcutMap.swift Tests/ShortcutTests.swift -o /tmp/key-tests && /tmp/key-tests
+          cc Tests/CaseTests.c -o /tmp/case-tests && /tmp/case-tests
+          cc Tests/DropZoneTests.c -o /tmp/drop-tests && /tmp/drop-tests
+          swiftc Native/Preferences/WeatherPanelBounds.swift Tests/WeatherPanelBoundsTests.swift -o /tmp/panel-bounds && /tmp/panel-bounds
+          swiftc Native/Preferences/WeatherPanelBounds.swift Native/Preferences/WeatherPanel.swift Native/Appearance/WeatherPhysics.swift Tests/WeatherPanelTests.swift -o /tmp/panel-close && /tmp/panel-close
+          swiftc Native/Appearance/WeatherPhysics.swift Tests/WeatherPhysicsTests.swift -o /tmp/weather-tests && /tmp/weather-tests
+          swiftc Native/Appearance/WeatherPhysics.swift Native/Appearance/WeatherGeometry.swift Tests/WeatherGeometryTests.swift -o /tmp/geometry-tests && /tmp/geometry-tests
+          sed -n '/^#include <metal_stdlib>/,/^"""/p' Native/Appearance/WeatherShader.swift | sed '$ d' > /tmp/weather.metal
+          xcrun -sdk macosx metal -c /tmp/weather.metal -o /tmp/weather.air
+          clang -fobjc-arc -fblocks -framework Cocoa Tests/DragDestinationTests.m -o /tmp/drop-appkit && /tmp/drop-appkit
+          swiftc Native/Input/EjectPress.swift Tests/EjectTests.swift -o /tmp/eject-tests && /tmp/eject-tests
+          cc Tests/SpacePolicyTests.c -o /tmp/spaces && /tmp/spaces
+          swiftc Native/Windows/Placement.swift Native/Productivity/CMYK.swift Tests/PositionColorTests.swift -o /tmp/placement && /tmp/placement
+          swiftc Native/Windows/Layout.swift Tests/LayoutTests.swift -o /tmp/layout && /tmp/layout
+          node Tests/CalculationTests.cjs
+          swiftc Native/Privacy/Vault.swift Tests/VaultTests.swift -o /tmp/vault
+          /tmp/vault
+      - name: Build and verify
+        run: |
+          bash build.command ${{ matrix.variant }}
+          app=Ada.app
+          if [[ "${{ matrix.variant }}" == Store ]]; then app=Ada-Store.app; fi
+          codesign --verify --strict --verbose "$app"
+          lipo -verify_arch x86_64 arm64 "$app/Contents/MacOS/Ada"
+          python3 Tests/audit.py "$app"
+          ditto -c -k --keepParent "$app" Ada-${{ matrix.variant }}.zip
+          if [[ "${{ matrix.variant }}" == Direct ]]; then bash Installer/build.sh; fi
+          shasum -a 256 Ada-*.zip > SHA256SUMS
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: Ada-${{ matrix.variant }}-${{ github.sha }}
+          path: |
+            Ada-*.zip
+            SHA256SUMS
