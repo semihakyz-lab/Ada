@@ -32,8 +32,19 @@ final class DockGeometry {
         }
         var frames=[(Int,CGRect)]()
         let keys=[kAXPositionAttribute,kAXSizeAttribute] as CFArray
-        for list in children(dock).prefix(12) {
-            for (i,item) in children(list).prefix(96).enumerated() {
+        var queue=[dock],cursor=0
+        let deadline=ProcessInfo.processInfo.systemUptime+0.32
+        while cursor<queue.count && cursor<24 {
+            let list=queue[cursor];cursor+=1
+            for item in children(list).prefix(128) {
+                if ProcessInfo.processInfo.systemUptime>deadline {return frames}
+                var role:CFTypeRef?
+                guard AXUIElementCopyAttributeValue(item,kAXRoleAttribute as CFString,&role) == .success,
+                      let type=role as? String else{continue}
+                if ["AXList","AXGroup","AXScrollArea","AXWindow","AXToolbar"].contains(type) {
+                    queue.append(item);continue
+                }
+                guard type=="AXDockItem" || (cursor>1 && ["AXButton","AXImage"].contains(type)) else{continue}
                 var values:CFArray?
                 AXUIElementSetMessagingTimeout(item,0.04)
                 let status=AXUIElementCopyMultipleAttributeValues(item,keys,[],&values)
@@ -44,9 +55,9 @@ final class DockGeometry {
                 guard AXValueGetValue(pair[0] as! AXValue,.cgPoint,&p), AXValueGetValue(pair[1] as! AXValue,.cgSize,&s),
                       min(s.width,s.height)>=16,max(s.width,s.height)<=240 else{continue}
                 let r=CGRect(origin:p,size:s).insetBy(dx:s.width*0.1,dy:s.height*0.1)
-                frames.append((-1-i,r))
+                if !frames.contains(where:{$0.1==r}) {frames.append((-1-frames.count,r))}
             }
-            if !frames.isEmpty {break}
+
         }
         return frames
     }

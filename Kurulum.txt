@@ -1,4 +1,26 @@
-ADA 3.9.1   •   macOS 12 ve üzeri   •   Intel ve Apple Silicon
+ADA 3.9.2   •   macOS 12 ve üzeri   •   Intel ve Apple Silicon
+
+Kurulumda sorun giderme
+
+“Ada Kurulumu 2” açılmadı
+
+“Apple, … kötü amaçlı yazılım içermediğini doğrulayamadı” uyarısı çıkabilir. Kurucu yerel imzalıdır. Apple Developer ID imzası ve noter onayı yoktur. Finder, aynı adlı bir kopya varsa dosya adının sonuna 2 ekleyebilir.
+
+1. Bitti düğmesine bas. Dosyanın resmî sürümler sayfasından (https://github.com/semihakyz-lab/Ada/releases) geldiğini kontrol et. Emin değilsen açma.
+2. Kaynağa güveniyorsan Sistem Ayarları → Gizlilik ve Güvenlik bölümünü aç. Aşağıdaki Güvenlik bölümünde engellenen uygulamanın adını kontrol et.
+3. Yine de Aç seçeneğine tıkla. Gerekirse Mac parolan veya Touch ID ile onayla. Seçenek yaklaşık bir saat görünür. Görünmüyorsa kurucuyu tekrar açmayı dene ve ayarlara dön.
+4. Kurucu açıldığında sözleşmeyi incele ve kabul ediyorsan kurulumu tamamla.
+
+Uyarı farklıysa dur. macOS dosyanın zararlı olduğunu, bilgisayarına zarar vereceğini ya da hasarlı olduğunu söylüyorsa bu adımları uygulama. Gatekeeper’ı kapatma. Apple’ın uygulama güvenliği rehberi (https://support.apple.com/tr-tr/102445)
+
+Dock ve masaüstü simgelerinde kar birikmiyor
+
+Dock ve Finder için ayrı bir izin yok. Ada, simge konumlarını okumak için Erişilebilirlik iznini kullanır. Ekran Kaydı ve Giriş İzleme bu işlem için gerekli değildir.
+
+1. Sistem Ayarları → Gizlilik ve Güvenlik → Erişilebilirlik altında Ada uygulamasını kontrol et. Kurucuya izin vermen gerekmez. Ada listede yoksa + ile kurulu Ada.app dosyasını seç.
+2. Ada’yı menü çubuğundan tamamen kapatıp tekrar aç. Güncellemeden sonra izin açık görünse de Ada erişimi kapalı gösteriyorsa listede eski kopya olup olmadığını kontrol et. Gerekirse yalnızca eski Ada kaydını kaldırıp kurulu kopyayı yeniden ekle.
+3. Tam ekrandan çık, Dock’u görünür yap. Araçlar → Eğlence modu → Kar seçeneğini aç ve Yüzeylerde birikim ayarını etkinleştir.
+4. 3.9.2 ve sonrasında panelin altındaki izin durumuna ve simge sayılarına bak. Erişilebilirlik açık görünürken sayaç sıfırsa Ada o ekranda simge konumlarını alamamıştır. Ek izin vermene gerek yok. Görünür simgeler varken sorun sürerse macOS sürümünü ve iki sayacı bildir. Dosya adlarını paylaşmana gerek yok.
 
 3.9.1 İLE GELENLER
 Araçlar → Eğlence modu → Kar yolunu açıp Yüzeylerde birikim ve İmleçle temizle seçeneklerini etkinleştir. Rüzgârı ters yöne çevirince yeni kar karşı köşeye yığılır. Kenarda yük bir süre ağır kalırsa kar topak hâlinde kopar. Kürek ve çekçek birikimi hareket yönünde iter. Sarkıtları uçtan kırabilirsin.

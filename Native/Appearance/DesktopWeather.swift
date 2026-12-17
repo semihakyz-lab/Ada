@@ -66,6 +66,7 @@ final class DesktopWeather {
     private var height:CGFloat {screenFrame.height}
     private func clear(){
         gpuClock?.invalidate();gpuClock=nil
+        IconAccess.shared.reset()
         strip.hide();geometry.reset();autumn.clear();nextMask=0;frames=[];shields=[]
         protectedLayer=CALayer();dry=DryWorkspace();trim=ExteriorTrim()
         renderer=nil;running=false;ridges=[];surfaces=[];ledgeIndex=[:]
@@ -259,7 +260,9 @@ final class DesktopWeather {
         var objects=icons
         if let bottom=bottom {objects.append((-998,bottom))}
         objects+=frames
-        objects+=geometry.icons(now,screen:screenFrame,primary:primary.frame)
+        let files=geometry.icons(now,screen:screenFrame,primary:primary.frame)
+        objects+=files
+        IconAccess.shared.scan(dock:icons.count,files:files.count)
         obstacles=objects.map{$0.1}
         let next=WeatherLedge.build(objects,old:ledges,screen:stage.bounds)
         for id in Array(banks.keys) where !next.contains(where:{$0.id==id}) {banks.removeValue(forKey:id)?.removeFromSuperlayer()}
@@ -459,8 +462,8 @@ final class DesktopWeather {
             if ledges[j].height==0 && !ledges[j].cooldown.contains(where:{$0>0}) {banks.removeValue(forKey:ledges[j].id)?.removeFromSuperlayer();continue}
             if kind.wet {
                 if snow {ledges[j].transportSnow(wind:breeze,dt:dt)}
-                ledges[j].settle(frozen:frozen)
                 ledges[j].conform()
+                ledges[j].settle(frozen:frozen)
                 for (pt,side,mass) in ledges[j].spill(snow:snow,dt:dt) {
                     trim.drop(pt,area:mass*ledges[j].width,vx:side*CGFloat.random(in:16...55),fluffy:snow)
                 }

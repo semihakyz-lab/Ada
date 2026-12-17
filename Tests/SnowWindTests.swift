@@ -80,5 +80,23 @@ import Foundation
             precondition(abs(targets[0].profile.reduce(0,+)*targets[0].width-46)<0.001)
         }
         print("Slab release, sweep volume, clearance, fracture and icon landing passed")
+        for frozen in [true,false] {
+            var spike=empty
+            spike.profile[48]=500
+            spike.cooldown[47]=3.2
+            spike.cooldown[49]=3.2
+            spike.settle(frozen:frozen)
+            let maxSlope=spike.width*(frozen ? 0.48:0.155)
+            for i in 1..<spike.profile.count {
+                precondition(abs(spike.profile[i]-spike.profile[i-1])<=maxSlope+0.0001)
+            }
+            precondition(abs(spike.profile.reduce(0,+)-500)<0.0001)
+            var high=empty
+            high.profile=Array(repeating:100,count:high.profile.count)
+            let skim=high.clearSweep(from:CGPoint(x:320,y:300),to:CGPoint(x:460,y:300),radius:25,frozen:frozen)
+            precondition(!skim.isEmpty && high.profile.min()!>=74.999)
+            precondition(abs(high.profile.reduce(0,+)-100*CGFloat(high.profile.count))<0.001)
+        }
+        print("Immediate slope limiting and shallow strokes passed")
     }
 }

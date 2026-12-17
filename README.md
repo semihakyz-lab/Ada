@@ -1,9 +1,35 @@
-# Ada 3.9.1
+# Ada 3.9.2
 
-[Ada’yı indir](https://github.com/semihakyz-lab/Ada/releases/latest/download/Ada-Kur.zip) · [Sürümler](https://github.com/semihakyz-lab/Ada/releases)
+[Ada’yı indir](https://github.com/semihakyz-lab/Ada/releases/latest/download/Ada-Kur.zip) · [Kurulumda sorun giderme](#kurulumda-sorun-giderme) · [Sürümler](https://github.com/semihakyz-lab/Ada/releases)
 
 macOS 12 ve üzeri için Intel ve Apple Silicon destekli masaüstü adası. Pano, notlar, medya, dosya rafı, ayna, toplantılar ve hızlı işlemler yerel çalışır. [Türkçe sözleşme](Sozlesme.txt) · [Kullanım](Kurulum.txt) · [Güvenlik bildirimi](SECURITY.md)
 [3D hava modu ve mimari](Hava-Mimarisi.md)
+
+## Kurulumda sorun giderme
+
+### “Ada Kurulumu 2” açılmadı
+
+“Apple, … kötü amaçlı yazılım içermediğini doğrulayamadı” uyarısı çıkabilir. Kurucu yerel imzalıdır. Apple Developer ID imzası ve noter onayı yoktur. Finder, aynı adlı bir kopya varsa dosya adının sonuna 2 ekleyebilir.
+
+1. **Bitti** düğmesine bas. Dosyanın [resmî sürümler sayfasından](https://github.com/semihakyz-lab/Ada/releases) geldiğini kontrol et. Emin değilsen açma.
+2. Kaynağa güveniyorsan **Sistem Ayarları → Gizlilik ve Güvenlik** bölümünü aç. Aşağıdaki **Güvenlik** bölümünde engellenen uygulamanın adını kontrol et.
+3. **Yine de Aç** seçeneğine tıkla. Gerekirse Mac parolan veya Touch ID ile onayla. Seçenek yaklaşık bir saat görünür. Görünmüyorsa kurucuyu tekrar açmayı dene ve ayarlara dön.
+4. Kurucu açıldığında sözleşmeyi incele ve kabul ediyorsan kurulumu tamamla.
+
+**Uyarı farklıysa dur.** macOS dosyanın zararlı olduğunu, bilgisayarına zarar vereceğini ya da hasarlı olduğunu söylüyorsa bu adımları uygulama. Gatekeeper’ı kapatma. [Apple’ın uygulama güvenliği rehberi](https://support.apple.com/tr-tr/102445)
+
+### Dock ve masaüstü simgelerinde kar birikmiyor
+
+Dock ve Finder için ayrı bir izin yok. Ada, simge konumlarını okumak için **Erişilebilirlik** iznini kullanır. Ekran Kaydı ve Giriş İzleme bu işlem için gerekli değildir.
+
+1. **Sistem Ayarları → Gizlilik ve Güvenlik → Erişilebilirlik** altında **Ada** uygulamasını kontrol et. Kurucuya izin vermen gerekmez. Ada listede yoksa **+** ile kurulu Ada.app dosyasını seç.
+2. Ada’yı menü çubuğundan tamamen kapatıp tekrar aç. Güncellemeden sonra izin açık görünse de Ada erişimi kapalı gösteriyorsa listede eski kopya olup olmadığını kontrol et. Gerekirse yalnızca eski Ada kaydını kaldırıp kurulu kopyayı yeniden ekle.
+3. Tam ekrandan çık, Dock’u görünür yap. **Araçlar → Eğlence modu → Kar** seçeneğini aç ve **Yüzeylerde birikim** ayarını etkinleştir.
+4. 3.9.2 ve sonrasında panelin altındaki izin durumuna ve simge sayılarına bak. **Erişilebilirlik açık** görünürken sayaç sıfırsa Ada o ekranda simge konumlarını alamamıştır. Ek izin vermene gerek yok. Görünür simgeler varken sorun sürerse macOS sürümünü ve iki sayacı bildir. Dosya adlarını paylaşmana gerek yok.
+
+## 3.9.2 · Kürek ve simge algılama
+
+Kürek yalnızca ulaştığı kar katmanını iter. Karın eğimi aynı karede dengelenir. Eğlence modu paneli, Erişilebilirlik durumunu ve algılanan simge sayılarını gösterir.
 
 ## 3.9.1 · Rüzgâr ve kar birikimi
 

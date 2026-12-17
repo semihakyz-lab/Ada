@@ -1,4 +1,4 @@
-# Ada 3.9.1 · Dış çerçeve ve Dock
+# Ada 3.9.2 · Dış çerçeve ve Dock
 
 Araçlar → Eğlence modu → Rüzgâr ve fizik paneli sağ üstte açılır. Dört hızlı seçim modu doğrudan açar. Güncel hava ve önceki efektler Hava menüsünde kalır. “Yüzeylerde birikim” ve “İmleçle temizle” ayrı kaydedilir. İç çalışma alanı her iki ayardan bağımsız olarak korunur.
 
@@ -32,7 +32,7 @@ Tests/WeatherGeometryTests.swift örtüşen pencereleri, eski iç öğelerin red
 
 WeatherLedge, fiziksel yüzey başına yükseklik ve temizleme süresi tutar. Her isabet şiddetle orantılı yük ekler. Merkezden uzaklaştıkça katkı doğrusal azalır. Gölgede kalan veya temizlendikten sonra bekleyen sütunlardan yük aktarılmaz. Metal yoğun fırtınada görsel ayrıntı için eklediği parçacıkları birikim örneğinden ayırır. Böylece en yüksek ayarda dolum hızı aniden katlanmaz.
 
-İki yönlü tarama, eğim eşiğini aşan farkın yarısını komşuya aktarır. Eşik kar için sütun genişliğinin 0,48 katı, su için 0,155 katıdır. Su iki açık uçta 5 puanlık eşiği geçince dökülür. Karın kopma eşiği yüzeye ve önceki kopmalara göre değişir. Ortada sabit yükseklik sınırı yoktur. Toplam yük, yağış ve dökülme dengelendiğinde durağanlaşabilir. Ekran dışında kalan kısım görünmez. GPU çarpışma yüzeyleri en fazla 2 puan farklı komşu yükseklikleri birleştirerek yukarıdan aşağı sıralar. Kar topakları saniyede 280 puanlık son hıza kadar ivmelenir. Su ve buz daha hızlı düşer.
+İki yönlü tarama, eğim sınırını aşan komşu sütunları aynı karede birleştirir ve toplam kesit alanını koruyarak bir rampa oluşturur. Temizlenen yüzey yeni yağışa kısa süre kapalı kalsa da yerçekimi işlemeye devam eder. Eşik kar için sütun genişliğinin 0,48 katı, su için 0,155 katıdır. Su iki açık uçta 5 puanlık eşiği geçince dökülür. Karın kopma eşiği yüzeye ve önceki kopmalara göre değişir. Ortada sabit yükseklik sınırı yoktur. Toplam yük, yağış ve dökülme dengelendiğinde durağanlaşabilir. Ekran dışında kalan kısım görünmez. GPU çarpışma yüzeyleri en fazla 2 puan farklı komşu yükseklikleri birleştirerek yukarıdan aşağı sıralar. Kar topakları saniyede 280 puanlık son hıza kadar ivmelenir. Su ve buz daha hızlı düşer.
 
 IceCluster, pencere kimliğinden tekrarlanabilir aralıklar, boylar, eğimler ve büyüme hızları üretir. Kısa sarkıtlar 8–18, orta boylar 20–38, ana sarkıtlar 40–70 puana kadar büyür. Ana sarkıtların tabanı 5–10 puandır. ExteriorTrim yerel yükü örnekler ve hedef boya zamanla yaklaşır. İmleçle temizlenen yerler 3,2 saniye bekler. Bu değerler macOS mantıksal ekran birimleridir.
 

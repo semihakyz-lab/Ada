@@ -30,7 +30,7 @@ final class FinderIcons {
 #if !APP_STORE
     private static func read(_ pid:pid_t)->[CGRect] {
         let app=AXUIElementCreateApplication(pid)
-        let deadline=ProcessInfo.processInfo.systemUptime+0.16
+        let deadline=ProcessInfo.processInfo.systemUptime+0.35
         let keys=[kAXRoleAttribute,kAXPositionAttribute,kAXSizeAttribute] as CFArray
         func children(_ e:AXUIElement)->[AXUIElement] {
             var out:CFArray?
@@ -51,11 +51,17 @@ final class FinderIcons {
             AXUIElementSetMessagingTimeout(node,0.025)
             guard AXUIElementCopyMultipleAttributeValues(node,keys,[],&data) == .success,
                   let a=data as? [AnyObject],a.count==3,let role=a[0] as? String else{continue}
-            if depth<5 && ["AXScrollArea","AXList","AXGroup","AXBrowser","AXLayoutArea","AXGrid"].contains(role) {
+            if role=="AXWindow" {
+                var sub:CFTypeRef?
+                if AXUIElementCopyAttributeValue(node,kAXSubroleAttribute as CFString,&sub) == .success,
+                   (sub as? String)=="AXDesktop" {queue+=children(node).map{($0,depth+1)}}
+                continue
+            }
+            if depth<7 && ["AXDesktop","AXScrollArea","AXList","AXGroup","AXBrowser","AXLayoutArea","AXGrid"].contains(role) {
                 queue+=children(node).map{($0,depth+1)}
                 continue
             }
-            guard ["AXLayoutItem","AXImage","AXIcon","AXButton","AXCell"].contains(role),
+            guard ["AXRow","AXLayoutItem","AXImage","AXIcon","AXButton","AXCell"].contains(role),
                   CFGetTypeID(a[1])==AXValueGetTypeID(),CFGetTypeID(a[2])==AXValueGetTypeID() else{continue}
             var p=CGPoint.zero,s=CGSize.zero
             guard AXValueGetValue(a[1] as! AXValue,.cgPoint,&p),AXValueGetValue(a[2] as! AXValue,.cgSize,&s),

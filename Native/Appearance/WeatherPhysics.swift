@@ -75,19 +75,44 @@ struct WeatherLedge {
         if clearance.isEmpty {return h}
         return min(h,clearance[max(0,i-1)],clearance[min(i,mask.count-1)])
     }
-    // Two opposite sweeps per tick keep the cost independent of particle count.
+    // Pool adjacent violations on the slope-adjusted heights in both directions.
+    // Each merged ramp preserves area. Cooldown blocks fresh snowfall, not gravity.
     mutating func settle(frozen:Bool) {
         guard profile.count>1 else{return}
         let slope=width*(frozen ? 0.48:0.155)
-        for pass in 0...1 {
-            for j in 1..<profile.count {
-                let i=pass==0 ? j:profile.count-j
-                guard mask[i-1],mask[i],cooldown[i]<=0,cooldown[i-1]<=0 else{continue}
-                let delta=profile[i]-profile[i-1]
-                if abs(delta)<=slope {continue}
-                let shift=(delta-(delta>0 ? slope:-slope))*0.5
-                profile[i]-=shift
-                profile[i-1]+=shift
+        var needsWork=false
+        for i in 1..<profile.count where mask[i] && mask[i-1] {
+            if abs(profile[i]-profile[i-1])>slope+0.00001 {needsWork=true;break}
+        }
+        guard needsWork else{return}
+        var blocks=[(mean:CGFloat,count:Int)]()
+        blocks.reserveCapacity(profile.count)
+        for rev in [false,true] {
+            func index(_ j:Int,_ count:Int)->Int {rev ? count-1-j:j}
+            var j=0
+            let n=profile.count
+            while j<n {
+                if !mask[index(j,n)] {j+=1;continue}
+                let first=j
+                blocks.removeAll(keepingCapacity:true)
+                while j<n && mask[index(j,n)] {
+                    var mean=profile[index(j,n)]-CGFloat(j-first)*slope
+                    var size=1
+                    while let last=blocks.last,last.mean<mean {
+                        blocks.removeLast()
+                        mean=(mean*CGFloat(size)+last.mean*CGFloat(last.count))/CGFloat(size+last.count)
+                        size+=last.count
+                    }
+                    blocks.append((mean,size))
+                    j+=1
+                }
+                var k=first
+                for block in blocks {
+                    for _ in 0..<block.count {
+                        profile[index(k,n)]=max(0,block.mean+CGFloat(k-first)*slope)
+                        k+=1
+                    }
+                }
             }
         }
     }
@@ -207,7 +232,10 @@ struct WeatherLedge {
                 let distance=hypot(x-from.x-u*dx,y-from.y-u*dy)
                 guard distance<radius else{continue}
                 lo=min(lo,i);hi=max(hi,i)
-                let cut=profile[i]*min(1,(radius-distance)/(radius*0.25))
+                // A pass over the crest only takes the layer within blade reach.
+                let bladeBottom=from.y+u*dy+sqrt(max(0,radius*radius-pow(x-from.x-u*dx,2)))
+                let reachable=max(0,profile[i]-max(0,base-bladeBottom))
+                let cut=reachable*min(1,(radius-distance)/(radius*0.25))
                 volume+=cut*width;profile[i]-=cut
                 cooldown[i]=3.2
             }
@@ -232,6 +260,7 @@ struct WeatherLedge {
                 runs.append(SweepLoad(p:point,side:CGFloat(side),area:mass,falling:count==0))
             }
         }
+        if !runs.isEmpty {settle(frozen:frozen)}
         return runs
     }
     var mask=[Bool]()

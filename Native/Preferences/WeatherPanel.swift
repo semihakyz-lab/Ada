@@ -1,4 +1,40 @@
 import SwiftUI
+import ApplicationServices
+
+final class IconAccess:ObservableObject {
+    static let shared=IconAccess()
+    @Published private(set) var counts:String?
+    func reset(){if counts != nil {counts=nil}}
+    func scan(dock:Int,files:Int){
+        let next="Dock · \(dock)    Masaüstü · \(files)"
+        if next != counts {counts=next}
+    }
+}
+
+struct IconAccessStatus:View {
+    @ObservedObject private var access=IconAccess.shared
+    var body:some View {
+        #if APP_STORE
+        Text("Bu sürümde tek tek simgeler okunmaz.")
+        #else
+        TimelineView(.periodic(from:Date(),by:1)) { _ in
+            VStack(alignment:.leading,spacing:3){
+                if AXIsProcessTrusted() {
+                    Label("Erişilebilirlik açık",systemImage:"checkmark.circle.fill").foregroundColor(.mint)
+                    Text(access.counts ?? "Simge taraması etkin değil").monospacedDigit()
+                } else {
+                    Text("Simge konumları için erişim kapalı.")
+                    Button("Erişilebilirlik ayarlarını aç"){
+                        if let url=URL(string:"x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility"){
+                            NSWorkspace.shared.open(url)
+                        }
+                    }.buttonStyle(.link)
+                }
+            }
+        }
+        #endif
+    }
+}
 
 struct SkySliders:View {
     @ObservedObject var tools:QuickTools
@@ -63,7 +99,7 @@ struct WeatherPanelView:View {
             SkySliders(tools:tools)
             Text(tools.desktopFX && tools.desktopMode==nil ? "Şehir seç veya hazır bir efekt dene.":"Pencere içeriği her zaman korunur.").font(.caption).foregroundColor(.secondary)
             HStack {
-                Text("Dock ve masaüstü simgeleri için mevcut Erişilebilirlik izni kullanılır.").font(.caption).foregroundColor(.secondary).fixedSize(horizontal:false,vertical:true)
+                IconAccessStatus().font(.caption).frame(maxWidth:.infinity,alignment:.leading)
                 Button("Temizle",action:sweep)
             }
         }.padding(20).frame(width:345).background(.ultraThinMaterial).clipShape(RoundedRectangle(cornerRadius:22,style:.continuous))
