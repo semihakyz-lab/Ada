@@ -25,6 +25,10 @@ final class DesktopWeather {
     private var ledgeIndex=[Int:Int]()
     var amount:CGFloat=0.5
     var overrideWind:CGFloat?
+    private var snowWind:CGFloat {
+        let mean=overrideWind ?? (12+wind*1.15)
+        return mean*(1+0.14*sin(time*1.7)+0.08*sin(time*0.63))
+    }
     var physics=true {
         didSet {
             guard oldValue != physics else{return}
@@ -132,7 +136,7 @@ final class DesktopWeather {
                     guard let self=self,self.physics,self.gpuStart==born else{return}
                     for (id,x) in hits.prefix(64) {
                         guard let j=self.ledgeIndex[id],self.ledges[j].visible(x) else{continue}
-                        self.ledges[j].deposit(x,frozen:requested.frozen,intensity:self.amount)
+                        self.ledges[j].deposit(x,frozen:requested.frozen,intensity:self.amount,wind:requested == .snow ? self.snowWind:0)
                     }
                 }
             }
@@ -147,7 +151,7 @@ final class DesktopWeather {
         guard running,let kind=mode,window?.isVisible==true else{return}
         let now=ProcessInfo.processInfo.systemUptime
         let dt=min(0.05,now-lastGPU);lastGPU=now
-        let velocity=overrideWind ?? (kind == .storm ? 150:12+wind*1.15)
+        let velocity=kind == .snow ? snowWind:overrideWind ?? (kind == .storm ? 150:12+wind*1.15)
         let fall=kind.speed*(0.65+0.7*amount)
         renderer?.submit(.init(scene:.init(Float(width),Float(height),Float(dt),Float(now-gpuStart)),
             air:.init(Float(velocity),Float(fall),(kind == .snow || kind == .frost) ? 1:0,Float(surfaces.count)),
@@ -353,7 +357,7 @@ final class DesktopWeather {
         }
         if kind == .storm {light.opacity=Float(pow(max(0,cos(time*0.86)),24))*0.83}
         else {light.opacity=Float(0.83+0.16*sin(time*1.6))}
-        let breeze:CGFloat=overrideWind ?? (kind == .wind ? 156:kind == .night ? 0:kind == .storm ? 150:kind == .fog ? 33:12+wind*1.15)
+        let breeze:CGFloat=kind == .snow ? snowWind:overrideWind ?? (kind == .wind ? 156:kind == .night ? 0:kind == .storm ? 150:kind == .fog ? 33:12+wind*1.15)
         if kind == .autumn {
             autumn.advance(stage:stage,edges:&ledges,amount:amount,wind:breeze,dt:dt,time:time,mouse:mouse,motion:motion)
         }
@@ -371,8 +375,8 @@ final class DesktopWeather {
             let z=depth[i]
             let speed=kind.speed*(0.65+z*0.66)*(0.65+amount*0.7)
             let stream=kind == .wind || kind == .fog
-            let flow=interactive ? SkyFlow.velocity(at:old,boxes:obstacles,time:time,speed:abs(breeze)*(0.75+z*0.5),screen:height):CGPoint(x:breeze,y:0)
-            part.step(dt:dt,t:time,cursor:mouse,motion:motion,fall:speed,breeze:breeze<0 ? -abs(flow.x):flow.x)
+            let flow=interactive ? SkyFlow.velocity(at:old,boxes:obstacles,time:time,speed:breeze*(0.75+z*0.5),screen:height):CGPoint(x:breeze,y:0)
+            part.step(dt:dt,t:time,cursor:mouse,motion:motion,fall:speed,breeze:flow.x)
             part.p.y+=dt*flow.y*(stream ? 1:kind == .snow ? 0.66:0.13)
             if interactive {
                 if obstacles.contains(where:{$0.contains(old)}) {
@@ -386,7 +390,7 @@ final class DesktopWeather {
                 for j in ledges.indices where ledges[j].catches(old,part.p) {
                     let surface=ledges[j].surface(part.p.x)
                     let hit=old.x+(part.p.x-old.x)*min(1,max(0,(surface-old.y)/max(0.01,part.p.y-old.y)))
-                    ledges[j].deposit(hit,frozen:frozen,intensity:amount)
+                    ledges[j].deposit(hit,frozen:frozen,intensity:amount,wind:kind == .snow ? breeze:0)
                     if !frozen && (z>0.82 || ledges[j].id<0) {scatter([CGPoint(x:hit,y:surface),CGPoint(x:hit,y:surface)])}
                     if kind == .hail && !part.bounced {
                         part.p.y=ledges[j].rect.minY-ledges[j].height-1;part.lift = -speed*1.65;part.bounced=true
@@ -420,32 +424,45 @@ final class DesktopWeather {
         let nearEdge=canClean && ledges.contains { e in
             let r=e.rect
             if e.visible(mouse.x) && mouse.y>=e.surface(mouse.x)-radius && mouse.y<=r.minY {return true}
-            return r.insetBy(dx:-radius,dy:-radius).contains(mouse) && !r.insetBy(dx:4,dy:4).contains(mouse)
+            return r.insetBy(dx:-radius,dy:-radius).union(CGRect(x:r.minX,y:r.maxY,width:r.width,height:kind.frozen ? 70:0)).contains(mouse) && !r.insetBy(dx:4,dy:4).contains(mouse)
         }
         plow.follow(mouse,dx:mouse.x-oldMouse.x,visible:nearEdge,dt:dt)
         strip.tool.build(kind)
         strip.tool.follow(mouse,dx:mouse.x-oldMouse.x,visible:nearEdge,dt:dt)
         if physics && kind.wet {
+            trim.advance(dt:dt,wind:breeze,height:height,edges:&ledges,kind:kind)
             let fragments=trim.update(ledges,kind:kind,dt:dt,time:time,amount:amount,from:oldMouse,to:mouse,clean:sweeping,radius:radius)
             if !fragments.isEmpty {scatter(fragments,side:mouse.x<oldMouse.x ? -1:1)}
         }
         brush.position=mouse
         brush.opacity=max(0,brush.opacity-Float(dt*3))
         for j in ledges.indices {
+            // Foreground snow and spray reach small icons even in the rain shadow of a window.
+            if physics && kind.wet && ledges[j].id<0 {
+                let r=ledges[j].rect
+                let flux=r.width*amount*dt*(frozen ? 0.036:0.095)
+                for _ in 0..<Int(flux+CGFloat.random(in:0..<1)) {
+                    let x=r.minX+CGFloat.random(in:0..<r.width)
+                    ledges[j].deposit(x,frozen:frozen,intensity:amount,wind:snow ? breeze:0)
+                }
+            }
             if sweeping {
-                let loose=ledges[j].clearSweep(from:oldMouse,to:mouse,radius:radius)
-                if !loose.isEmpty {
-                    if snow {
-                        let direction:CGFloat=mouse.x<oldMouse.x ? -1:1
-                        scatter(loose,side:direction)
-                    }else{scatter(loose,side:mouse.x<oldMouse.x ? -1:1)}
+                let loads=ledges[j].clearSweep(from:oldMouse,to:mouse,radius:radius,frozen:frozen)
+                for load in loads {
+                    if load.falling {
+                        trim.drop(load.p,area:load.area,vx:load.side*min(185,25+delta*4),fluffy:snow)
+                    } else if load.area>2 {
+                        scatter([load.p],side:load.side)
+                    }
                 }
             }
             if ledges[j].height==0 && !ledges[j].cooldown.contains(where:{$0>0}) {banks.removeValue(forKey:ledges[j].id)?.removeFromSuperlayer();continue}
             if kind.wet {
+                if snow {ledges[j].transportSnow(wind:breeze,dt:dt)}
                 ledges[j].settle(frozen:frozen)
-                for (pt,side,mass) in ledges[j].spill() {
-                    scatter(Array(repeating:pt,count:min(8,Int(ceil(mass*2)))),side:side,falling:true)
+                ledges[j].conform()
+                for (pt,side,mass) in ledges[j].spill(snow:snow,dt:dt) {
+                    trim.drop(pt,area:mass*ledges[j].width,vx:side*CGFloat.random(in:16...55),fluffy:snow)
                 }
             }
             for k in ledges[j].profile.indices {

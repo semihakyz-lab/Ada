@@ -68,7 +68,7 @@ struct Setup:View {
                 Image(nsImage:NSApp.applicationIconImage).resizable().frame(width:52,height:52)
                 VStack(alignment:.leading,spacing:3){
                     Text("Ada").font(.title.bold())
-                    Text("macOS   /   3.9.0").foregroundColor(.secondary)
+                    Text("macOS   /   3.9.1").foregroundColor(.secondary)
                 }
                 Spacer()
                 ForEach(0..<4){i in Capsule().fill(i<=model.step ? mint : Color.white.opacity(0.14)).frame(width:26,height:4)}

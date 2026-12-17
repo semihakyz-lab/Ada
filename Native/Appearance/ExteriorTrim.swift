@@ -15,6 +15,42 @@ final class ExteriorTrim {
             delay=growth
         }
     }
+    var falling=[FallingLoad]()
+    private let chunks=CAShapeLayer(),splinters=CAShapeLayer(),facets=CAShapeLayer()
+    func drop(_ point:CGPoint,area:CGFloat,vx:CGFloat,shard:CGFloat=0,fluffy:Bool=false) {
+        guard area>0 else{return}
+        falling.append(FallingLoad(p:point,v:CGPoint(x:vx,y:15),area:area,shard:shard,fluffy:fluffy))
+    }
+    func advance(dt:CGFloat,wind:CGFloat,height:CGFloat,edges:inout [WeatherLedge],kind:SkyMode){
+        if falling.isEmpty {chunks.path=nil;splinters.path=nil;return}
+        let path=CGMutablePath(),ice=CGMutablePath()
+        var next=[FallingLoad]()
+        for var f in falling {
+            guard f.advance(dt:dt,wind:wind,edges:&edges,height:height) else{continue}
+            next.append(f)
+            let r=min(18,max(1,sqrt(f.area/CGFloat.pi)))
+            if f.shard>0 {
+                let w=min(6,max(1,f.area/f.shard))
+                func point(_ x:CGFloat,_ y:CGFloat)->CGPoint {
+                    CGPoint(x:f.p.x+x*cos(f.angle)-y*sin(f.angle),y:f.p.y+x*sin(f.angle)+y*cos(f.angle))
+                }
+                ice.move(to:point(-w,0));ice.addLine(to:point(w,-1))
+                ice.addLine(to:point(w*0.5,f.shard*0.42));ice.addLine(to:point(0,f.shard));ice.closeSubpath()
+            } else if f.fluffy {
+                for i in 0..<6 {
+                    let t=f.angle+CGFloat(i)*CGFloat.pi/3
+                    let size=r*(1.22+0.18*sin(CGFloat(i)*4))
+                    path.addEllipse(in:CGRect(x:f.p.x+r*0.6*cos(t)-size/2,y:f.p.y+r*0.43*sin(t)-size/2,width:size,height:size))
+                }
+            } else {
+                let stretch:CGFloat=kind.frozen ? 1:1.65
+                path.addEllipse(in:CGRect(x:f.p.x-r/stretch,y:f.p.y-r*stretch,width:2*r/stretch,height:2*r*stretch))
+            }
+        }
+        falling=next
+        chunks.fillColor=(kind.frozen ? NSColor.white:NSColor.systemCyan.withAlphaComponent(0.78)).cgColor
+        chunks.path=path;splinters.path=ice
+    }
     private var clusters=[Int:Cluster]()
     private var films=[Int:[CGFloat]]()
     private var dry=[Int:[CGFloat]]()
@@ -27,10 +63,16 @@ final class ExteriorTrim {
         crystals.strokeColor=NSColor.white.withAlphaComponent(0.86).cgColor;crystals.fillColor=nil;crystals.lineWidth=0.8
         tips.fillColor=NSColor(calibratedRed:0.74,green:0.91,blue:1,alpha:0.8).cgColor
         tips.strokeColor=NSColor.white.withAlphaComponent(0.77).cgColor;tips.lineWidth=0.6
+        root.insertSublayer(facets,above:tips)
+        facets.fillColor=NSColor(calibratedRed:0.15,green:0.43,blue:0.65,alpha:0.45).cgColor
+        root.insertSublayer(crystals,above:facets)
+        root.addSublayer(chunks);root.addSublayer(splinters)
+        splinters.fillColor=tips.fillColor;splinters.strokeColor=tips.strokeColor
         dew.fillColor=NSColor.white.withAlphaComponent(0.76).cgColor
         for (i,l) in leaves.enumerated(){l.fillColor=Self.colors[i].cgColor;l.strokeColor=NSColor.brown.cgColor;l.lineWidth=0.55}
     }
     func clear(){
+        falling=[];facets.path=nil;chunks.path=nil;splinters.path=nil
         clusters.removeAll();films.removeAll();dry.removeAll()
         for l in [sheen,crystals,tips,dew]+leaves {l.path=nil}
     }
@@ -46,6 +88,7 @@ final class ExteriorTrim {
     func update(_ edges:[WeatherLedge],kind:SkyMode,dt:CGFloat,time:CGFloat,amount:CGFloat,
                 from:CGPoint,to:CGPoint,clean:Bool,radius:CGFloat)->[CGPoint] {
         let wet=CGMutablePath(),rime=CGMutablePath(),ice=CGMutablePath(),dots=CGMutablePath()
+        let shade=CGMutablePath()
         let litter=leaves.map{_ in CGMutablePath()}
         var loose=[CGPoint]()
         let cold=kind == .frost || kind == .ice
@@ -72,19 +115,28 @@ final class ExteriorTrim {
                     let load=e.visible(x) ? e.profile[e.slot(x)]:0
                     let target=min(1,sqrt(load/16))
                     group.delay[j]=max(0,group.delay[j]-dt)
-                    if clean && dist>0.15 {
-                        let u=max(0,min(1,((x-from.x)*dx+(y-from.y)*dy)/dist))
-                        let py=from.y+dy*u
-                        let hitY=max(y,min(y+tip.length*group.growth[j],py))
-                        if hypot(x-from.x-dx*u,hitY-py)<radius {
-                            if group.growth[j]>0.1 {loose.append(CGPoint(x:x,y:hitY))}
-                            group.growth[j]=0
+                    if clean && dist>0.15 && group.growth[j]>0 {
+                        let length=tip.length*group.growth[j]
+                        let keep=IceBreak.cut(base:CGPoint(x:x,y:y),length:length,lean:tip.lean*group.growth[j],from:from,to:to,radius:radius*0.52)
+                        if keep<1 {
+                            let cut=length*(1-keep)
+                            let origin=CGPoint(x:x+tip.lean*group.growth[j]*keep,y:y+length*keep)
+                            let area=cut*tip.width*sqrt(group.growth[j])*(1-keep)*0.5
+                            drop(origin,area:area,vx:max(-145,min(145,dx*4)),shard:cut)
+                            loose.append(origin)
+                            group.growth[j]*=keep
                             group.delay[j]=3.2
                         }
                     }
-                    if group.delay[j]>0 {continue}
-                    let step=dt*tip.rate*(0.015+amount*0.095)
-                    group.growth[j]+=max(-dt*0.18,min(step,target-group.growth[j]))
+                    if group.delay[j]<=0 {
+                        let step=dt*tip.rate*(0.015+amount*0.095)
+                        group.growth[j]+=max(-dt*0.18,min(step,target-group.growth[j]))
+                    }
+                    if group.growth[j]>0 {
+                        for other in edges where other.rect.minY>=y && other.rect.minY<y+tip.length && other.visible(x) {
+                            group.growth[j]=min(group.growth[j],max(0,(other.surface(x)-y)/tip.length))
+                        }
+                    }
                     let g=group.growth[j],length=g*tip.length,w=tip.width*sqrt(g)*0.5
                     if length<1 {continue}
                     func point(_ t:CGFloat,_ side:CGFloat)->CGPoint {
@@ -97,6 +149,11 @@ final class ExteriorTrim {
                     ice.addCurve(to:point(0.37,0.65),control1:point(0.7,0.46),control2:point(0.61,0.25))
                     ice.addQuadCurve(to:point(0,1),control:point(0.18,0.63))
                     ice.closeSubpath()
+                    shade.move(to:point(0,0.88))
+                    shade.addLine(to:point(0.42,0.57))
+                    shade.addLine(to:point(0.96,0))
+                    shade.addLine(to:point(0.32,-0.05))
+                    shade.closeSubpath()
                     rime.move(to:point(0.06,-0.54))
                     rime.addQuadCurve(to:point(0.8,-0.06),control:point(0.28,-0.1))
                 }
@@ -117,7 +174,9 @@ final class ExteriorTrim {
                 if clean && dist>0.15 {
                     let u=max(0,min(1,((x-from.x)*dx+(y-from.y)*dy)/dist))
                     if hypot(x-from.x-dx*u,y-from.y-dy*u)<radius {
-                        if strength[i]>0.28 {loose.append(p)}
+                        if strength[i]>0 {
+                            drop(p,area:strength[i]*14,vx:bottom ? dx*2:sign*14,shard:cold ? strength[i]*9:0)
+                        }
                         strength[i]=0;wait[i]=3.2
                     }
                 }
@@ -147,6 +206,7 @@ final class ExteriorTrim {
             }
             films[e.id]=strength;dry[e.id]=wait
         }
+        facets.path=shade
         sheen.lineWidth=cold ? 4:1.2;sheen.path=wet;crystals.path=rime;tips.path=ice;dew.path=dots
         for (i,l) in leaves.enumerated(){l.path=litter[i]}
         return loose

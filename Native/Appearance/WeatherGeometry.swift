@@ -3,6 +3,7 @@ import Foundation
 // All depths stop at the first exterior edge.
 struct SkySurface {
     let id:Int
+    let ends:SIMD4<Float>
     let span:SIMD4<Float> // left, right, y, front depth
     static func spans(_ edges:[WeatherLedge])->[Self] {
         var result=[Self]()
@@ -20,7 +21,7 @@ struct SkySurface {
                     i+=1
                 }
                 let b=e.rect.minX+CGFloat(i)*e.width
-                result.append(Self(id:e.id,span:SIMD4(Float(a),Float(b),Float(y),depth)))
+                result.append(Self(id:e.id,ends:SIMD4(a==e.rect.minX ? 1:0,i==e.mask.count ? 1:0,0,0),span:SIMD4(Float(a),Float(b),Float(y),depth)))
             }
         }
         return result.sorted{$0.span.z<$1.span.z}
@@ -72,19 +73,27 @@ enum SnowRidge {
     static func segments(_ edges:[WeatherLedge])->[SIMD4<Float>] {
         var lines=[SIMD4<Float>]()
         for e in edges where e.height>0.12 {
+            let heights=(0...e.profile.count).map{e.edgeHeight($0)}
+            func slope(_ i:Int)->Float {
+                let lo=max(0,i-1),hi=min(e.profile.count,i+1)
+                let dh=heights[lo]-heights[hi]
+                let dy=e.corner(CGFloat(hi)*e.width)-e.corner(CGFloat(lo)*e.width)
+                return Float((dh+dy)/(CGFloat(hi-lo)*e.width))
+            }
             for i in e.profile.indices where e.mask[i] {
                 let left=CGFloat(i)*e.width
                 let steps=min(left,e.rect.width-left-e.width)<e.radius ? 5:1
-                let h0=e.edgeHeight(i),h1=e.edgeHeight(i+1)
+                let h0=heights[i],h1=heights[i+1]
                 guard max(h0,h1)>0.12 else{continue}
                 let width=e.width/CGFloat(steps)
+                let a=slope(i),ds=(slope(i+1)-a)/Float(steps)
                 for k in 0..<steps {
                     let x=left+CGFloat(k)*width
                     let y=e.rect.minY+e.corner(x)
                     let rise=(h1-h0)/CGFloat(steps)
                     let h=h0+rise*CGFloat(k)
                     lines.append(SIMD4(Float(e.rect.minX+x),Float(y),Float(width),Float(h)))
-                    lines.append(SIMD4(Float(h+rise),Float(e.rect.minY+e.corner(x+width)-y),0,0))
+                    lines.append(SIMD4(Float(h+rise),Float(e.rect.minY+e.corner(x+width)-y),a+ds*Float(k),a+ds*Float(k+1)))
                 }
             }
         }

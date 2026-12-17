@@ -16,8 +16,8 @@ import Foundation
         edges[0].deposit(405,frozen:true)
         let ridge=SnowRidge.segments(edges)
         assert(ridge.count>2 && ridge.count%2==0)
-        _=edges[0].clearSweep(from:CGPoint(x:320,y:100),to:CGPoint(x:470,y:100))
-        assert(SnowRidge.segments(edges).isEmpty)
+        let loads=edges[0].clearSweep(from:CGPoint(x:320,y:100),to:CGPoint(x:470,y:100))
+        assert(!loads.isEmpty && edges[0].profile[edges[0].slot(405)]==0)
         assert(edges[0].cooldown[edges[0].slot(405)]>3)
         let cover=CGRect(x:520,y:330,width:950,height:400)
         let exclusions=[app,cover,button,app]

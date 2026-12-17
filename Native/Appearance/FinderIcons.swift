@@ -39,6 +39,11 @@ final class FinderIcons {
             return out as? [AXUIElement] ?? []
         }
         var queue=children(app).map{($0,0)},index=0
+        var desktop:CFTypeRef?
+        if AXUIElementCopyAttributeValue(app,"AXDesktop" as CFString,&desktop) == .success,
+           let desktop=desktop,CFGetTypeID(desktop)==AXUIElementGetTypeID() {
+            queue.insert((desktop as! AXUIElement,0),at:0)
+        }
         var frames=[CGRect]()
         while index<queue.count && index<360 && ProcessInfo.processInfo.systemUptime<deadline {
             let (node,depth)=queue[index];index+=1
@@ -50,13 +55,14 @@ final class FinderIcons {
                 queue+=children(node).map{($0,depth+1)}
                 continue
             }
-            guard ["AXImage","AXIcon","AXButton","AXCell"].contains(role),
+            guard ["AXLayoutItem","AXImage","AXIcon","AXButton","AXCell"].contains(role),
                   CFGetTypeID(a[1])==AXValueGetTypeID(),CFGetTypeID(a[2])==AXValueGetTypeID() else{continue}
             var p=CGPoint.zero,s=CGSize.zero
             guard AXValueGetValue(a[1] as! AXValue,.cgPoint,&p),AXValueGetValue(a[2] as! AXValue,.cgSize,&s),
                   min(s.width,s.height)>=16,max(s.width,s.height)<=300 else{continue}
             let side=min(s.width,s.height)*0.86
-            frames.append(CGRect(x:p.x+(s.width-side)/2,y:p.y+2,width:side,height:side))
+            let frame=CGRect(x:p.x+(s.width-side)/2,y:p.y+2,width:side,height:side)
+            if !frames.contains(frame){frames.append(frame)}
         }
         return frames
     }

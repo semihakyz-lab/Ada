@@ -69,7 +69,9 @@ final class WeatherMetal {
         let desired=min(Float(capacity),base*(0.28+intensity*1.8+pow(max(0,intensity-0.85)/0.15,4)*48))
         let count=max(32,Int(desired*budget))
         let frame=[input.scene,input.air,input.mouse,V(Float(previous),min(1,2.5*base/Float(count)),base*(0.28+intensity*1.8),0)]
-        var rects=input.surfaces.map{$0.span}
+        var rects=[V]()
+        rects.reserveCapacity(2*input.surfaces.count)
+        for item in input.surfaces {rects.append(item.span);rects.append(item.ends)}
         if rects.isEmpty {rects.append(.zero)}
         guard let c=integrate,let r=draw,let drawable=layer.nextDrawable(),
               let cb=queue?.makeCommandBuffer(),let surface=device.makeBuffer(bytes:rects,length:rects.count*16),

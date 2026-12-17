@@ -34,7 +34,7 @@ kernel void integrate(device Drop *drops [[buffer(0)]], constant Frame& f [[buff
     uint first=0,limit=uint(f.air.w);
     while(first<limit) {
         uint mid=(first+limit)/2;
-        if(surfaces[mid].z<old.y-6.f)first=mid+1;
+        if(surfaces[mid*2].z<old.y-6.f)first=mid+1;
         else limit=mid;
     }
     if(d.pos.w==1.f){
@@ -42,15 +42,24 @@ kernel void integrate(device Drop *drops [[buffer(0)]], constant Frame& f [[buff
         float2 target=float2(f.air.x*(.8f+z*.4f)+gust*(snow?24.f:10.f),fall);
         // Flow separates near the two upper corners of a ledge.
         for(uint j=first;j<uint(f.air.w);++j){
-            float4 e=surfaces[j];
+            float4 e=surfaces[j*2];
             if(e.z<old.y-6.f) continue;
             if(e.z>old.y+85.f) break;
             if(z>e.w || old.x<e.x-38.f || old.x>e.y+38.f) continue;
-            float side=old.x<(e.x+e.y)*.5f?-1.f:1.f;
+            float2 ends=surfaces[j*2+1].xy;
+            if(ends.x+ends.y==0.f)continue;
+            float side=(ends.y==0.f || (ends.x>0.f && old.x<(e.x+e.y)*.5f))?-1.f:1.f;
             float edge=side<0.f?e.x:e.y;
             float w=max(0.f,1.f-length(old-float2(edge,e.z))/70.f);
-            target.x+=side*w*(snow?86.f:48.f);
-            target.y*=1.f-w*.48f;
+            if(snow){
+                float incident=max(0.f,-side*f.air.x);
+                float q=w*incident/(incident+55.f);
+                target.x*=1.f-.72f*q;
+                target.y*=1.f-.32f*q;
+            }else{
+                target.x+=side*w*48.f;
+                target.y*=1.f-w*.48f;
+            }
         }
         d.vel.xy+= (target+push-d.vel.xy)*min(1.f,dt*(snow?5.f:14.f));
         d.pos.z=clamp(z+dt*.038f*sin(phi+t),.01f,.99f);
@@ -62,7 +71,7 @@ kernel void integrate(device Drop *drops [[buffer(0)]], constant Frame& f [[buff
     d.pos.xy+=d.vel.xy*dt;
     if(d.pos.w==1.f && d.pos.y>old.y){
         for(uint j=first;j<uint(f.air.w);++j){
-            float4 e=surfaces[j];
+            float4 e=surfaces[j*2];
             if(e.z<old.y || z>e.w)continue;
             if(e.z>d.pos.y)break;
             float x=mix(old.x,d.pos.x,(e.z-old.y)/(d.pos.y-old.y));
@@ -97,9 +106,9 @@ vertex Out crystal(device const float4 *mesh [[buffer(0)]],device const Drop *dr
     if(i<uint(f.config.x))d=drops[i]; float3 p=mesh[2*v].xyz,n=mesh[2*v+1].xyz;
     bool snow=f.air.z>.5f;
     float z=d.pos.z,phase=d.vel.w,angle=f.scene.w+phase;
-    float zoom=1.f/(1.65f-z*.95f);
+    float zoom=1.f/(1.86f-z*1.26f);
     float radius=(snow?4.1f:1.45f)*zoom;
-    radius+=.85f*(1.f-smoothstep(.05f,.45f,z));
+    radius+=.44f*(1.f-smoothstep(.05f,.45f,z));
     float stretch=1.f;
     if(snow) {
         float tilt=1.28f*sin(angle*1.7f);
@@ -136,8 +145,8 @@ vertex Out ridge(device const float4 *lines [[buffer(0)]],constant Frame& f [[bu
     float2 p=float2(line.x+u*line.z,line.y+u*lines[i*2+1].y-h*cos(angle));
     Out o;
     o.position=float4(p/f.scene.xy*float2(2.f,-2.f)+float2(-1.f,1.f),.2f-.15f*sin(angle)*h/(h+15.f),1.f);
-    o.normal=normalize(float3((line.w-endHeight+lines[i*2+1].y)/line.z,-cos(angle),sin(angle)));
-    o.param=float4(1,1,-1,1);
+    o.normal=normalize(float3(mix(lines[i*2+1].z,lines[i*2+1].w,u),-cos(angle),sin(angle)));
+    o.param=float4(cos(angle),h,-1.f,p.x);
     return o;
 }
 fragment float4 frost(Out in [[stage_in]]) {
@@ -153,8 +162,16 @@ fragment float4 frost(Out in [[stage_in]]) {
     float softness=mix(.24f,1.f,smoothstep(0.f,.5f,in.param.x));
     float coverage=mix(smoothstep(-1.f,.45f,in.param.w),1.f,in.param.y);
     if(in.param.z<0.f) {
-        float3 bank=mix(float3(.47f,.68f,.87f),float3(.99f,1.f,1.f),diffuse);
-        return float4(bank*.93f,.93f);
+        // Contact occlusion at the sill, a soft shoulder and a granular sunlit crest.
+        float elevation=in.param.x;
+        float contact=exp(-max(0.f,elevation*in.param.y)*.42f);
+        float grain=fract(52.982f*fract(dot(floor(in.position.xy),float2(.06711f,.00584f))))-.5f;
+        float slopeLight=saturate(dot(n,normalize(float3(-.52f,-.85f,.36f))));
+        float3 ambient=mix(float3(.56f,.70f,.83f),float3(.94f,.98f,1.f),smoothstep(.03f,.92f,elevation));
+        float3 bank=ambient+float3(.105f,.081f,.059f)*slopeLight;
+        bank+=grain*.052f+.04f*spec;
+        bank*=1.f-.23f*contact;
+        return float4(saturate(bank)*.97f,.97f);
     }
     float alpha=in.param.z*(.2f+.68f*in.param.x)*softness*coverage;
     float focus=smoothstep(.05f,.45f,in.param.x);

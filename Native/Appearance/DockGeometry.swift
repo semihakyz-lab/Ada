@@ -32,12 +32,12 @@ final class DockGeometry {
         }
         var frames=[(Int,CGRect)]()
         let keys=[kAXPositionAttribute,kAXSizeAttribute] as CFArray
-        for list in children(dock).prefix(2) {
+        for list in children(dock).prefix(12) {
             for (i,item) in children(list).prefix(96).enumerated() {
                 var values:CFArray?
                 AXUIElementSetMessagingTimeout(item,0.04)
                 let status=AXUIElementCopyMultipleAttributeValues(item,keys,[],&values)
-                if status == .cannotComplete {return []}
+                if status == .cannotComplete {continue}
                 guard status == .success, let pair=values as? [AnyObject],pair.count==2,
                       CFGetTypeID(pair[0])==AXValueGetTypeID(), CFGetTypeID(pair[1])==AXValueGetTypeID() else{continue}
                 var p=CGPoint.zero,s=CGSize.zero

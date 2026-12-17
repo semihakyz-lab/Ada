@@ -145,6 +145,10 @@ final class IslandCoordinator: NSObject,NSWindowDelegate,NSMenuDelegate {
         weatherScene.island=panel
         weatherScene.amount=CGFloat(tools.intensity)
         weatherScene.overrideWind=tools.manualWind ? CGFloat(tools.direction)*3:nil
+        if !tools.manualWind,tools.desktopMode == .snow,!tools.weather.isEmpty,let bearing=tools.windFrom {
+            // Meteorological bearing describes the direction the wind comes from.
+            weatherScene.overrideWind=CGFloat(-sin(bearing * .pi/180))*CGFloat(min(100,tools.wind))*3
+        }
         weatherScene.cleaning=tools.scraper
         weatherScene.physics=tools.physics
         let show=skyVisibility.allows(tools.desktopMode == nil ? nil:placement.display){ [weak self] in self?.update() }

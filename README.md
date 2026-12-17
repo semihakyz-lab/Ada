@@ -1,7 +1,15 @@
-# Ada 3.9.0
+# Ada 3.9.1
+
+[Ada’yı indir](https://github.com/semihakyz-lab/Ada/releases/latest/download/Ada-Kur.zip) · [Sürümler](https://github.com/semihakyz-lab/Ada/releases)
 
 macOS 12 ve üzeri için Intel ve Apple Silicon destekli masaüstü adası. Pano, notlar, medya, dosya rafı, ayna, toplantılar ve hızlı işlemler yerel çalışır. [Türkçe sözleşme](Sozlesme.txt) · [Kullanım](Kurulum.txt) · [Güvenlik bildirimi](SECURITY.md)
 [3D hava modu ve mimari](Hava-Mimarisi.md)
+
+## 3.9.1 · Rüzgâr ve kar birikimi
+
+Araçlar → Eğlence modu → Kar yolunu açıp Yüzeylerde birikim ve İmleçle temizle seçeneklerini etkinleştir. Rüzgârı ters yöne çevirince yeni kar karşı köşeye yığılır. Kenarda yük bir süre ağır kalırsa kar topak hâlinde kopar. Kürek ve çekçek birikimi hareket yönünde iter. Sarkıtları uçtan kırabilirsin.
+
+Simgelerde birikim doğrudan sürümde macOS’un Erişilebilirlik izniyle bildirdiği Dock ve masaüstü simgelerinde çalışır. Tam ekranda efektler durur.
 
 ## 3.9.0 · İmzalı güncelleme
 

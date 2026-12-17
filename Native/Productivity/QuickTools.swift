@@ -38,6 +38,7 @@ final class QuickTools: ObservableObject {
     @Published var weather = ""
     private(set) var weatherCode = -1
     private(set) var daylight = true
+    private(set) var windFrom:Double?
     private(set) var wind = 0
     private(set) var weatherTime = 0.0
     private var weatherCity = ""
@@ -206,7 +207,7 @@ final class QuickTools: ObservableObject {
             weatherCity=city;hours=[];weather="";weatherCode = -1;weatherTime=0;onChange()
         }
         guard let coords=cities[city]?.split(separator:","),coords.count==2,
-              let url=URL(string:"https://api.open-meteo.com/v1/forecast?latitude=\(coords[0])&longitude=\(coords[1])&current=temperature_2m,weather_code,is_day,wind_speed_10m&hourly=temperature_2m&forecast_hours=5") else{return}
+              let url=URL(string:"https://api.open-meteo.com/v1/forecast?latitude=\(coords[0])&longitude=\(coords[1])&current=temperature_2m,weather_code,is_day,wind_speed_10m,wind_direction_10m&hourly=temperature_2m&forecast_hours=5") else{return}
         let requested=city
         weatherTask=DirectHTTPS.session.dataTask(with:url){[weak self] data,response,_ in
             guard (response as? HTTPURLResponse)?.statusCode==200,let data=data,data.count<100000, let json=try? JSONSerialization.jsonObject(with:data) as? [String:Any],
@@ -219,6 +220,7 @@ final class QuickTools: ObservableObject {
                 let hourly=json["hourly"] as? [String:Any]
                 self.hours=Array(((hourly?["temperature_2m"] as? [Double]) ?? []).prefix(5)).filter{(-100...80).contains($0)}.map{Int($0.rounded())}
                 self.weatherCode=code;self.daylight=day==1
+                self.windFrom=current["wind_direction_10m"] as? Double
                 self.wind=Int(min(500,max(0,windSpeed)).rounded())
                 self.weatherTime=Date().timeIntervalSince1970
                 self.weather="\(Int(value.rounded()))°";self.onChange()

@@ -33,7 +33,7 @@ final class DockCaps {
     deinit {panel?.orderOut(nil)}
     func align(_ dock:CGRect?,screen:CGRect,windows:[CGRect]){
         guard let dock=dock,dock.height>10,dock.width>30 else{hide();return}
-        let area=dock.integral
+        let area=dock.insetBy(dx:-6,dy:-64).intersection(CGRect(origin:.zero,size:screen.size)).integral
         let frame=CGRect(x:screen.minX+area.minX,y:screen.maxY-area.maxY,width:area.width,height:area.height)
         if panel==nil {
             let p=NSPanel(contentRect:frame,styleMask:[.borderless,.nonactivatingPanel],backing:.buffered,defer:false)
@@ -77,6 +77,8 @@ final class DockCaps {
                 path.addLine(to:CGPoint(x:end,y:y2));path.closeSubpath()
             }
             l.path=path
+            l.shadowPath=path;l.shadowRadius=1.7;l.shadowOffset=CGSize(width:0.5,height:1.7)
+            l.shadowOpacity=0.38;l.shadowColor=NSColor(calibratedRed:0.04,green:0.19,blue:0.34,alpha:1).cgColor
             l.fillColor=(kind == .autumn ? NSColor.systemOrange:kind == .snow ? NSColor.white:NSColor.systemCyan.withAlphaComponent(0.74)).cgColor
             l.strokeColor=NSColor.white.withAlphaComponent(0.52).cgColor;l.lineWidth=0.6
         }

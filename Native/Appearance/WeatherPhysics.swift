@@ -40,6 +40,27 @@ struct WeatherLedge {
     var profile=[CGFloat]()
     var cooldown=[CGFloat]()
     var shake=WindowShake()
+    var clearance=[CGFloat]()
+    var fracture=[CGFloat](repeating:0,count:2)
+    var cycles=[Int](repeating:0,count:2)
+    // A ledge under another window fills the gap, then feeds its exposed sides.
+    mutating func conform() {
+        guard !clearance.isEmpty else{return}
+        var i=0
+        while i<profile.count {
+            if !mask[i] || cooldown[i]>0 || !clearance[i].isFinite {i+=1;continue}
+            let start=i
+            while i<profile.count && mask[i] && cooldown[i]<=0 && clearance[i].isFinite {i+=1}
+            let left=start>0 && mask[start-1] && cooldown[start-1]<=0
+            let right=i<profile.count && mask[i] && cooldown[i]<=0
+            guard left || right else{continue}
+            for j in start..<i where profile[j]>clearance[j] {
+                let target=left && (!right || j-start<i-j) ? start-1:i
+                profile[target]+=profile[j]-clearance[j]
+                profile[j]=clearance[j]
+            }
+        }
+    }
     var radius:CGFloat=0
     func corner(_ x:CGFloat)->CGFloat {
         let d=max(0,radius-min(x,rect.width-x))
@@ -50,7 +71,9 @@ struct WeatherLedge {
         let right=i<mask.count && mask[i] ? profile[i]:0
         let distance=min(CGFloat(i)*width,rect.width-CGFloat(i)*width)
         let taper=min(1,sqrt(max(0,distance/max(1,radius))))
-        return (left+right)*0.5*taper
+        let h=(left+right)*0.5*taper
+        if clearance.isEmpty {return h}
+        return min(h,clearance[max(0,i-1)],clearance[min(i,mask.count-1)])
     }
     // Two opposite sweeps per tick keep the cost independent of particle count.
     mutating func settle(frozen:Bool) {
@@ -68,14 +91,39 @@ struct WeatherLedge {
             }
         }
     }
-    mutating func spill()->[(CGPoint,CGFloat,CGFloat)] {
+    mutating func spill(snow:Bool=false,dt:CGFloat=1/30)->[(CGPoint,CGFloat,CGFloat)] {
         guard profile.count>1 else{return []}
         var result=[(CGPoint,CGFloat,CGFloat)]()
         for i in [0,profile.count-1] where mask[i] && cooldown[i]<=0 {
-            let excess=profile[i]-5
-            guard excess>0 else{continue}
-            profile[i]-=excess
             let right=i != 0
+            let k=right ? 1:0
+            var excess:CGFloat=0
+            if snow {
+                // Cohesive slab: failure depends on sustained load, not each new flake.
+                let n=min(profile.count/2,max(2,Int(24/width)))
+                let direction=right ? -1:1
+                var cells=[Int]()
+                for j in 0..<n {
+                    let index=i+j*direction
+                    guard mask[index],cooldown[index]<=0 else{break}
+                    cells.append(index)
+                }
+                let phase=CGFloat(id%197)*2.37+CGFloat(cycles[k])*3.71+CGFloat(k)*1.81
+                let strength=(rect.width<100 ? 11.0:19.0)+3.5*sin(phase)
+                let load=cells.reduce(CGFloat.zero){$0+profile[$1]}/CGFloat(cells.count)
+                guard load>strength else{fracture[k]=max(0,fracture[k]-dt);continue}
+                fracture[k]+=dt*min(2,0.52+(load-strength)/strength)
+                guard fracture[k]>=1 else{continue}
+                fracture[k]=0;cycles[k]+=1
+                for (j,index) in cells.enumerated() {
+                    let part=profile[index]*(0.64+0.1*cos(phase))*(1-CGFloat(j)/CGFloat(cells.count))
+                    profile[index]-=part;excess+=part
+                }
+            } else {
+                excess=profile[i]-5
+                guard excess>0.15 else{continue}
+                profile[i]-=excess
+            }
             let pt=CGPoint(x:right ? rect.maxX:rect.minX,y:rect.minY+radius*0.35)
             result.append((pt,right ? 1:-1,excess))
         }
@@ -88,10 +136,46 @@ struct WeatherLedge {
         let t=local/width-CGFloat(i)
         return max(0,rect.minY+corner(local)-edgeHeight(i)*(1-t)-edgeHeight(i+1)*t)
     }
-    mutating func deposit(_ x:CGFloat, frozen:Bool,intensity:CGFloat=1){
+    // Project the final few centimetres of flight onto a stagnation zone.
+    // Concentrate the incoming flux without duplicating flakes or crossing a mask.
+    func driftSlot(_ index:Int,wind:CGFloat)->Int {
+        guard abs(wind)>0.01 else{return index}
+        let direction=wind>0 ? 1:-1
+        let distance=CGFloat(wind>0 ? index:profile.count-1-index)*width+width/2
+        let reach=min(rect.width*0.66,65+abs(wind)*0.45)
+        guard distance<reach else{return index}
+        let core=min(reach*0.38,radius+reach*0.12)
+        let capture=abs(wind)/(abs(wind)+44)
+        let weight=capture*exp(-pow((distance-core)/(reach*0.48),2))
+        let shift=Int(((core-distance)*weight/width).rounded())*direction
+        let target=index+shift
+        guard shift != 0,mask.indices.contains(target) else{return index}
+        for i in min(index,target)...max(index,target) where !mask[i] || cooldown[i]>0 {return index}
+        return target
+    }
+    // Thresholded saltation. Traverse upwind so a grain only moves once per tick.
+    mutating func transportSnow(wind:CGFloat,dt:CGFloat){
+        let speed=abs(wind)
+        guard speed>38,dt>0,profile.count>1 else{return}
+        let sign=wind>0 ? 1:-1
+        let flux=min(0.45,dt*(speed-38)*0.006/width)
+        for j in 1..<profile.count {
+            let from=wind>0 ? profile.count-1-j:j
+            let to=from+sign
+            guard mask[from],mask[to],cooldown[from]<=0,cooldown[to]<=0 else{continue}
+            let d=CGFloat(profile.count-1-j)*width
+            let shelter=min(1,d/max(1,radius*2+8))
+            let slope=(profile[from]-profile[to])/width
+            let moved=min(2,max(0,profile[from]-0.65))*flux*shelter*min(1.5,max(0,1+slope*2))
+            profile[from]-=moved
+            profile[to]+=moved
+        }
+    }
+    mutating func deposit(_ x:CGFloat, frozen:Bool,intensity:CGFloat=1,wind:CGFloat=0){
         guard visible(x) else{return}
-        let center=slot(x)
-        if cooldown[center]>0 {return}
+        let source=slot(x)
+        if cooldown[source]>0 {return}
+        let center=frozen ? driftSlot(source,wind:wind):source
         let range=frozen ? 3:5
         let mass=(frozen ? 0.36:0.075)*max(0.01,min(1,intensity))
         profile[center]+=mass
@@ -103,22 +187,52 @@ struct WeatherLedge {
             }
         }
     }
-    mutating func clearSweep(from:CGPoint,to:CGPoint,radius:CGFloat=64)->[CGPoint] {
-        guard max(from.y,to.y)>=rect.minY-height-radius,min(from.y,to.y)<=rect.minY+68 else{return []}
+    // Volume in square screen points, independent of each ledge's sampling pitch.
+    mutating func clearSweep(from:CGPoint,to:CGPoint,radius:CGFloat=64,frozen:Bool=true)->[SweepLoad] {
+        guard max(from.y,to.y)>=rect.minY-height-radius,min(from.y,to.y)<=rect.minY+radius else{return []}
         let dx=to.x-from.x,dy=to.y-from.y,d2=dx*dx+dy*dy
-        guard d2>1 else{return []}
-        var loose=[CGPoint]()
-        for i in profile.indices where mask[i] {
-            let x=rect.minX+(CGFloat(i)+0.5)*width,y=max(rect.minY-profile[i],min(rect.minY,from.y+dy*max(0,min(1,dx == 0 ? 0.5:(x-from.x)/dx))))
-            let u=max(0,min(1,((x-from.x)*dx+(y-from.y)*dy)/d2))
-            let distance=hypot(x-from.x-u*dx,y-from.y-u*dy)
-            if distance<radius {
+        guard d2>0.15 else{return []}
+        var runs=[SweepLoad]()
+        var i=0
+        while i<profile.count {
+            if !mask[i] {i+=1;continue}
+            let first=i
+            var lo=profile.count,hi = -1,volume:CGFloat=0
+            while i<profile.count && mask[i] {
+                defer {i+=1}
+                let x=rect.minX+(CGFloat(i)+0.5)*width
+                let base=rect.minY+corner(x-rect.minX)
+                let y=max(base-profile[i],min(base,from.y+dy*max(0,min(1,dx == 0 ? 0.5:(x-from.x)/dx))))
+                let u=max(0,min(1,((x-from.x)*dx+(y-from.y)*dy)/d2))
+                let distance=hypot(x-from.x-u*dx,y-from.y-u*dy)
+                guard distance<radius else{continue}
+                lo=min(lo,i);hi=max(hi,i)
+                let cut=profile[i]*min(1,(radius-distance)/(radius*0.25))
+                volume+=cut*width;profile[i]-=cut
                 cooldown[i]=3.2
-                if profile[i]>0.12 {loose.append(CGPoint(x:x,y:y))}
-                profile[i]*=max(0,(distance-radius*0.75)/(radius*0.25))
+            }
+            guard volume>0 else{continue}
+            // Downward strokes part the bank. A sideways stroke rolls it ahead.
+            let right=0.5+0.5*max(-1,min(1,dx*2/sqrt(d2)))
+            for side in [-1,1] {
+                let mass=volume*(side>0 ? right:1-right)
+                guard mass>0 else{continue}
+                let start=side>0 ? hi+1:lo-1
+                let count=min(frozen ? 5:9,side>0 ? i-start:start-first+1)
+                let x=rect.minX+CGFloat(side>0 ? hi+1:lo)*width
+                let point=CGPoint(x:x,y:surface(x))
+                if count>0 {
+                    let total=CGFloat(count*(count+1))/2
+                    for n in 0..<count {
+                        let k=start+n*side
+                        profile[k]+=mass/width*CGFloat(count-n)/total
+                        cooldown[k]=0
+                    }
+                }
+                runs.append(SweepLoad(p:point,side:CGFloat(side),area:mass,falling:count==0))
             }
         }
-        return loose
+        return runs
     }
     var mask=[Bool]()
     var width:CGFloat {rect.width/CGFloat(mask.count)}
@@ -144,12 +258,24 @@ struct WeatherLedge {
             edge.cooldown=Array(repeating:0,count:count)
             if let values=previous?.cooldown,values.count==count {edge.cooldown=values}
             edge.shake=previous?.shake ?? WindowShake()
+            if let old=previous {edge.fracture=old.fracture;edge.cycles=old.cycles}
+            let roofs=windows.compactMap { key,box -> CGRect? in
+                guard key != id,box.maxY<=r.minY,box.maxX>r.minX,box.minX<r.maxX else{return nil}
+                return box
+            }
             if let values=previous?.profile,values.count==count {edge.profile=values}
             else if let previous=previous,!previous.profile.isEmpty {
                 edge.profile=(0..<count).map{previous.profile[$0*previous.profile.count/count]}
             } else {edge.profile=Array(repeating:0,count:count)}
             for i in 0..<count {
                 let test=CGRect(x:r.minX+CGFloat(i)*unit,y:r.minY-13,width:unit,height:14)
+                if !roofs.isEmpty {
+                    var gap=CGFloat.infinity
+                    for roof in roofs where roof.minX<test.maxX && roof.maxX>test.minX {
+                        gap=min(gap,r.minY-roof.maxY)
+                    }
+                    edge.clearance.append(gap)
+                }
                 edge.mask.append(!above.contains{$0.intersects(test)})
             }
             if edge.mask.contains(true){result.append(edge)}
@@ -210,8 +336,12 @@ struct WindowShake {
 // exposed edges and roll back into the low-speed wake behind them.
 enum SkyFlow {
     static func velocity(at p:CGPoint, boxes:[CGRect], time:CGFloat, speed:CGFloat, screen:CGFloat)->CGPoint {
+        let flip:CGFloat=speed<0 ? -1:1
+        let speed=abs(speed)
+        let p=CGPoint(x:p.x*flip,y:p.y)
         var vx=speed, vy:CGFloat=0
-        for r in boxes {
+        for box in boxes {
+            let r=flip>0 ? box:CGRect(x:-box.maxX,y:box.minY,width:box.width,height:box.height)
             let span=min(155,max(24,r.height*0.48))
             let gap=r.minX-p.x
             if gap>span || p.x>r.maxX+span*1.5 || p.y<r.minY-span || p.y>r.maxY+span {continue}
@@ -235,7 +365,7 @@ enum SkyFlow {
                 vx*=1-0.62*roll
             }
         }
-        return CGPoint(x:min(speed*1.65,vx),y:max(-speed*1.6,min(speed*1.6,vy)))
+        return CGPoint(x:flip*min(speed*1.65,vx),y:max(-speed*1.6,min(speed*1.6,vy)))
     }
 
     // Keep even fast particles outside solid faces between timer ticks.
@@ -281,5 +411,52 @@ struct IceCluster {
             x+=22+random()*82
         }
         return tips
+    }
+}
+
+struct SweepLoad {
+    let p:CGPoint,side:CGFloat,area:CGFloat,falling:Bool
+}
+
+struct FallingLoad {
+    var p:CGPoint,v:CGPoint
+    let area:CGFloat
+    var shard:CGFloat=0
+    var angle:CGFloat=0
+    var fluffy=false
+    mutating func advance(dt:CGFloat,wind:CGFloat,edges:inout [WeatherLedge],height:CGFloat)->Bool {
+        let old=p
+        v.x+=(wind-v.x)*(1-exp(-dt*(shard>0 ? 0.22:0.65)))
+        let gravity:CGFloat=fluffy ? 480:980
+        p.x+=dt*v.x;p.y+=dt*(v.y+gravity*dt/2)
+        v.y+=dt*gravity
+        if fluffy {v.y=min(280,v.y)}
+        angle+=dt*v.x*0.055
+        for j in edges.indices where edges[j].catches(old,p) {
+            let top=edges[j].surface(p.x)
+            let x=old.x+(p.x-old.x)*(top-old.y)/(p.y-old.y)
+            let k=edges[j].slot(x)
+            guard edges[j].mask[k] else{continue}
+            let gain=area/edges[j].width
+            edges[j].profile[k]+=gain
+            edges[j].cooldown[k]=0
+            return false
+        }
+        return p.y<=height+shard+15
+    }
+}
+
+enum IceBreak {
+    static func cut(base:CGPoint,length:CGFloat,lean:CGFloat,from:CGPoint,to:CGPoint,radius:CGFloat)->CGFloat {
+        guard length>0 else{return 0}
+        let dx=to.x-from.x,dy=to.y-from.y
+        let n=max(1,Int(ceil(length/2)))
+        for i in 0...n {
+            let t=CGFloat(i)/CGFloat(n)
+            let x=base.x+lean*t-from.x,y=base.y+length*t-from.y
+            let u=max(0,min(1,(x*dx+y*dy)/max(0.001,dx*dx+dy*dy)))
+            if hypot(x-u*dx,y-u*dy)<radius {return t}
+        }
+        return 1
     }
 }
