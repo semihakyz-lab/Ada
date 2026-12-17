@@ -1,4 +1,4 @@
-# Ada 3.9.2
+# Ada
 
 [Ada’yı indir](https://github.com/semihakyz-lab/Ada/releases/latest/download/Ada-Kur.zip) · [Kurulumda sorun giderme](#kurulumda-sorun-giderme) · [Sürümler](https://github.com/semihakyz-lab/Ada/releases)
 
@@ -27,25 +27,7 @@ Dock ve Finder için ayrı bir izin yok. Ada, simge konumlarını okumak için *
 3. Tam ekrandan çık, Dock’u görünür yap. **Araçlar → Eğlence modu → Kar** seçeneğini aç ve **Yüzeylerde birikim** ayarını etkinleştir.
 4. 3.9.2 ve sonrasında panelin altındaki izin durumuna ve simge sayılarına bak. **Erişilebilirlik açık** görünürken sayaç sıfırsa Ada o ekranda simge konumlarını alamamıştır. Ek izin vermene gerek yok. Görünür simgeler varken sorun sürerse macOS sürümünü ve iki sayacı bildir. Dosya adlarını paylaşmana gerek yok.
 
-## 3.9.2 · Kürek ve simge algılama
-
-Kürek yalnızca ulaştığı kar katmanını iter. Karın eğimi aynı karede dengelenir. Eğlence modu paneli, Erişilebilirlik durumunu ve algılanan simge sayılarını gösterir.
-
-## 3.9.1 · Rüzgâr ve kar birikimi
-
-Araçlar → Eğlence modu → Kar yolunu açıp Yüzeylerde birikim ve İmleçle temizle seçeneklerini etkinleştir. Rüzgârı ters yöne çevirince yeni kar karşı köşeye yığılır. Kenarda yük bir süre ağır kalırsa kar topak hâlinde kopar. Kürek ve çekçek birikimi hareket yönünde iter. Sarkıtları uçtan kırabilirsin.
-
-Simgelerde birikim doğrudan sürümde macOS’un Erişilebilirlik izniyle bildirdiği Dock ve masaüstü simgelerinde çalışır. Tam ekranda efektler durur.
-
-## 3.9.0 · İmzalı güncelleme
-
-Doğrudan sürümde menü çubuğundaki Ada simgesinden **Güncellemeleri denetle…** seçeneğini kullan. GitHub sorgusu ve indirme için ayrı onay istenir. Ada imzalı sürüm bilgisini, ZIP özetini, kurucunun kod imzasını ve kimliğini denetler. Doğrulama başarılıysa kurucu açılır ve Ada kapanır. Kurulumu kullanıcı tamamlar. Mağaza sürümü bu kodu içermez. [Yayın ve imzalama](Release/README.md)
-
-## 3.8.1
-
-Kulaklık bildirimi, yüzen ada ve çentikte aynı merkezden iki yana genişler. Ekranın kenarına yakın konumlarda pencere ekrana sığacak kadar içeri kayar.
-
-## 3.8
+## Kullanım
 
 **Hareket ve bildirimler** · Bir pano kaydı, odak süresinin bitmesi veya AirPods bağlantısı Ada’nın genişliğini ve içeriğini değiştirir. Kopyalanan içerik bildirimde gösterilmez. Ada kendi olaylarını kullanır. Başka uygulamaların Bildirim Merkezi mesajlarını okumaz.
 
@@ -54,8 +36,6 @@ Kulaklık bildirimi, yüzen ada ve çentikte aynı merkezden iki yana genişler.
 **Renk** · Pano → Büyüteç ekranın tek karesini belleğe alır. Tıkla veya Esc ile iptal et. Büyüteç açıldığında varsayılan seçim yöntemi olur. Tercihler → Gizlilik ile kapatabilirsin. Kart beş ton ve oturumdaki son sekiz rengi gösterir. Kontrast puanları normal boyuttaki siyah ve beyaz metin için WCAG AA 4,5 ve AAA 7 eşiklerine dayanır. Renk adları yaklaşık değerlerdir.
 
 **Araçlar → Ada’ya sor** · Gemini ile soru sormak ve Türkçeye çevirmek için kendi API anahtarını her gönderimde gir. Her istek bağımsızdır. Anahtar ve sohbet diske yazılmaz. Aynı bölümden masaüstündeki saat ve hava kartını ayrı ayrı açabilirsin. Hava kartı onayladığın şehrin tahminini kullanır.
-
-## 3.7
 
 Pano → Renk seçici ve renk çemberi, örneklenen rengi imlecin yanındaki geçici kartta gösterir. HEX, RGB, HSL, CMYK ve SwiftUI seçenekleri aynı örneği dönüştürür. Pano geçmişindeki HEX kartlarında **Kodlar** düğmesi bulunur. Bu işlem ek ağ isteği veya ayrı renk arşivi oluşturmaz. Seçilen kodlar, pano geçmişi açıksa normal pano kurallarına tabidir.
 
@@ -74,6 +54,8 @@ Ada-Kur.zip içindeki **Ada Kurulumu.app** uygulamasını aç. Sözleşme onayı
 Çember ek bir klavye izleme izni istemez. Tercihler → Kısayollar üzerinden her genel kısayolu değiştirebilir, devre dışı bırakabilir veya varsayılana döndürebilirsin. Esc ve ⌘1–9 menü içi sabit tuşlardır.
 
 ## Oturum açma ve güncelleme
+
+Doğrudan sürümde menü çubuğundaki Ada simgesinden **Güncellemeleri denetle…** seçeneğini kullan. GitHub sorgusu ve indirme için ayrı onay istenir. Ada imzalı sürüm bilgisini, ZIP özetini, kurucunun kod imzasını ve kimliğini denetler. Doğrulama başarılıysa kurucu açılır ve Ada kapanır. Kurulumu kullanıcı tamamlar. Mağaza sürümü bu kodu içermez. [Yayın ve imzalama](Release/README.md)
 
 Doğrudan sürüm ilk çalıştırmada giriş öğesi kaydını bir kez dener. Menü çubuğundaki Ada → Oturum açıldığında başlat seçeneği sistemdeki gerçek durumu gösterir. Sistem Ayarları’ndan kapatılan kayıt kendiliğinden yenilenmez.
 
@@ -130,8 +112,8 @@ GitHub Actions iş akışı iki paketi temiz macOS ortamında derler ve her kayn
 
 Ada kaynak kodu [MIT](LICENSE). Lucide simgelerinin [lisans bildirimi](Lucide-LICENSE.txt) ayrıca geçerlidir.
 
-Ada 3.5 kullanım notları
------------------------
+## Kullanım notları
+
 • ⏏ Ada’yı gizler veya gösterir. Tuşları Tercihler → Kısayollar bölümünde değiştirebilirsin.
 • Ada açıkken ⌘K ile Araçlar ve Pano arasında geçiş yapabilirsin.
 • Özel komutlar, kendi seçtiğin dosyalarla toplu işlemler yapmanı sağlar. Tercihler → Genel → Özel komutlar bölümünden eklediğin dosyalar Araçlar → Otomasyonlar altında görünür. Çalıştırmadan önce Ada onayını ister.
@@ -148,17 +130,17 @@ Dosyayı Ada’ya sürükleyip soldaki Rafa bırak. AirDrop için sağdaki alana
 
 Araçlar → Eğlence modu üzerinden açıp kapatabilir, efekt ve yoğunluk seçebilir veya Birikimleri temizle düğmesini kullanabilirsin. Fareyle üzerinden geçmek veya basılı sürüklemek birikimi süpürür. Fare tıklamaları uygulamalara iletilir. Doğrudan sürüm, mevcut Erişilebilirlik izniyle Dock simgelerinin sınırlarını da kullanır. İzin yoksa pencere efektleri çalışmaya devam eder.
 
-3.5 · Kar küreme
+### Kar küreme
 Araçlar → Eğlence modu → Kar seç. Rüzgâr ve fizik panelinde Yüzeylerde birikim ve İmleçle temizle açıkken imleci pencerenin veya simgenin üst kenarında gezdir. Küreme aracı otomatik belirir. Karı temizlemek için fareye basman gerekmez. Görünen Finder masaüstü ve Dock simgeleri için macOS’in mevcut Erişilebilirlik izni kullanılır. Tam ekranda hava efekti duraklar ve masaüstüne dönünce yeniden başlar.
 
-### 3.5.1 · Finder ile dosya bırakma
+### Finder ile dosya bırakma
 
 Ada, sürükleme sırasında sabit panelini gizler. Etkin masaüstünde görünen iki kartı doğrudan AppKit çizer. İmleç bir hedefe girdiğinde “Bırakmaya hazır” durumunu NSDraggingDestination belirler. Yakınlık denetimi yalnızca pencereyi açar. Dosyalar sadece performDragOperation veya kullanıcının onayladığı dosya seçiciden alınır. AirDrop için alıcıyı macOS üzerinden sen seçersin.
 
 Tests/DragDestinationTests.m macOS üzerinde iki kartı, hareketle hedef değiştirmeyi, eski Finder dosya listelerini ve geçersiz veriyi sınar. Tests/ShelfUI.py dosya seçme, tekli ve toplu paylaşma komutlarını denetler. Bu testler gerçek Finder aktarımını ve kablosuz paylaşımı kapsamaz.
 
-3.6 · Dış çerçeve ve Dock
+### Dış çerçeve ve Dock
 Araçlar → Eğlence modu → Rüzgâr ve fizik yolunu aç. Kar, Yağmur, Kırağı veya Sonbahar seç. “İmleçle temizle” açıkken dış kenara yaklaş. İmleci tıklamadan gezdirerek birikimi temizle. Pencere içi her zaman korumalıdır. Simgelere özel efektler macOS’in sunduğu sınır bilgisine bağlıdır.
 
-3.6.1 · Eğlence modu paneli
+### Eğlence modu paneli
 Panelin içindeki × düğmesi pencereyi kapatır. Panel odaktayken Esc veya ⌘W de kullanabilirsin. Araçlar → Eğlence modu → Rüzgâr ve fizik seçeneğine yeniden tıklamak da paneli kapatır. Efekt seçimin korunur. Efektleri durdurmak için Eğlence modu anahtarını kapat. Paneli başlığından sürükleyebilirsin.

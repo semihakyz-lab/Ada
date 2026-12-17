@@ -2,6 +2,10 @@
 
 Doğrudan sürüm yalnızca semihakyz-lab/Ada deposunun son kararlı GitHub Release kaydını okur. Menüdeki denetim ve indirme ayrı onay alır. Mağaza sürümüne güncelleyici derlenmez.
 
+## GitHub yayın biçimi
+
+Şimdilik başlıkta yalnızca Ada ve sürüm numarasını kullan. Sürüm açıklamasına, README’ye veya kurulum rehberine değişiklik özeti ekleme. Otomatik sürüm notlarını kapalı tut. İndirme, kurulum ve güvenlik bilgilerini koru. İmza satırını GitHub sayfasında gizlemek için ayrı satırlara sırasıyla `<!--`, eksiksiz `ADA1` kaydı ve `-->` yaz.
+
 ## İmzalama
 
 1. Ana uygulama ve kurucu için hem üç bölümlü sürüm hem de sayısal yapı numarasını artır. Etiketi aynı kaynak revizyonuna bağla.

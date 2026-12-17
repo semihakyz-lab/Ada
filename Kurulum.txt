@@ -1,4 +1,4 @@
-ADA 3.9.2   •   macOS 12 ve üzeri   •   Intel ve Apple Silicon
+ADA   •   macOS 12 ve üzeri   •   Intel ve Apple Silicon
 
 Kurulumda sorun giderme
 
@@ -22,18 +22,18 @@ Dock ve Finder için ayrı bir izin yok. Ada, simge konumlarını okumak için E
 3. Tam ekrandan çık, Dock’u görünür yap. Araçlar → Eğlence modu → Kar seçeneğini aç ve Yüzeylerde birikim ayarını etkinleştir.
 4. 3.9.2 ve sonrasında panelin altındaki izin durumuna ve simge sayılarına bak. Erişilebilirlik açık görünürken sayaç sıfırsa Ada o ekranda simge konumlarını alamamıştır. Ek izin vermene gerek yok. Görünür simgeler varken sorun sürerse macOS sürümünü ve iki sayacı bildir. Dosya adlarını paylaşmana gerek yok.
 
-3.9.1 İLE GELENLER
+KAR VE SİMGELER
 Araçlar → Eğlence modu → Kar yolunu açıp Yüzeylerde birikim ve İmleçle temizle seçeneklerini etkinleştir. Rüzgârı ters yöne çevirince yeni kar karşı köşeye yığılır. Kenarda yük bir süre ağır kalırsa kar topak hâlinde kopar. Kürek ve çekçek birikimi hareket yönünde iter. Sarkıtları uçtan kırabilirsin.
 
 Simgelerde birikim doğrudan sürümde macOS’un Erişilebilirlik izniyle bildirdiği Dock ve masaüstü simgelerinde çalışır. Tam ekranda efektler durur.
 
-3.9.0 İLE GELENLER
+UYGULAMAYI GÜNCELLEME
 Menü çubuğu → Ada → Güncellemeleri denetle…
 GitHub sorgusunu ve varsa yeni paketin indirilmesini ayrı ayrı onayla.
 Doğrulanmış kurucu açıldığında Ada kapanır. Kurulumu kurucuda tamamla.
 3.8.1 ve önceki sürümler için bu paketi ilk kez elle kurman gerekir.
 
-3.8 İLE GELENLER
+BÜYÜTEÇ, MEDYA VE ARAÇLAR
 Pano → Büyüteç ile ekrandan renk seç. İlk kullanımda Ekran Kaydı
 gerekebilir. İzin olmadan macOS damlalığı kullanılabilir. Tercihler →
 Gizlilik üzerinden büyüteci kapatabilirsin. Seçim sırasında Esc iptal eder.
@@ -47,7 +47,7 @@ Araçlar → Ada’ya sor bölümünden saat ve hava kartını aç.
 Gemini soruları ve çeviri için kendi API anahtarın gerekir.
 Her gönderim ayrıca onaylanır. Ücretlendirme Google planına bağlıdır.
 
-3.7 İLE GELENLER
+RENK SEÇİCİ VE HAVA EFEKTLERİ
 Pano → Renk seçici veya ⌃⌥C ile renk seç. Kod otomatik kopyalanır.
 İmlecin yanındaki kartta başka bir biçime tıkla. Kart, imleç dışarıdayken
 beş saniye sonra kapanır. Panodaki #RGB ve #RRGGBB kartlarında Kodlar
@@ -295,7 +295,7 @@ atlanabilir. Tek kayıt sınırı 32 MB, toplam ham içerik sınırı yaklaşık
 Dosyaların yolları saklanır. Adı veya yeri değişen dosyaları yeniden kopyala.
 Bu sürüm Linux'ta çapraz derlendi. Gerçek macOS üzerinde çalışma testi yapılmadı.
 
-Ada 3.5 kullanım notları
+Ada kullanım notları
 -----------------------
 • ⏏ Ada’yı gizler veya gösterir. Tuşları Tercihler → Kısayollar bölümünde değiştirebilirsin.
 • Ada açıkken ⌘K ile Araçlar ve Pano arasında geçiş yapabilirsin.
@@ -313,18 +313,18 @@ Dosyayı Ada’ya sürükleyip soldaki Rafa bırak. AirDrop için sağdaki alana
 
 Araçlar → Eğlence modu üzerinden açıp kapatabilir, efekt ve yoğunluk seçebilir veya Birikimleri temizle düğmesini kullanabilirsin. Fareyle üzerinden geçmek veya basılı sürüklemek birikimi süpürür. Fare tıklamaları uygulamalara iletilir. Doğrudan sürüm, mevcut Erişilebilirlik izniyle Dock simgelerinin sınırlarını da kullanır. İzin yoksa pencere efektleri çalışmaya devam eder.
 
-3.5 • Araçlar → Eğlence modu → Rüzgâr ve fizik
+Araçlar → Eğlence modu → Rüzgâr ve fizik
 Sağ üstteki panelde modu, yoğunluğu ve rüzgârı değiştir. Yüzeylerde birikim anahtarı kar birikimini ve yağmur çarpışmalarını kontrol eder. Pencere içindeki kartlar ve düğmeler hava efektlerinden korunur. Metal kullanılamazsa temel efektler devam eder.
 
-3.5 · Kar küreme
+Kar küreme
 Araçlar → Eğlence modu → Kar seç. Rüzgâr ve fizik panelinde Yüzeylerde birikim ve İmleçle temizle açıkken imleci pencerenin veya simgenin üst kenarında gezdir. Küreme aracı otomatik belirir. Karı temizlemek için fareye basman gerekmez. Görünen Finder masaüstü ve Dock simgeleri için macOS’in mevcut Erişilebilirlik izni kullanılır. Tam ekranda hava efekti duraklar ve masaüstüne dönünce yeniden başlar.
 
-3.5.1 · Finder’dan rafa ve AirDrop’a
+Finder’dan rafa ve AirDrop’a
 Dosyayı Ada’ya sürükle ve imleci istediğin kartın içine getir. “Bırakmaya hazır” yazısı ve kartın üzerinde “Buraya bırak” görünce bırak. Sol kart dosyayı rafta tutar. Sağ kart dosyayı rafa ekler ve macOS’in AirDrop alıcı seçimini açar. Dosyanın aslı taşınmaz.
 Araçlar → Dosya rafı → Dosya seç veya buraya sürükle alanına tıklayarak dosya ya da klasör de seçebilirsin. Raftaki AirDrop düğmesi aynı paylaşım penceresini açar.
 
-3.6 · Dış çerçeve ve Dock
+Dış çerçeve ve Dock
 Araçlar → Eğlence modu → Rüzgâr ve fizik yolunu aç. Kar, Yağmur, Kırağı veya Sonbahar seç. “İmleçle temizle” açıkken dış kenara yaklaş. İmleci tıklamadan gezdirerek birikimi temizle. Pencere içi her zaman korumalıdır. Simgelere özel efektler macOS’in sunduğu sınır bilgisine bağlıdır.
 
-3.6.1 · Eğlence modu paneli
+Eğlence modu paneli
 Panelin içindeki × düğmesi pencereyi kapatır. Panel odaktayken Esc veya ⌘W de kullanabilirsin. Araçlar → Eğlence modu → Rüzgâr ve fizik seçeneğine yeniden tıklamak da paneli kapatır. Efekt seçimin korunur. Efektleri durdurmak için Eğlence modu anahtarını kapat. Paneli başlığından sürükleyebilirsin.
