@@ -20,8 +20,8 @@ function arithmetic(s){
  if(i===tokens.length&&Number.isFinite(value))return value
 }
 const unitGroups=[{mm:.001,cm:.01,m:1,km:1000,in:0.0254,ft:.3048,mi:1609.344},{mg:.001,g:1,kg:1000,lb:453.59237,oz:28.349523},{sn:1,dk:60,sa:3600,gün:86400},{ml:1,l:1000},{kb:1,mb:1024,gb:1048576,tb:1073741824}]
-function solve(raw,rates={}){
- let s=raw.trim().toLowerCase().replace(/×/g,'*').replace(/÷/g,'/').replace(/₺|\btl\b/g,'try').replace(/\$/g,'usd').replace(/€/g,'eur')
+function solve(raw){
+ let s=raw.trim().toLowerCase().replace(/×/g,'*').replace(/÷/g,'/')
  const match=s.match(/^([+-]?[\d.,]+)\s*([a-zü]+)\s*(?:->|→|to|=|kaç|\s)\s*([a-zü]+)$/)
  let n,unit='',note='Hesap'
  if(match){
@@ -31,12 +31,7 @@ function solve(raw,rates={}){
   if(group)n=n*group[a]/group[b]
   else if(a==='c'&&b==='f')n=n*1.8+32
   else if(a==='f'&&b==='c')n=(n-32)/1.8
-  else if(a.length===3&&b.length===3){
-   const fx=rates.values||{}
-   if(!fx[a.toUpperCase()]||!fx[b.toUpperCase()])return {fx:true,note:'ECB kurlarını getir'}
-   n=n*fx[b.toUpperCase()]/fx[a.toUpperCase()]
-   b=b.toUpperCase();note='ECB · '+rates.day
-  }else return
+  else return
   unit=' '+b
   if(note==='Hesap')note='Birim dönüşümü'
  }else if(/[+*/%()-]/.test(s))n=arithmetic(s)

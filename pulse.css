@@ -88,10 +88,17 @@ body.swiftSurface #island:is(.pulse,.media,.listening):not(.open),body.demo #isl
 #hub #toolbox svg{height:32px;width:32px}
 #hub .sectionTitle button{font-size:11px;padding:2px 8px;background:#ffffff12;border-radius:16px}
 #sound{position:relative}
-#deviceSculpt{width:82px;height:74px;position:absolute;top:0;right:28px;perspective:200px;pointer-events:none}
-#deviceSculpt svg,#arrival .badge .model{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 4px 4px #0005)}
-#deviceSculpt svg{animation:deviceFloat 5s ease-in-out infinite alternate}
-.model .lid{transform-origin:50% 44%;animation:caseUp 1.15s cubic-bezier(.2,.85,.25,1.12) both}
-@keyframes caseUp{from{transform:translateY(21px) scaleY(.92)}to{transform:translateY(-2px) scaleY(.76)}}
-@keyframes deviceFloat{from{transform:rotateY(-15deg) rotateX(5deg)}to{transform:rotateY(16deg) rotateX(-4deg) translateY(-3px)}}
-@media(prefers-reduced-motion:reduce){#deviceSculpt svg,.model .lid,#island.open #desk{animation:none!important}}
+
+#hub #fast{grid-template-columns:1.13fr 1.31fr 1.13fr .93fr 1fr;gap:6px}
+.store #hub #fast{grid-template-columns:repeat(4,1fr)}
+#hub #fast button{padding:0 6px;font-size:12px;white-space:nowrap}
+#movie i{border-radius:50%;background:#ff514e;width:10px;height:10px;margin:3px;outline:1.5px solid #ff514e;outline-offset:2px}
+#sound #refresh{width:34px;height:34px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;padding:0;background:#ffffff12}
+#sampler{width:30px;height:30px;flex:none;border-radius:50%;background:conic-gradient(#fa667c,#ffcf58,#70eaac,#5ddfff,#8077ff,#ec65e8,#fa667c);box-shadow:inset 0 1px 2px #ffffff94}
+#sampler:hover{transform:scale(1.08)}
+#focus #dial{font-size:76px;letter-spacing:-3px;margin:12px auto}
+#focusDuration{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:14px;color:#ccc}
+#focusDuration input{width:62px;background:#ffffff10;border-radius:9px;text-align:center;padding:8px;color:white;font-variant-numeric:tabular-nums}
+#focusDuration input:focus-visible{outline:2px solid var(--mint)}
+#settings{overflow-y:auto}
+@media(prefers-reduced-motion:reduce){#island.open #desk{animation:none!important}}

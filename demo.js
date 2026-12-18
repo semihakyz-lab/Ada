@@ -21,9 +21,7 @@ function demo(action,v){
  if(action==='pin')i.pin=!i.pin
  if(action==='remove')mock.items=mock.items.filter(x=>x!==i)
  if(action==='expire')mock.expire=!mock.expire
- if(action==='memoryNote')mock.memoryNote=!mock.memoryNote
  if(action==='save')mock.save=!mock.save
- if(action==='note'){mock.note=v;return}
  if(action==='pause')mock.paused=!mock.paused
  if(action==='clear')mock.items=[]
  if(action==='limit'){mock.limit=v;mock.items=mock.items.sort((a,b)=>Number(b.pin)-Number(a.pin)).slice(0,v)}
@@ -95,7 +93,7 @@ moduleEvent('prefs',{theme:{},quick:['Çalışma modu','WebP’ye çevir'],hot:t
 moduleEvent('shelf',['Proje.pdf','Toplantı notları.txt'])
 document.addEventListener('dragover',e=>{e.preventDefault();if(!state.open)send('toggle');if(tab!=='shelf')select('shelf');moduleEvent('drop',e.target.closest('#airTarget')?'air':'shelf')})
 document.addEventListener('drop',e=>{e.preventDefault();if(e.target.closest('#airTarget'))moduleEvent('airStatus','Önizleme · Gönderim yapılmaz');moduleEvent('drop',false);shelf.push(...Array.from(e.dataTransfer.files,f=>f.name));renderShelf()})
-updateExtras({glass:true,mode:'Otomatik',scripts:[],rates:{}})
+updateExtras({glass:true,mode:'Otomatik',scripts:[]})
 $('desk').insertAdjacentHTML('beforeend','<section id="positionDemo" class="page extra" hidden><div class="heading">Tercihler · Konum örneği</div><div id="testPosition"><div></div></div><div class="row"><b>Hizalama</b><div class="flex" id="alignment"></div></div><label class="row">Yatay <input id="axisX" type="range" min="7" max="93" value="50"></label><label class="row">Aşağı <input id="axisY" type="range" min="3" max="141" value="5"></label></section>')
 function movePreview(){
  const pill=$('testPosition').firstChild

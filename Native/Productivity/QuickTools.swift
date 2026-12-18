@@ -56,7 +56,7 @@ final class QuickTools: ObservableObject {
             if IOPMAssertionCreateWithName(kIOPMAssertionTypePreventUserIdleSystemSleep as CFString,
                     IOPMAssertionLevel(kIOPMAssertionLevelOn),"Ada · Odak turu" as CFString,&token)==kIOReturnSuccess {
                 focusAssertion=token
-                stopTimer=Timer.scheduledTimer(withTimeInterval:min(seconds,3600),repeats:false){[weak self] _ in self?.focusLease(seconds:0)}
+                stopTimer=Timer.scheduledTimer(withTimeInterval:min(seconds,86400),repeats:false){[weak self] _ in self?.focusLease(seconds:0)}
             }
         }
         onChange()

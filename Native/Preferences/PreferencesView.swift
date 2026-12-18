@@ -56,7 +56,6 @@ struct PreferencesView: View {
     }
     var body: some View {
         VStack(spacing:8){
-            PreferencesHeader(toggle:keys.onToggle)
             if #available(macOS 13,*) {
                 NavigationSplitView { sidebar.navigationSplitViewColumnWidth(192) } detail:{
                     Form {details}.formStyle(.grouped).id(placement.section)
@@ -64,8 +63,8 @@ struct PreferencesView: View {
             } else {
                 HStack{sidebar.frame(width:194);Divider();ScrollView{details.padding(12)}}
             }
-        }.padding(16).frame(width:748,height:600).background(MenuGlass(model:glass)).ignoresSafeArea()
-        .preferredColorScheme(.dark).onAppear{login.refresh()}
+        }.frame(minWidth:680,minHeight:510)
+        .onAppear{login.refresh()}
         .onChange(of:placement.section){_ in keys.cancel()}.onDisappear{keys.cancel()}
     }
     private var appearance: some View {
@@ -89,10 +88,9 @@ struct PreferencesView: View {
                 .onChange(of:windows.enabled){if $0 {windows.requestPermission()}}
             Slider(value:$windows.gap,in:0...16,step:1){Text("Boşluk  \(Int(windows.gap)) pt")}
             HStack {
-                Button("Yan yana diz"){windows.arrange([.left,.right])}
+                Button("Tüm yerleşimler"){windows.showLayouts()}
                 Button("2 × 2"){windows.grid()}
                 Button("Üç sütun"){windows.arrange([.first,.middle,.last])}
-                Button("Geri al"){windows.undo()}
             }
             HStack{
                 Button("⅔ + ⅓"){windows.arrange([.leftWide,.last])}

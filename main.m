@@ -56,16 +56,14 @@ static NSString *thumbnail(NSData *data) {
     NSMutableArray *items;
     NSInteger change,limit;
     BOOL expanded,paused,save,ready;
-    NSString *path,*note,*notePath,*clipIssue,*fallbackName;
+    NSString *path,*clipIssue,*fallbackName;
     BOOL lastMediaAllowed;
     NSInteger retryChange;
     int clipRetries;
-    NSTimer *clipboardTimer,*noteTimer;
+    NSTimer *clipboardTimer;
     NSOperationQueue *archiveQueue;
     NSUInteger archiveVersion;
-    BOOL noteDirty;
-    BOOL memoryNote,expire,vaultLocked;
-    double noteTime;
+    BOOL expire,vaultLocked;
     NSString *boardKeyLabel,*shotKeyLabel;
     IOBluetoothDevice *headset;
     IOBluetoothUserNotification *connectObserver,*disconnectObserver;
@@ -150,8 +148,8 @@ extern int32_t AdaDeferQuit(void), AdaScreenAccess(void);
     NSUserDefaults *prefs=NSUserDefaults.standardUserDefaults;
     archiveQueue=[NSOperationQueue new];archiveQueue.maxConcurrentOperationCount=1;
     archiveQueue.qualityOfService=NSQualityOfServiceUtility;
-    if(![prefs boolForKey:@"terms.v4.0"]){
-        if(![NSProcessInfo.processInfo.arguments containsObject:@"--terms-4.0"]){
+    if(![prefs boolForKey:@"terms.v4.0.1"]){
+        if(![NSProcessInfo.processInfo.arguments containsObject:@"--terms-4.0.1"]){
             NSURL *url=[NSBundle.mainBundle URLForResource:@"Sozlesme" withExtension:@"txt"];
             NSString *terms=url?[NSString stringWithContentsOfURL:url encoding:NSUTF8StringEncoding error:nil]:nil;
             if(!terms.length){[NSApp terminate:nil];return;}
@@ -171,22 +169,18 @@ extern int32_t AdaDeferQuit(void), AdaScreenAccess(void);
             if([a runModal]!=NSAlertSecondButtonReturn){[NSApp terminate:nil];return;}
             }
         }
-        [prefs setBool:YES forKey:@"terms.v4.0"];
+        [prefs setBool:YES forKey:@"terms.v4.0.1"];
     }
     limit=MAX(5,MIN(50,[prefs integerForKey:@"limit"] ?: 10));
     save=[prefs boolForKey:@"save"];
     paused=![prefs boolForKey:@"clipboardOptIn"] || [prefs boolForKey:@"paused"];
-    note=@"";
     NSString *folder=[NSSearchPathForDirectoriesInDomains(NSApplicationSupportDirectory,NSUserDomainMask,YES).firstObject stringByAppendingPathComponent:@"AdaIsland"];
     [NSFileManager.defaultManager createDirectoryAtPath:folder withIntermediateDirectories:YES attributes:@{NSFilePosixPermissions:@0700} error:nil];
     path=[folder stringByAppendingPathComponent:@"history.aes"];
-    notePath=[folder stringByAppendingPathComponent:@"note.aes"];
-    memoryNote=[prefs boolForKey:@"memoryNote"];
     expire=[prefs boolForKey:@"expire"];
-    noteTime=[prefs doubleForKey:@"noteTime"];
     items=[NSMutableArray array];
     [self restorePrivateData:NO];
-    if(vaultLocked){items=[NSMutableArray array];note=@"";}
+    if(vaultLocked){items=[NSMutableArray array];}
     [self expirePrivateData];
     [NSTimer scheduledTimerWithTimeInterval:5 repeats:YES block:^(NSTimer *t){[self expirePrivateData];}];
     panel=[[Island alloc] initWithContentRect:NSMakeRect(0,0,198,36) styleMask:NSWindowStyleMaskBorderless|NSWindowStyleMaskNonactivatingPanel backing:NSBackingStoreBuffered defer:NO];
@@ -310,9 +304,17 @@ extern int32_t AdaDeferQuit(void), AdaScreenAccess(void);
     AdaCommand("sync","");
 }
 - (void)nativeEvent:(NSNotification *)event {
+    if([event.object isEqual:@"setupAgenda"]){[self allowCalendar:YES];return;}
+    if([event.object isEqual:@"setupMedia"]){if(!mediaBusy)[self readPlayers:@"status" target:nil];return;}
+    if([event.object isEqual:@"setupBoard"]){
+        [NSUserDefaults.standardUserDefaults setBool:YES forKey:@"clipboardOptIn"];
+        [NSUserDefaults.standardUserDefaults setBool:NO forKey:@"paused"];
+        paused=NO;[self syncCapture];[self send:@""];return;
+    }
+    if([event.object isEqual:@"syncCase"]){[self syncCaseWatch];return;}
     if([event.object isEqual:@"enableBluetooth"]){
         if([NSUserDefaults.standardUserDefaults boolForKey:@"allowHeadset"] &&
-           CBManager.authorization==CBManagerAuthorizationNotDetermined)[self startAudio];
+           CBManager.authorization!=CBManagerAuthorizationDenied && !startedAudio)[self startAudio];
         return;
     }
     if([event.object isEqual:@"keyLabels"]){
@@ -332,7 +334,6 @@ extern int32_t AdaDeferQuit(void), AdaScreenAccess(void);
     if([event.object isEqual:@"openBoard"]){[self showModule:@"board"];return;}
     if([event.object isEqual:@"collapse"]){if(expanded)[self toggle];}
     if([event.object isEqual:@"context"])[self emit:@"context" data:event.userInfo[@"page"]];
-    if([event.object isEqual:@"assistantReply"] && expanded)[self emit:@"assistantReply" data:event.userInfo];
     if([event.object isEqual:@"cover"] && showingMedia)[self emit:@"cover" data:event.userInfo];
     if([event.object isEqual:@"extras"])[self emit:@"extras" data:event.userInfo];
     if([event.object isEqual:@"hint"])[self hint:event.userInfo[@"text"]];
@@ -345,7 +346,7 @@ extern int32_t AdaDeferQuit(void), AdaScreenAccess(void);
         NSMutableDictionary *view=[entry mutableCopy]; [view removeObjectForKey:@"raw"];
         [list addObject:view];
     }
-    NSDictionary *state=@{@"open":@(expanded),@"mediaAllowed":@([NSUserDefaults.standardUserDefaults boolForKey:@"allowMedia"]),@"audioAllowed":@([NSUserDefaults.standardUserDefaults boolForKey:@"allowHeadset"] && CBManager.authorization==CBManagerAuthorizationAllowedAlways),@"clipIssue":clipIssue?:@"",@"limit":@(limit),@"count":@(paused || vaultLocked ? 0 : items.count),@"items":list,@"hot":@(boardKeyLabel.length>0),@"boardKey":boardKeyLabel?:@"",@"paused":@(paused),@"opted":@([NSUserDefaults.standardUserDefaults boolForKey:@"clipboardOptIn"]),@"save":@(save),@"locked":@(vaultLocked),@"expire":@(expire),@"memoryNote":@(memoryNote),@"store":@(APP_STORE),@"notice":notice,@"note":expanded?note:@""};
+    NSDictionary *state=@{@"open":@(expanded),@"mediaAllowed":@([NSUserDefaults.standardUserDefaults boolForKey:@"allowMedia"]),@"audioAllowed":@([NSUserDefaults.standardUserDefaults boolForKey:@"allowHeadset"] && CBManager.authorization==CBManagerAuthorizationAllowedAlways),@"clipIssue":clipIssue?:@"",@"limit":@(limit),@"count":@(paused || vaultLocked ? 0 : items.count),@"items":list,@"hot":@(boardKeyLabel.length>0),@"boardKey":boardKeyLabel?:@"",@"paused":@(paused),@"opted":@([NSUserDefaults.standardUserDefaults boolForKey:@"clipboardOptIn"]),@"save":@(save),@"locked":@(vaultLocked),@"expire":@(expire),@"store":@(APP_STORE),@"notice":notice};
     NSData *json=[NSJSONSerialization dataWithJSONObject:state options:0 error:nil];
     if(json) [web evaluateJavaScript:[NSString stringWithFormat:@"receive(%@)",[[NSString alloc] initWithData:json encoding:NSUTF8StringEncoding]] completionHandler:nil];
 }
@@ -465,15 +466,6 @@ extern int32_t AdaDeferQuit(void), AdaScreenAccess(void);
         if(!expanded){showingAudio=[val boolValue] && (headset!=nil || fallbackName.length || caseBanner);[self layout];AdaCommand("wake",showingAudio?"1":"0");}
         return;
     }
-    if([action isEqual:@"caseWatch"] && expanded && startedAudio){
-#if !APP_STORE
-        NSUserDefaults *d=NSUserDefaults.standardUserDefaults;
-        BOOL active=[d boolForKey:@"nearbyCase"];
-        if(!active && !permit(@"Yakındaki kutular taransın mı?",@"Ada çalışırken yakındaki Bluetooth yayınları sürekli dinlenir. Uyumlu kutuların yaklaşık pili gösterilir. Başkasının kutusu da görünebilir. Kimlik ve yayınlar kaydedilmez. Tarama güç tüketimini artırabilir. Kulaklık bölümünden kapatabilirsin."))return;
-        [d setBool:!active forKey:@"nearbyCase"];[self syncCaseWatch];
-#endif
-        return;
-    }
     if([action isEqual:@"refreshAudio"] && expanded){
         if(![NSUserDefaults.standardUserDefaults boolForKey:@"allowHeadset"]){
             if(CBManager.authorization==CBManagerAuthorizationNotDetermined && !permit(@"Bluetooth bağlantısı izlensin mi?",@"Kulaklık bağlantısı ve pil seviyeleri için eşleşmiş cihazlar okunur. Gizlilik bölümünden kapatabilirsin."))return;
@@ -486,29 +478,15 @@ extern int32_t AdaDeferQuit(void), AdaScreenAccess(void);
     if([action isEqual:@"toggle"]){[self toggle];return;}
     if([action isEqual:@"bell"]){NSBeep();[self send:@"Süre doldu"];return;}
     NSUserDefaults *settings=NSUserDefaults.standardUserDefaults;
-    if([action isEqual:@"note"] && !vaultLocked && [val isKindOfClass:NSString.class] && [val length]<=50000){
-        note=val;noteTime=NSDate.date.timeIntervalSince1970;[settings setDouble:noteTime forKey:@"noteTime"];
-        [noteTimer invalidate];
-        noteDirty=!memoryNote;
-        if(noteDirty)noteTimer=[NSTimer scheduledTimerWithTimeInterval:0.35 repeats:NO block:^(NSTimer *t){[self flushNote];}];
-        return;
-    }
     if(!expanded) return;
     if([action isEqual:@"quit"]){[NSApp terminate:nil];return;}
     if(vaultLocked){
-        if([action isEqual:@"unlock"]){[self restorePrivateData:YES];[self expirePrivateData];[self syncCapture];if(vaultLocked){items=[NSMutableArray array];note=@"";}
+        if([action isEqual:@"unlock"]){[self restorePrivateData:YES];[self expirePrivateData];[self syncCapture];if(vaultLocked){items=[NSMutableArray array];}
             [self send:vaultLocked?@"Arşiv açılamadı":@"Arşiv açıldı"];if(!vaultLocked)[self toggle];}
         return;
     }
-    if([action isEqual:@"memoryNote"]){
-        if(!memoryNote && !permit(@"Not yalnızca bellekte tutulsun mu?",@"Şifreli not dosyası silinir. Not çıkışta kaybolur."))return;
-        if(!memoryNote && !removeArchive(notePath)){[self send:@"Not dosyası silinemedi"];return;}
-        [noteTimer invalidate];noteDirty=NO;memoryNote=!memoryNote;
-        if(![self persistNote]){memoryNote=YES;[self send:@"Şifreli not kaydedilemedi"];return;}
-        [settings setBool:memoryNote forKey:@"memoryNote"];
-    }
     if([action isEqual:@"expire"]){
-        if(!expire && !permit(@"30 dakika sonra temizlensin mi?",@"Eski notlar ve sabitler dahil 30 dakikadan eski geçmiş hemen silinir. Ada kapalıysa süre kontrolü sonraki açılışta yapılır."))return;
+        if(!expire && !permit(@"30 dakika sonra temizlensin mi?",@"Sabitler dahil 30 dakikadan eski geçmiş hemen silinir. Ada kapalıysa süre kontrolü sonraki açılışta yapılır."))return;
         expire=!expire;[settings setBool:expire forKey:@"expire"];[self expirePrivateData];
     }
     if([action isEqual:@"pause"]){

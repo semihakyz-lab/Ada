@@ -96,7 +96,7 @@
         NSBeep();
     }else if(page==2){
         if([v isEqual:@"shot"] || [v isEqual:@"ocr"]){quickOCR=[v isEqual:@"ocr"];[self takeShot];}
-        else if([@[@"coffee",@"settings",@"pair",@"undo"] containsObject:v])AdaCommand(v.UTF8String,"");
+        else if([@[@"coffee",@"settings",@"pair"] containsObject:v])AdaCommand(v.UTF8String,"");
     }else if(page==3)[self runShortcut:v];
     else if(page==4){
         NSArray *paths=[NSUserDefaults.standardUserDefaults stringArrayForKey:@"wheelApps"];

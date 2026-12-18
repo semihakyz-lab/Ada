@@ -34,7 +34,7 @@ Doğrulanmış kurucu açıldığında Ada kapanır. Kurulumu kurucuda tamamla.
 3.8.1 ve önceki sürümler için bu paketi ilk kez elle kurman gerekir.
 
 BÜYÜTEÇ, MEDYA VE ARAÇLAR
-Pano → Büyüteç ile ekrandan renk seç. İlk kullanımda Ekran Kaydı
+Pano → renk simgesi ile ekrandan renk seç. İlk kullanımda Ekran Kaydı
 gerekebilir. İzin olmadan macOS damlalığı kullanılabilir. Tercihler →
 Gizlilik üzerinden büyüteci kapatabilirsin. Seçim sırasında Esc iptal eder.
 Tonları, kontrastı ve son sekiz rengi açılan kartta gör.
@@ -43,12 +43,10 @@ Müzik çalarken Ada’nın üzerine gel. Plak veya kaset için kapağa tıkla.
 Müzik ve Spotify için Sözler düğmesiyle zamanlı bir .lrc dosyası seç.
 Sözleri durdurmak için aynı düğmeye tekrar bas.
 
-Araçlar → Ada’ya sor bölümünden saat ve hava kartını aç.
-Gemini soruları ve çeviri için kendi API anahtarın gerekir.
-Her gönderim ayrıca onaylanır. Ücretlendirme Google planına bağlıdır.
+Ayarlar → Masaüstü bölümünden saat ve hava kartını aç.
 
 RENK SEÇİCİ VE HAVA EFEKTLERİ
-Pano → Renk seçici veya ⌃⌥C ile renk seç. Kod otomatik kopyalanır.
+Pano → renk simgesi veya ⌃⌥C ile renk seç. Kod otomatik kopyalanır.
 İmlecin yanındaki kartta başka bir biçime tıkla. Kart, imleç dışarıdayken
 beş saniye sonra kapanır. Panodaki #RGB ve #RRGGBB kartlarında Kodlar
 düğmesi aynı seçimi açar. CMYK değerleri yaklaşık ekran dönüşümüdür.
@@ -136,19 +134,20 @@ PENCERELER
   esas alınır. Tam alan seçeneği ayrı bir tam ekran Space'i oluşturmaz.
 • Akıllı eşleştirme son izlenen iki uygun pencereyi kullanır. Yeterli geçmiş
   yoksa ana ekrandaki erişilebilir pencerelerden seçim yapılır. Üç sütun,
-  asimetrik ikili düzen, odak, 0–16 pt boşluk ve Geri al seçenekleri vardır.
+  asimetrik ikili düzen, odak, 0–16 pt boşluk seçenekleri vardır.
   Pencere sayısı veya uygulamanın asgari boyutu yerleşimi sınırlayabilir.
 • Şablonlar açık pencereleri uygulama kimliği ve sıra numarasıyla eşler.
   Aynı uygulamanın pencere sırası değişirse farklı bir belge yerleşebilir.
   Kapalı uygulamalar otomatik başlatılmaz. Mevcut düzeni kaydetmeden önce
-  ekranda saklamak istediğin pencereleri açık tut. Geri alma oturumluk ve tek adımlıdır.
+  ekranda saklamak istediğin pencereleri açık tut.
 
 HIZLI İŞLEMLER
-• Araçlar → Döviz kurları bölümünde Kurları yenile seçeneğini kullan.
-  Onay verirsen Avrupa Merkez Bankasının günlük referans kurları ve tarihi gösterilir.
+• Araçlar → Ekran kaydı ile ekran, alan, uygulama veya pencere seç. Kaydı başlat düğmesine bastığında üç saniyelik geri sayım başlar. Durdurmak için üstteki kırmızı kareyi kullan. MOV kayıtları Belgeler → Ada → Ekran kaydı içine yazılır.
+• Araçlar → Yerleşim veya ⌃⌥A → Yerleşim ile bir ile altı pencere arasında seçim yap.
+• İzinleri Tercihler → Gizlilik → İzin kurulumunu aç üzerinden yönet.
 • Metin yakala ile alan seç. Vision tanınan metni yerel olarak panoya kopyalar.
   Pano kaydı açıksa geçmişe de eklenir. 
-• Pano › Renk seçici satırından HEX, RGB, CMYK veya SwiftUI biçimini seç.
+• ⌃⌥C ile çember menüden HEX, RGB, CMYK veya SwiftUI biçimini seç.
   Ekranda bir renge tıkla. Sonuç panoya kopyalanır. CMYK yüzdeleri sRGB
   değerlerinden hesaplanır ve matbaanın ICC profiline göre değişebilir.
 • Uyanık tut sistemin boşta uyumasını önler. Elle uyutmayı ve kapak kapanmasını
@@ -164,7 +163,6 @@ HIZLI İŞLEMLER
 • Hava durumu varsayılan olarak kapalıdır. Şehir seçip onaylayınca o şehrin koordinatları
   Open-Meteo’ya gönderilir ve veri her 30 dakikada yenilenir. İnternet
   gerektirir. Hava verisi kaynağı https://open-meteo.com/ (CC BY 4.0).
-  Kur verisi kaynağı https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml.
 
 ARAÇLAR
 Ada'yı açıp Araçlar'a tıkla. İki parmakla yatay kaydırarak ana bölümler arasında
@@ -232,12 +230,12 @@ Doğrudan dağıtımda Ada önce Bluetooth aygıtının bildirdiği pil yüzdele
 Eksik bilgileri Mac'in Sistem Bilgileri raporunda arar. Hiç veri gelmezse
 2, 6 ve 15 saniye arayla yeniden dener. Bağlı cihazın yerel pil alanları yaklaşık
 saniyede bir okunur. Eksik değerler için sistem raporu dakikada bir denenir.
-Kulaklık bölümünde “Yakındaki kutuyu izle” seçeneğine dokunup onay verirsen
+Tercihler → Gizlilik bölümünde “Yakındaki kulaklık kutularını izle” seçeneğine dokunup onay verirsen
 Ada çalışırken yakındaki Bluetooth yayınlarını dinler. Kutu macOS üzerinden
 uyumlu bir yayın gönderirse bağlantı kurulmadan da yaklaşık pilini gösterir.
 Bu değer %10 aralıklıdır ve başka bir kutuya ait olabilir. macOS bazı yayınları
 iletmez. Kapağı açmak tek başına bildirim geleceğini garanti etmez.
-Kapatmak için “Kutu takibi açık” düğmesine bas. Tarama güç tüketimini artırabilir.
+Kapatmak için aynı anahtarı kapat. Tarama güç tüketimini artırabilir.
 Mac yalnızca ortak yüzde veriyorsa tek gösterge görürsün.
 Kutu kapağını açıp Yenile'yi dene. Eksik değerler çizgiyle gösterilir. Bilgiler
 modele ve macOS sürümüne göre değişir. Aynı anda bir kulaklık gösterilir.
@@ -279,12 +277,11 @@ KULLANIM
 • Kutunun üzerine gelerek sabitle veya sil. Sabitler kapasiteye dahildir. Hepsi sabitlenirse yeni
   kayıt için yer açmak gerekir. Ayarlardan 5, 10, 15, 20, 30 veya 50 kutu seçebilirsin.
 • Odak sekmesinden 5–60 dakikalık sayaç başlat. Ada küçüldüğünde kalan süreyi gösterir.
-• Notlar şifreli veya bellekte tutulabilir. Çıkmak için ayarlar simgesi > Ada’dan çık yolunu izle.
 
 GİZLİLİK VE SINIRLAR
-Pano izleme onayla başlar. Geçmişin varsayılanı bellek, notunki şifreli kayıttır.
-Ayarlar → Pano ve notlar satırından ikisini ayrı ayrı değiştirebilirsin.
-30 dk seçeneği sabitler dahil geçmişi ve notları süreleri dolduğunda temizler.
+Pano izleme onayla başlar. Geçmiş varsayılan olarak bellekte saklanır.
+Ayarlar → Pano satırından saklama tercihini değiştirebilirsin.
+30 dk seçeneği sabitler dahil geçmişi süreleri dolduğunda temizler.
 Arşiv kilitliyse Ayarlar → Arşivi aç düğmesini kullan. Silmeden önce anahtara
 erişebildiğini kontrol et. Ayrıntılar Sozlesme.txt dosyasındadır.
 Pano geçmişini silmek sistem panosunu değiştirmez. Ada pano geçmişini sunucuya göndermez.

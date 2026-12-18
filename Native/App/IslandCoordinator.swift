@@ -33,7 +33,6 @@ final class IslandCoordinator: NSObject,NSWindowDelegate,NSMenuDelegate {
     private let startupEntry=NSMenuItem(title:"Oturum açıldığında başlat",action:#selector(changeStartup),keyEquivalent:"")
     let placement=PositionSettings()
     let login=LoginItem(),keys=EjectKeyManager(),glass=GlassModel(),windows=WindowTilingManager(),tools=QuickTools()
-    private let exchange=Exchange()
     private let skyPanel=WeatherPanel()
     private var weatherVisible=false
     private let skyVisibility=WeatherVisibility()
@@ -115,6 +114,8 @@ final class IslandCoordinator: NSObject,NSWindowDelegate,NSMenuDelegate {
             if self.hidden {self.visibility()}
         }
         weatherClock()
+        store.removeObject(forKey:"currency")
+        DispatchQueue.main.async{SetupGuide.open(first:true)}
         NotificationCenter.default.addObserver(forName:NSApplication.didBecomeActiveNotification,object:nil,queue:.main){_ in ScreenAccess.shared.refresh()}
     }
     private var weatherTimer:Timer?,peekTimer:Timer?,entered:Double?
@@ -193,7 +194,7 @@ final class IslandCoordinator: NSObject,NSWindowDelegate,NSMenuDelegate {
         post("extras",["deskClock":clock,"deskWeather":sky,"login":login.enabled,"approval":login.needsApproval,"loginError":login.error,
                        "skyOn":tools.desktopFX,"skyPick":tools.fxMode.rawValue,"skyOptions":SkyMode.allCases.map{$0.rawValue},"skyLevel":tools.intensity<0.34 ? 0:tools.intensity<0.67 ? 1:2,"skyPaused":tools.desktopMode != nil && !weatherVisible,"skyPhysics":tools.physics && weatherVisible,"skyReady":tools.desktopMode != nil,
                        "glass":!glass.isBlack && !NSWorkspace.shared.accessibilityDisplayShouldReduceTransparency,
-                       "mode":glass.mode.rawValue,"edge":glass.edge,"rates":store.dictionary(forKey:"currency") ?? [:],"awake":tools.awake,"amber":tools.keepingAwake,"weather":tools.weather,"weatherCode":tools.weatherCode,
+                       "mode":glass.mode.rawValue,"edge":glass.edge,"awake":tools.awake,"amber":tools.keepingAwake,"weather":tools.weather,"weatherCode":tools.weatherCode,
                        "daylight":tools.daylight,"wind":tools.wind,"weatherCity":tools.city,"weatherTime":tools.weatherTime,"context":store.bool(forKey:"contextTools") ? previousApp : "",
                        "scripts":tools.scripts.map{URL(fileURLWithPath:$0).lastPathComponent}])
     }
@@ -246,18 +247,12 @@ final class IslandCoordinator: NSObject,NSWindowDelegate,NSMenuDelegate {
         if preferences == nil {
             let view=PreferencesView(keys:keys,glass:glass,windows:windows,tools:tools,login:login,placement:placement)
             let window=NSWindow(contentRect:NSRect(x:0,y:0,width:748,height:600),
-                styleMask:[.titled,.closable,.miniaturizable,.fullSizeContentView],
+                styleMask:[.titled,.closable,.miniaturizable,.resizable],
                 backing:.buffered,defer:false)
             window.title="Ada · Tercihler"
-            window.titleVisibility = .hidden
-            window.titlebarAppearsTransparent=true
-            window.titlebarSeparatorStyle = .none
-            window.isOpaque=false
-            window.backgroundColor = .clear
             window.isReleasedWhenClosed=false
-            for type in [NSWindow.ButtonType.closeButton,.miniaturizeButton,.zoomButton] {
-                window.standardWindowButton(type)?.isHidden=true
-            }
+            window.contentMinSize=NSSize(width:680,height:510)
+            window.toolbarStyle = .preference
             window.contentView=NSHostingView(rootView:view)
             window.delegate=self;window.center();preferences=window
         }
@@ -314,23 +309,15 @@ final class IslandCoordinator: NSObject,NSWindowDelegate,NSMenuDelegate {
         case "position":placement.section=3;settings()
         case "privacy":placement.section=4;settings()
         case "settings":placement.section=2;settings()
-        case "exchange":
-            exchange.refresh { [weak self] result in
-                self?.update()
-                self?.post("hint",["text":result==nil ? "Kur güncellenmedi" : "ECB kurları güncellendi"])
-            }
         case "focusLease":tools.focusLease(seconds:Double(value) ?? 0)
         case "coffee":tools.toggleAwake()
         case "deskWeather","deskClock":
             store.set(!store.bool(forKey:command),forKey:command);update()
         case "lens":tools.pick("HEX",forceLens:true)
-        case "askAda":
-            AskAda.send(value){ [weak self] answer in self?.post("assistantReply",["text":answer]) }
         case "pick":tools.pick(value)
         case "inspectHex":tools.inspectHex(value)
 #if !APP_STORE
-        case "pair":windows.arrange([.left,.right]);post("hint",["text":windows.status])
-        case "undo":windows.undo();post("hint",["text":windows.status])
+        case "pair":post("collapse");windows.showLayouts()
         case "script":if let i=Int(value),tools.scripts.indices.contains(i){tools.run(tools.scripts[i])}
 #endif
         case "haptic":

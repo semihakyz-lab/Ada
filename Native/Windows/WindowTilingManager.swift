@@ -69,7 +69,30 @@ final class WindowTilingManager: ObservableObject {
     var canSnap:()->Bool = {true}
     private var presets:[String:[SavedPlacement]]=[:]
     private var recent:[ManagedWindow]=[]
-    private var history=[[(ManagedWindow,CGRect)]]()
+    private var layoutPanel:NSPanel?
+    func showLayouts(){
+        if AXIsProcessTrusted() {
+            status="Bu ekranda kullanılabilir pencere sayısı · " + String(candidates().count)
+        } else {status="Gizlilik ve Güvenlik → Erişilebilirlik bölümünde Ada’yı aç."}
+        if layoutPanel==nil {
+            let p=NSPanel(contentRect:CGRect(x:0,y:0,width:556,height:408),styleMask:[.titled,.closable,.nonactivatingPanel],backing:.buffered,defer:false)
+            p.title="Pencere yerleşimi";p.isReleasedWhenClosed=false;p.hidesOnDeactivate=false
+            p.level = .floating;p.collectionBehavior=[.moveToActiveSpace,.fullScreenAuxiliary]
+            p.contentView=NSHostingView(rootView:MosaicPicker(manager:self))
+            layoutPanel=p
+        }
+        layoutPanel?.setFrameOrigin(CGPoint(x:work.midX-278,y:work.midY-224))
+        layoutPanel?.orderFrontRegardless()
+    }
+    func tile(_ boxes:[CGRect]){
+        guard AXIsProcessTrusted() else{requestPermission();return}
+        let list=Array(candidates().prefix(boxes.count))
+        guard list.count==boxes.count else{status="Bu düzen için \(boxes.count) pencere gerekli. Kullanılabilir · \(list.count)";return}
+        let frames=Mosaic.frames(boxes,in:work,gap:gap)
+        guard frames.allSatisfy({$0.width>=64 && $0.height>=44}) else{status="Bu ekranda alan çok dar.";return}
+        layoutPanel?.orderOut(nil)
+        apply(zip(list,frames).map{($0.0,flip($0.1))})
+    }
     private var drag:(ManagedWindow,CGPoint,CGRect)?
     private var active:SnapZone?
     private var mouseDown=false
@@ -111,9 +134,8 @@ final class WindowTilingManager: ObservableObject {
     deinit { clock?.invalidate();motion?.invalidate() }
     func requestPermission() {
         if AXIsProcessTrusted(){status="Pencere erişimi açık.";return}
-        guard Consent.ask("Pencere yerleşimi için erişim","Ada açık pencerelerin konumunu ve boyutunu okuyup değiştirir. macOS Erişilebilirlik izni bu işlemler için gereklidir.") else{return}
-        let opts=["AXTrustedCheckOptionPrompt":true] as CFDictionary
-        status=AXIsProcessTrustedWithOptions(opts) ? "Pencere erişimi açık." : "Sistem Ayarları’ndan Ada’ya Erişilebilirlik izni ver."
+        status="Sistem Ayarları → Gizlilik ve Güvenlik → Erişilebilirlik bölümünde Ada’yı aç."
+        if let url=URL(string:"x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility"){NSWorkspace.shared.open(url)}
     }
     private func windows(_ app:NSRunningApplication,focused:Bool)->[ManagedWindow] {
         guard app.processIdentifier != getpid(), app.activationPolicy == .regular, !app.isHidden,
@@ -157,8 +179,8 @@ final class WindowTilingManager: ObservableObject {
         guard AXIsProcessTrusted(),canSnap() else { if mouseDown {endDrag()};return }
         let point=NSEvent.mouseLocation, pressed=NSEvent.pressedMouseButtons & 1 != 0
         if !pressed {
-            if let (win,_,original)=drag,let zone=active, ghost.isVisible {
-                apply([(win,flip(zone.frame(in:work,gap:gap)))],original:[(win,original)])
+            if let (win,_,_)=drag,let zone=active, ghost.isVisible {
+                apply([(win,flip(zone.frame(in:work,gap:gap)))])
             }
             if mouseDown {endDrag()}
 
@@ -225,12 +247,11 @@ final class WindowTilingManager: ObservableObject {
         guard wins.count>=zones.count else {status="Bu düzen için yeterli pencere yok.";return}
         apply(zip(wins,zones).map{($0.0,flip($0.1.frame(in:work,gap:gap)))})
     }
-    private func apply(_ targets:[(ManagedWindow,CGRect)],original:[(ManagedWindow,CGRect)]?=nil,remember:Bool=true) {
+    private func apply(_ targets:[(ManagedWindow,CGRect)]) {
         motion?.invalidate()
         let starts=targets.compactMap{w,t in w.frame.map{(w,$0,t)}}
         guard !starts.isEmpty else {status="Pencere bulunamadı.";return}
-        if remember {history.append(original ?? starts.map{($0.0,$0.1)});if history.count>3 {history.removeFirst()}}
-        status="Düzen uygulandı. Geri alabilirsin."
+        status="Düzen uygulandı."
         let start=ProcessInfo.processInfo.systemUptime
         let reduced=NSWorkspace.shared.accessibilityDisplayShouldReduceMotion
         let timer=Timer(timeInterval:1/45.0,repeats:true){ timer in
@@ -244,10 +265,6 @@ final class WindowTilingManager: ObservableObject {
             if t>=1 {timer.invalidate()}
         }
         motion=timer;RunLoop.main.add(timer,forMode:.common)
-    }
-    func undo(){
-        guard let previous=history.popLast() else {status="Geri alınacak düzen yok.";return}
-        apply(previous,remember:false)
     }
     private func persist(){
         UserDefaults.standard.set(try? JSONEncoder().encode(presets),forKey:"snap.presets")
@@ -291,6 +308,5 @@ final class WindowTilingManager:ObservableObject {
  var anchorProvider:()->CGRect?={nil}
  var canSnap:()->Bool={false}
  func start(){}
- func undo(){}
 }
 #endif

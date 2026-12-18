@@ -39,11 +39,6 @@ static BOOL removeArchive(NSString *file){
     NSFileManager *fm=NSFileManager.defaultManager;
     return ![fm fileExistsAtPath:file] || [fm removeItemAtPath:file error:nil];
 }
-- (void)flushNote {
-    if(!noteDirty || memoryNote)return;
-    if([self persistNote])noteDirty=NO;
-    else [self send:@"Not şifrelenemedi · yalnızca bellekte"];
-}
 - (void)queueHistory {
     NSArray *snapshot=[items copy];
     NSString *file=path;
@@ -62,11 +57,6 @@ static BOOL removeArchive(NSString *file){
     NSData *data=[NSPropertyListSerialization dataWithPropertyList:items format:NSPropertyListBinaryFormat_v1_0 options:0 error:nil];
     return writeSecret(data,path,NO);
 }
-- (BOOL)persistNote {
-    if(memoryNote)return YES;
-    if(note.length==0)return removeArchive(notePath);
-    return writeSecret([note dataUsingEncoding:NSUTF8StringEncoding],notePath,YES);
-}
 - (void)restorePrivateData:(BOOL)interactive {
     NSUserDefaults *d=NSUserDefaults.standardUserDefaults;
     NSFileManager *fm=NSFileManager.defaultManager;
@@ -82,16 +72,7 @@ static BOOL removeArchive(NSString *file){
         save=YES;
     }
     if(!removeArchive(legacy)){vaultLocked=YES;return;}
-    if([fm fileExistsAtPath:notePath]){
-        NSData *plain=cryptData([NSData dataWithContentsOfFile:notePath],NO,YES,interactive);
-        NSString *stored=plain?[[NSString alloc]initWithData:plain encoding:NSUTF8StringEncoding]:nil;
-        if(!stored){vaultLocked=YES;return;}
-        note=stored;memoryNote=NO;
-    } else if([d stringForKey:@"note"].length){
-        note=[d stringForKey:@"note"];memoryNote=NO;noteTime=NSDate.date.timeIntervalSince1970;[d setDouble:noteTime forKey:@"noteTime"];
-        if(![self persistNote]){vaultLocked=YES;return;}
-    }
-    [d removeObjectForKey:@"note"];vaultLocked=NO;
+vaultLocked=NO;
 }
 - (void)expirePrivateData {
     if(!expire || vaultLocked)return;
@@ -99,13 +80,8 @@ static BOOL removeArchive(NSString *file){
     NSIndexSet *stale=[items indexesOfObjectsPassingTest:^BOOL(NSDictionary *entry,NSUInteger i,BOOL *stop){
         return [entry[@"time"] doubleValue]/1000.0<=cutoff;
     }];
-    BOOL wipe=note.length && noteTime<=cutoff;
-    if(!stale.count && !wipe)return;
+    if(!stale.count)return;
     if(stale.count && wheelPage==1)[self closeWheel];
     [items removeObjectsAtIndexes:stale];
-    if(wipe){
-        note=@"";noteDirty=YES;[self flushNote];
-        [web evaluateJavaScript:@"$('memo').value=''" completionHandler:nil];
-    }
     [self commit:@"30 dakikalık kayıtlar temizlendi"];
 }

@@ -120,21 +120,15 @@ private final class MovieSink:NSObject,SCStreamOutput,SCStreamDelegate,AVCapture
 @available(macOS 13,*)
 private struct RecordBadge:View {
     @ObservedObject var recorder:Recorder
-    @State private var hover=false
     var body:some View {
-        VStack(spacing:4){
-            HStack{
-                Circle().fill(recorder.paused ? Color.orange:.red).frame(width:9,height:9)
-                Text(recorder.clock).monospacedDigit().bold()
-            }.frame(width:110,height:32).background(.black,in:Capsule())
-            if hover {
-                HStack{
-                    Button(recorder.paused ? "Devam":"Duraklat"){recorder.pause()}
-                    Button("Bitir"){recorder.stop()}
-                }.padding(8).background(.ultraThinMaterial,in:Capsule())
-            }
-        }.frame(maxWidth:.infinity,maxHeight:.infinity,alignment:.top).preferredColorScheme(.dark)
-        .onHover{v in hover=v;recorder.resize(v)}
+        HStack(spacing:12){
+            Circle().fill(recorder.paused ? Color.orange:.red).frame(width:9,height:9)
+            Text(recorder.clock).monospacedDigit().bold()
+            Button{recorder.pause()} label:{Image(systemName:recorder.paused ? "play.fill":"pause.fill")}
+                .help(recorder.paused ? "Devam et":"Duraklat")
+            Button{recorder.stop()} label:{Image(systemName:"stop.fill").foregroundColor(.red)}
+                .help("Durdur ve kaydet")
+        }.buttonStyle(.plain).frame(width:168,height:36).background(.black,in:Capsule()).preferredColorScheme(.dark)
     }
 }
 
@@ -149,28 +143,62 @@ final class Recorder:ObservableObject {
     private var restore:()->Void={}
     private func alert(_ text:String){let a=NSAlert();a.messageText=text;a.runModal()}
     var recording:Bool{hud != nil}
-    func resize(_ large:Bool){
-        let w:CGFloat=large ? 202:110,h:CGFloat=large ? 82:32
-        hud?.setFrame(CGRect(x:anchor.x-w/2,y:anchor.y-h,width:w,height:h),display:true)
+    private var outline:NSPanel?,follow:Timer?
+    private func border(_ rect:CGRect,window:CGWindowID?){
+        let p=NSPanel(contentRect:rect,styleMask:[.borderless,.nonactivatingPanel],backing:.buffered,defer:false)
+        p.isOpaque=false;p.backgroundColor = .clear;p.hasShadow=false;p.ignoresMouseEvents=true
+        p.hidesOnDeactivate=false;p.level = .floating;p.collectionBehavior=[.canJoinAllSpaces,.fullScreenAuxiliary,.stationary]
+        let view=NSView(frame:CGRect(origin:.zero,size:rect.size));view.wantsLayer=true
+        view.layer?.borderWidth=3;view.layer?.borderColor=NSColor.systemRed.cgColor
+        view.layer?.cornerRadius=window==nil ? 0:11
+        p.contentView=view;p.orderFrontRegardless();outline=p
+        if let id=window {
+            follow=Timer.scheduledTimer(withTimeInterval:0.08,repeats:true){[weak p] _ in
+                guard let info=(CGWindowListCopyWindowInfo(.optionIncludingWindow,id) as? [[String:Any]])?.first,
+                      info[kCGWindowIsOnscreen as String] as? Bool == true,
+                      let raw=info[kCGWindowBounds as String] as? NSDictionary,
+                      let r=CGRect(dictionaryRepresentation:raw) else{p?.orderOut(nil);return}
+                let box=CGRect(x:r.minX,y:(NSScreen.screens.first?.frame.maxY ?? 0)-r.maxY,width:r.width,height:r.height)
+                if p?.frame != box {p?.setFrame(box,display:true)}
+                if p?.isVisible==false {p?.orderFrontRegardless()}
+            }
+        }
+    }
+    @MainActor private func countdown(_ screen:NSScreen)async{
+        let p=NSPanel(contentRect:CGRect(x:screen.frame.midX-55,y:screen.frame.midY-55,width:110,height:110),styleMask:[.nonactivatingPanel,.borderless],backing:.buffered,defer:false)
+        p.level = .statusBar;p.isOpaque=false;p.hasShadow=false;p.backgroundColor = .clear;p.ignoresMouseEvents=true
+        p.hidesOnDeactivate=false
+        for i in (1...3).reversed(){
+            p.contentView=NSHostingView(rootView:Text(String(i)).font(.system(size:54,weight:.medium,design:.rounded)).foregroundColor(.white).frame(width:106,height:106).background(.black.opacity(0.8),in:Circle()).overlay(Circle().stroke(Color.red,lineWidth:3)))
+            p.orderFrontRegardless()
+            try? await Task.sleep(nanoseconds:1_000_000_000)
+        }
+        p.orderOut(nil)
     }
     @MainActor func begin(_ island:NSPanel,restore:@escaping()->Void)async{
         guard !busy else{return}
         busy=true;defer{if stream==nil {busy=false}}
-        guard ScreenAccess.shared.authorize(),let screen=island.screen ?? NSScreen.main else{return}
+        guard ScreenAccess.shared.authorize() else{SetupGuide.open();return}
+        guard let screen=island.screen ?? NSScreen.main else{return}
         self.restore=restore
         do {
             let content=try await SCShareableContent.excludingDesktopWindows(false,onScreenWindowsOnly:true)
             let id=(screen.deviceDescription[NSDeviceDescriptionKey("NSScreenNumber")] as? NSNumber)?.uint32Value
             guard let d=content.displays.first(where:{$0.displayID==id}) else{return}
             let windows=content.windows.filter{$0.windowLayer==0 && $0.owningApplication?.processID != getpid() && $0.frame.width>60 && $0.frame.height>50 && $0.owningApplication != nil}
-            let a=NSAlert();a.messageText="Ekran kaydı";a.informativeText="Seçtiğin görüntü ve sesler yerel MOV dosyasına yazılır. Kaydı üstteki kırmızı sayaçtan bitirebilirsin."
+            let apps=content.applications.filter{ app in
+                app.processID != getpid() && !app.applicationName.isEmpty &&
+                windows.contains{$0.owningApplication?.processID==app.processID && $0.frame.intersects(d.frame)}
+            }.sorted{$0.applicationName<$1.applicationName}
+            let appNames=apps.map{"Uygulama · "+$0.applicationName}
+            let a=NSAlert();a.messageText="Ekran kaydı";a.informativeText="Uygulama seçersen bu ekranda yalnızca onun pencereleri görünür. Üstteki sayaçtan duraklat veya bitir. Kayıtlar Belgeler → Ada → Ekran kaydı klasörüne kaydedilir."
             let stack=NSStackView();stack.orientation = .vertical;stack.alignment = .leading
-            let mode=NSPopUpButton();mode.addItems(withTitles:["Tam ekran","Alan seç"]+windows.map{($0.owningApplication?.applicationName ?? "")+" · "+($0.title ?? "Pencere")})
+            let mode=NSPopUpButton();mode.addItems(withTitles:["Tam ekran","Alan seç"]+appNames+windows.map{($0.owningApplication?.applicationName ?? "")+" · "+($0.title ?? "Pencere")})
             mode.widthAnchor.constraint(lessThanOrEqualToConstant:310).isActive=true
             let audio=NSButton(checkboxWithTitle:"Sistem sesi",target:nil,action:nil),mic=NSButton(checkboxWithTitle:"Mikrofon",target:nil,action:nil)
             for v in [mode,audio,mic]{stack.addArrangedSubview(v)}
             stack.frame=CGRect(x:0,y:0,width:320,height:96);a.accessoryView=stack
-            a.addButton(withTitle:"Devam");a.addButton(withTitle:"Vazgeç")
+            a.addButton(withTitle:"Kaydı başlat");a.addButton(withTitle:"Vazgeç")
             NSApp.activate(ignoringOtherApps:true)
             guard a.runModal() == .alertFirstButtonReturn else{return}
             let withMic=mic.state == .on
@@ -178,19 +206,30 @@ final class Recorder:ObservableObject {
             let config=SCStreamConfiguration(),filter:SCContentFilter
             let choice=mode.indexOfSelectedItem
             var size=screen.frame.size
-            if choice>=2 {
-                let win=windows[choice-2];filter=SCContentFilter(desktopIndependentWindow:win);size=win.frame.size
+            var frame=screen.frame,windowID:CGWindowID?
+            if choice>=2+apps.count {
+                let win=windows[choice-2-apps.count]
+                windowID=win.windowID
+                frame=CGRect(x:win.frame.minX,y:(NSScreen.screens.first?.frame.maxY ?? 0)-win.frame.maxY,width:win.frame.width,height:win.frame.height)
+                filter=SCContentFilter(desktopIndependentWindow:win);size=win.frame.size
+            } else if choice>=2 {
+                filter=SCContentFilter(display:d,including:[apps[choice-2]],exceptingWindows:[])
             } else {
                 filter=SCContentFilter(display:d,excludingApplications:content.applications.filter{$0.processID==getpid()},exceptingWindows:[])
-                if choice==1 {guard let rect=RegionView.select(screen) else{return};config.sourceRect=rect;size=rect.size}
+                if choice==1 {guard let rect=RegionView.select(screen) else{return};config.sourceRect=rect;size=rect.size
+                    frame=CGRect(x:screen.frame.minX+rect.minX,y:screen.frame.maxY-rect.maxY,width:rect.width,height:rect.height)}
             }
-            let save=NSSavePanel();save.nameFieldStringValue="Ada-"+String(Int(Date().timeIntervalSince1970))+".mov";save.allowedContentTypes=[.quickTimeMovie];save.prompt="Kaydı Başlat"
-            guard save.runModal() == .OK,let target=save.url else{return}
-            guard !FileManager.default.fileExists(atPath:target.path) else{alert("Yeni bir dosya adı seç.");return}
+            let files=FileManager.default
+            let docs=try files.url(for:.documentDirectory,in:.userDomainMask,appropriateFor:nil,create:true)
+            let dir=docs.appendingPathComponent("Ada/Ekran kaydı",isDirectory:true)
+            try files.createDirectory(at:dir,withIntermediateDirectories:true)
+            let fmt=DateFormatter();fmt.locale=Locale(identifier:"en_US_POSIX");fmt.dateFormat="yyyy-MM-dd HH.mm.ss"
+            let target=dir.appendingPathComponent("Ada "+fmt.string(from:Date())+"-"+String(UUID().uuidString.prefix(4))+".mov")
             let scale=min(screen.backingScaleFactor,3840/size.width,2160/size.height)
             let w=max(2,Int(size.width*scale/2)*2),h=max(2,Int(size.height*scale/2)*2)
             config.width=w;config.height=h;config.minimumFrameInterval=CMTime(value:1,timescale:30);config.queueDepth=4
             config.capturesAudio=audio.state == .on;config.excludesCurrentProcessAudio=true
+            await countdown(screen)
             let output=try MovieSink(url:target,w:w,h:h,audio:config.capturesAudio,mic:withMic)
             let capture=SCStream(filter:filter,configuration:config,delegate:output)
             output.failed={ [weak self,weak output] reason in DispatchQueue.main.async{if let self=self,self.sink===output {self.stop(reason)}}}
@@ -198,7 +237,7 @@ final class Recorder:ObservableObject {
             try capture.addStreamOutput(output,type:.screen,sampleHandlerQueue:output.queue)
             if config.capturesAudio {try capture.addStreamOutput(output,type:.audio,sampleHandlerQueue:output.queue)}
             try await capture.startCapture()
-            stream=capture
+            stream=capture; border(frame,window:windowID)
             if let mic=output.microphone {output.audioControl.async{mic.startRunning()}}
             anchor=CGPoint(x:island.frame.midX,y:screen.frame.maxY-screen.safeAreaInsets.top-5)
             island.orderOut(nil)
@@ -206,7 +245,7 @@ final class Recorder:ObservableObject {
             p.isOpaque=false;p.backgroundColor = .clear;p.level = .statusBar;p.hidesOnDeactivate=false;p.hasShadow=false
             p.collectionBehavior=[.canJoinAllSpaces,.fullScreenAuxiliary,.stationary]
             paused=false;clock="00:00";elapsed=0
-            p.contentView=NSHostingView(rootView:RecordBadge(recorder:self));hud=p;resize(false);p.orderFrontRegardless()
+            p.contentView=NSHostingView(rootView:RecordBadge(recorder:self));hud=p;p.setFrame(CGRect(x:anchor.x-84,y:anchor.y-36,width:168,height:36),display:true);p.orderFrontRegardless()
             timer=Timer.scheduledTimer(withTimeInterval:1,repeats:true){[weak self] _ in
                 guard let s=self,!s.paused else{return}
                 s.elapsed+=1;s.clock=String(format:"%02d:%02d",s.elapsed/60,s.elapsed%60)
@@ -223,6 +262,7 @@ final class Recorder:ObservableObject {
     }
     func stop(_ reason:String?=nil){
         guard let stream=stream,let sink=sink else{return}
+        follow?.invalidate();follow=nil;outline?.orderOut(nil);outline=nil
         finishing=true
         self.stream=nil;self.sink=nil;timer?.invalidate();hud?.orderOut(nil);hud=nil
         stream.stopCapture{_ in

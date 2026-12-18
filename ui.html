@@ -58,9 +58,8 @@ footer button{padding:5px 7px}footer svg{width:14px}#notice{color:var(--mint)}
 #empty{position:absolute;left:0;right:0;top:200px;pointer-events:none;text-align:center}
 #empty span{display:inline-block;border:1px solid #ffffff19;padding:15px 20px;border-radius:15px;background:#1b1b21;box-shadow:0 10px 45px #0007}
 .page{height:335px}
-#notes textarea{background:#19191d;padding:18px;resize:none;width:100%;height:278px;border-radius:18px;outline:none;line-height:1.6;font-size:15px}
-#notes .row,#settings .row{height:55px;border-top:1px solid #ffffff12}
-#settings button,#focus button,#notes button{padding:9px 13px;background:#ffffff0d}
+#settings .row{height:55px;border-top:1px solid #ffffff12}
+#settings button,#focus button{padding:9px 13px;background:#ffffff0d}
 #settings button.active,#focus button.active{background:#73f1c31a}
 #settings small{color:var(--dim);display:block;margin-top:4px}
 #focus{text-align:center;padding-top:24px;background:radial-gradient(ellipse,#73f1c314,transparent 65%)}
@@ -91,7 +90,7 @@ GLASS_CSS
 <button id="arrival" onclick="inspectAudio()" aria-live="polite"><span class="badge" data-icon="earbuds"></span><span class="arrivalTitle"><strong id="arrivalName"></strong><small>✓ Kulaklık bağlandı</small></span><span id="miniLevels"></span><span id="nearTitle">Yakındaki kutu</span><b id="nearValue"></b></button>
 <div id="desk">
 <header><div class="row brand"><span class="mark"><i></i><i></i><i></i><i></i></span>Ada</div>
-<nav><button data-tab="board" data-icon="layers">Pano</button><button data-tab="focus" data-icon="timer">Odak</button><button data-tab="notes" data-icon="notebook-pen">Notlar</button><button id="toolsNav" title="Araçlar · ⌘K" data-tab="hub" data-icon="layout-grid">Araçlar</button></nav>
+<nav><button data-tab="board" data-icon="layers">Pano</button><button data-tab="focus" data-icon="timer">Odak</button><button id="toolsNav" title="Araçlar · ⌘K" data-tab="hub" data-icon="layout-grid">Araçlar</button></nav>
 <div class="row"><button class="icon" data-tab="settings" data-icon="settings-2" title="Ayarlar"></button><button class="icon" data-icon="chevron-up" onclick="fold()" title="Küçült · Esc"></button></div></header>
 <section id="forecast" class="page extra" hidden><div class="heading"><span id="forecastTitle"></span></div><div id="forecastCard"><strong id="forecastValue"></strong><b id="condition"></b><span id="conditionsInfo"></span><button onclick="mod('weatherSettings')">Şehir seçimi</button></div></section>
 MODULES_HTML
@@ -101,18 +100,18 @@ QUICK_HTML
 <div id="boardClosed" hidden>Kapalı</div>
 <div id="boardContents">
 <div class="tools"><label class="find"><span data-icon="search" class="row"></span><input id="query" placeholder="Panoda ara" type="search" autocomplete="off"></label>
-<button class="filter" data-filter="all">Tümü</button><button class="filter" data-filter="text">Metin</button><button class="filter" data-filter="image">Görsel</button><button class="filter" data-filter="file">Dosya</button><button class="filter" data-filter="pin" title="Sabitlenenler" data-icon="pin"></button></div>
-<div id="picker" class="row powerRow"><b>Renk seçici</b><button id="magnify" onclick="mod('lens')" title="Tek kare ekran örneğinde büyüterek seç">Büyüteç</button><div class="flex"><button onclick="mod('pick','HEX')">#HEX</button><button onclick="mod('pick','RGB')">RGB</button><button onclick="mod('pick','CMYK')" title="Yaklaşık baskı yüzdeleri">CMYK</button><button onclick="mod('pick','HSL')">HSL</button><button onclick="mod('pick','SwiftUI')">SwiftUI</button></div></div>
+<button class="filter" data-filter="all">Tümü</button><button class="filter" data-filter="text">Metin</button><button class="filter" data-filter="image">Görsel</button><button class="filter" data-filter="file">Dosya</button><button id="sampler" title="Renk seç ve HEX kopyala" aria-label="Renk seç ve HEX kopyala" onclick="mod('pick','HEX')"></button><button class="filter" data-filter="pin" title="Sabitlenenler" data-icon="pin"></button></div>
 <div id="grid"></div><div id="empty"><span></span></div>
 <footer><span id="usage"></span><span id="notice"></span><span id="keys"></span></footer></div>
 </section>
-<section id="notes" class="page" hidden><textarea id="memo" placeholder="Aklındakileri buraya yaz…" maxlength="50000" spellcheck="false"></textarea><div class="row"><span id="noteMode">Yerel şifreli not</span><button data-icon="copy" onclick="copyNote()">Notu kopyala</button></div></section>
-<section id="focus" class="page" hidden><div id="presets"></div><div id="dial">25:00</div><button id="start" onclick="run()">Başlat</button> <button onclick="resetTimer(minutes)" data-icon="rotate-ccw">Sıfırla</button><label id="focusAwake"><input type="checkbox" id="keep" onchange="lease()">Bu turda uyanık tut</label></section>
-<section id="sound" class="page" hidden><div id="deviceSculpt"></div><h2 id="deviceName">Kulaklık bağlı değil</h2><small id="airHint">Kulaklığını bağla ve Ada’ya Bluetooth erişimi ver.</small><div id="meters"></div><button class="primary" data-icon="refresh-cw" id="refresh" onclick="send('refreshAudio')">Yenile</button><button id="caseWatch" hidden onclick="send('caseWatch')" aria-pressed="false">Yakındaki kutuyu izle</button><div id="caseStatus"></div></section>
+<section id="focus" class="page" hidden><div id="presets"></div><form id="focusDuration"><input aria-label="Saat" required type="number" min="0" max="23" id="hours" value="0"> sa <input aria-label="Dakika" required type="number" min="0" max="59" id="mins" value="25"> dk <button>Uygula</button></form><div id="dial">25:00</div><button id="start" onclick="run()">Başlat</button> <button onclick="resetTimer(minutes)" data-icon="rotate-ccw">Sıfırla</button><label id="focusAwake"><input type="checkbox" id="keep" onchange="lease()">Bu turda uyanık tut</label></section>
+<section id="sound" class="page" hidden><h2 id="deviceName">Kulaklık bağlı değil</h2><small id="airHint">Kulaklığını bağla ve Ada’ya Bluetooth erişimi ver.</small><div id="meters"></div><button class="primary" data-icon="refresh-cw" id="refresh" aria-label="Pil bilgisini yenile" title="Yenile" onclick="send('refreshAudio')"></button><div id="caseStatus"></div></section>
 <section id="settings" class="page" hidden>
 <div class="row"><div>Tercihler<small>Görünüm, kısayollar, konum ve gizlilik</small></div><button id="nativeSettings" onclick="mod('settings')" data-icon="settings-2">Tercihleri aç</button></div>
+<div class="row">Görünüm<button onclick="select('themes')" data-icon="palette">Renk ve şekil</button></div>
+<div class="row" id="widgetToggles"><b>Masaüstü</b><button id="deskClock" onclick="mod('deskClock')">Saat ve tarih</button><button id="deskWeather" onclick="mod('deskWeather')">Hava kartı</button><button onclick="mod('weatherSettings')">Şehir seç</button></div>
 <div class="row">Pano kapasitesi<div id="sizes"></div></div>
-<div class="row"><div>Pano ve notlar<small>Şifreli saklama veya çıkışta silme</small></div><div class="flex"><button id="unlock" hidden onclick="send('unlock')">Arşivi aç</button><button id="persist" onclick="send('save')"></button><button id="notePolicy" onclick="send('memoryNote')"></button><button id="ttl" onclick="send('expire')">30 dk</button></div></div>
+<div class="row"><div>Pano<small>Şifreli saklama veya çıkışta silme</small></div><div class="flex"><button id="unlock" hidden onclick="send('unlock')">Arşivi aç</button><button id="persist" onclick="send('save')"></button><button id="ttl" onclick="send('expire')">30 dk</button></div></div>
 <div class="row">Pano geçmişi ve sabitler<button id="erase" onclick="erase()">Tümünü sil</button></div>
 <div class="row"><div>Ada’yı gizle<small>Menü çubuğundan tekrar gösterebilirsin.</small></div><button onclick="mod('hide')">Gizle</button></div>
 </section>
@@ -141,7 +140,7 @@ document.addEventListener('focusout',()=>setTimeout(()=>{if(state.open&&bridge&&
 function select(name){
  changeModule(name);tab=name;all('.page').forEach(p=>p.hidden=p.id!==name)
  all('[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===name))
- if(name==='studio'||name==='skyPanel'||name==='rates'||modules.some(m=>m[0]===name))$('toolsNav').classList.add('active')
+ if(name==='skyPanel'||modules.some(m=>m[0]===name))$('toolsNav').classList.add('active')
  $('erase').textContent='Tümünü sil'
  if(name==='sound')renderAudioAccess()
 
@@ -155,10 +154,9 @@ function receive(next){
  let opening=next.open&&!state.open
  if(next.open||next.paused||next.locked)activity.clear()
  if(next.open!==state.open){closeMedia(true);stopArrival()}
- if(!next.open && state.open){$('askText').value='';$('reply').textContent='';$('copyReply').hidden=true;$('askSend').disabled=false}
  state=next;renderPeek();renderAudioAccess();$('island').classList.toggle('open',state.open)
- if(opening){$('memo').value=state.note;$('query').value='';filter='all';select(openForecast?'forecast':openAudio?'sound':'board');openForecast=false;openAudio=false;$('grid').scrollTop=0}
- if(!state.open && (shown.length||$('grid').childElementCount||$('memo').value||$('query').value)){$('grid').replaceChildren();shown=[];$('memo').value='';$('query').value=''}
+ if(opening){$('query').value='';filter='all';select(openForecast?'forecast':openAudio?'sound':'board');openForecast=false;openAudio=false;$('grid').scrollTop=0}
+ if(!state.open && (shown.length||$('grid').childElementCount||$('query').value)){$('grid').replaceChildren();shown=[];$('query').value=''}
  if(state.open){
  const active=!state.paused&&!state.locked
  $('boardActive').setAttribute('aria-checked',String(active))
@@ -173,14 +171,11 @@ function receive(next){
  $('usage').textContent=state.count+' / '+state.limit
  $('keys').textContent=state.hot?(state.boardKey||'⌃⌥V')+'  Aç / kapat    ·    ⌘1–9  Kopyala':'⌘1–9  Kopyala'
  $('unlock').hidden=!state.locked
- $('memo').disabled=!!state.locked
 
- $('noteMode').textContent=state.locked?'Arşiv kilitli · Ayarlar → Arşivi aç':state.memoryNote?'Çıkışta silinir':'Bu Mac’te şifreli saklanır'
- $('notePolicy').textContent=state.memoryNote?'Not · Bellek':'Not · Şifreli'
  $('ttl').classList.toggle('active',!!state.expire)
  $('ttl').textContent=state.expire?'30 dk ✓':'30 dk'
- $('ttl').title='30 dakika sonra pano ve notları temizle'
- for(const id of ['ttl','persist','notePolicy','erase'])$(id).disabled=!!state.locked
+ $('ttl').title='30 dakika sonra panoyu temizle'
+ for(const id of ['ttl','persist','erase'])$(id).disabled=!!state.locked
  document.body.classList.toggle('store',!!state.store)
  if(state.store){$('shoot').textContent='Görsel aç';$('ocrQuick').textContent='Dosyadan OCR'}
  $('persist').textContent=state.save?'Pano · Şifreli':'Pano · Bellek';$('persist').classList.toggle('active',state.save)
@@ -243,8 +238,6 @@ function draw(){
  $('empty').hidden=!!shown.length;$('empty').firstChild.textContent=state.clipIssue||(state.count?'Eşleşen kayıt yok':'⌘C ile bir metin, görsel veya dosya kopyala')
 }
 $('query').oninput=()=>{draw();$('grid').scrollTop=0}
-$('memo').oninput=()=>send('note',$('memo').value)
-function copyNote(){$('memo').select();notify(document.execCommand('copy')?'Kopyalandı':'⌘C ile kopyala')}
 document.addEventListener('keydown',e=>{
  if(e.key==='Escape'&&state.open){e.preventDefault();fold()}
  if(tab==='board'&&state.open&&!state.paused&&!state.locked){
@@ -253,11 +246,17 @@ document.addEventListener('keydown',e=>{
  }
 })
 function lease(){if(bridge)mod('focusLease',$('keep').checked&&end?Math.ceil((end-Date.now())/1000):0)}
-function resetTimer(n){if(end&&bridge)mod('focusLease',0);minutes=n;left=n*60;end=0;$('presets').innerHTML=[5,15,25,45,60].map(t=>'<button class="'+(t===n?'active':'')+'" onclick="resetTimer('+t+')">'+t+' dk</button>').join(' ');tick()}
+$('focusDuration').onsubmit=e=>{
+ e.preventDefault()
+ const total=Number($('hours').value)*60+Number($('mins').value)
+ if(total<1||total>1439||!Number.isInteger(total)){notify('En az 1 dakika seç');return}
+ resetTimer(total)
+}
+function resetTimer(n){$('hours').value=Math.floor(n/60);$('mins').value=n%60;if(end&&bridge)mod('focusLease',0);minutes=n;left=n*60;end=0;$('presets').innerHTML=[5,15,25,45,60].map(t=>'<button class="'+(t===n?'active':'')+'" onclick="resetTimer('+t+')">'+t+' dk</button>').join(' ');tick()}
 function run(){if(end)end=0;else{if(!left)left=minutes*60;end=Date.now()+left*1000}lease();tick()}
 function tick(){
  if(end){left=Math.max(0,Math.ceil((end-Date.now())/1000));if(!left){end=0;lease();send('bell')}}
- let fmt=n=>String(n).padStart(2,'0'),t=fmt(Math.floor(left/60))+':'+fmt(left%60),d=new Date()
+ let fmt=n=>String(n).padStart(2,'0'),t=(left>=3600?fmt(Math.floor(left/3600))+':':'')+fmt(Math.floor(left/60)%60)+':'+fmt(left%60),d=new Date()
  $('island').classList.toggle('running',!!end);animateText($('dial'),t);$('start').textContent=end?'Duraklat':left&&left!==minutes*60?'Devam et':'Başlat'
  const now=fmt(d.getHours())+':'+fmt(d.getMinutes())
  animateText($('clock'),now)

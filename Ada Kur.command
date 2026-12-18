@@ -48,4 +48,4 @@ if ! /bin/mv -n "$stage/Ada.app" "$targetDir/" || [ -e "$stage/Ada.app" ]; then
 fi
 /bin/rmdir "$stage" || fail "Hedef değişti. Kurulum tamamlanamadı."
 printf 'Ada kuruldu. Konum: %s\n' "$target"
-/usr/bin/open "$target" --args --terms-4.0 || fail "Ada kuruldu ancak açılamadı. Finder üzerinden kullanıcı klasöründeki Uygulamalar bölümüne bak."
+/usr/bin/open "$target" --args --terms-4.0.1 || fail "Ada kuruldu ancak açılamadı. Finder üzerinden kullanıcı klasöründeki Uygulamalar bölümüne bak."

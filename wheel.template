@@ -69,7 +69,7 @@ function showWheel(input){
  choices=[
  [['HEX','palette','HEX','#'],['RGB','palette','RGB','RGB'],['CMYK','palette','CMYK','◒'],['HSL','palette','HSL','◐'],['SwiftUI','palette','SwiftUI','{ }']],
  state.disabled?[]:state.clips.slice(0,5).map(x=>[x.label,({image:'image',color:'palette',file:'folder',link:'link',pdf:'file-text'})[x.kind]||'type',x.id,null,x.image]),
- [[state.store?'Görsel aç':'Alan çek','scan','shot'],['Metni al','scan-text','ocr'],['Uyanık tut','coffee','coffee'],['Ayarlar','settings-2','settings'],...state.store?[]:[['İkiye böl','columns-2','pair'],['Geri al','undo-2','undo']]],
+ [[state.store?'Görsel aç':'Alan çek','scan','shot'],['Metni al','scan-text','ocr'],['Uyanık tut','coffee','coffee'],['Ayarlar','settings-2','settings'],...state.store?[]:[['Yerleşim','columns-2','pair']]],
  state.quick.slice(0,4).map(s=>[s,'command',s]),(state.apps||[]).map(a=>[a.name,'grip',a.id,null,a.icon])
  ][p]
  const n=choices.length,w=Math.PI*2/Math.max(2,n)

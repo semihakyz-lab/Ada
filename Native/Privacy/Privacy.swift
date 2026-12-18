@@ -14,7 +14,6 @@ enum Consent {
         return a.runModal() == .alertSecondButtonReturn
     }
     static let weather="Seçtiğin şehrin sabit koordinatları şimdi, Ada açıldığında ve 30 dakikada bir api.open-meteo.com adresine HTTPS ile gönderilir. Sunucu IP adresini görür. GPS, pano ve notlar gönderilmez. Şehir seçimini Kapalı yaparak durdurabilirsin."
-    static let rates="Güncel referans kurlarını almak için www.ecb.europa.eu adresine tek HTTPS isteği gönderilir. Sunucu IP adresini görür. Hesaplama ve pano içeriğin gönderilmez."
 }
 
 // No shared cookies, cache, credentials or redirection to another destination.
@@ -39,20 +38,20 @@ struct PrivacyPane:View {
     @AppStorage("allowContrast") var contrast=false
     @AppStorage("pixelLens") var pixelLens=false
     @AppStorage("allowMedia") var media=false
+    @AppStorage("nearbyCase") var nearby=false
     @AppStorage("allowHeadset") var audio=false
     var body:some View {
         VStack(alignment:.leading,spacing:12){
+            Button("İzin kurulumunu aç"){SetupGuide.open()}
             Text("Ağ bağlantıları").font(.headline)
-            Text("Analiz ve takip yok. Hava, kurlar ve Gemini ayrı onay ister.")
+            Text("Analiz ve takip yok. Hava durumu yalnızca şehir seçtiğinde bağlanır.")
             Text(Consent.weather).font(.caption)
             if !tools.city.isEmpty {
                 Button("Hava durumunu kapat · "+tools.city){tools.city="";tools.refreshWeather()}
             }
-            Text(Consent.rates).font(.caption)
             #if !APP_STORE
             Text("Güncellemeler · Menüden onay verdiğinde GitHub son sürümü bildirir. İndirme ayrıca onaylanır. GitHub IP adresini görür.").font(.caption)
             #endif
-            Text("Gemini · Her gönderimde yalnızca yazdığın metin ve tek kullanımlık giriş alanındaki API anahtarı Google’a iletilir.").font(.caption)
             Toggle("HEX büyüteci · Seçim sırasında tek ekran karesi",isOn:$pixelLens)
             Divider()
             Text("İzinler ve kullanım amaçları").font(.headline)
@@ -65,10 +64,15 @@ struct PrivacyPane:View {
                 }
             }))
             #if !APP_STORE
+            Toggle("Yakındaki kulaklık kutularını izle",isOn:$nearby).disabled(!audio)
+                .onChange(of:nearby){_ in NotificationCenter.default.post(name:Notification.Name("AdaNative"),object:"syncCase")}
+            Text("Sürekli Bluetooth taraması ek güç tüketir. Yakındaki başka bir kutunun yaklaşık değeri görünebilir.").font(.caption)
             Toggle("Otomasyon · Üzerine gelince medya bilgisi ve kontrolü",isOn:$media)
             Text("Açık oynatıcılar ve desteklenen tarayıcının etkin sekmesindeki video sorgulanır. macOS her uygulama için izin isteyebilir.").font(.caption)
+            #endif
             ScreenAccessRow()
-            if !AXIsProcessTrusted() {
+            #if !APP_STORE
+            if !AXIsProcessTrusted() && !keys.axAllowed {
                 Button("Erişilebilirlik izni ver"){windows.requestPermission()}
             }
             if keys.binding == .eject && !keys.inputAllowed {

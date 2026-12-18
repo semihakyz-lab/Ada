@@ -149,7 +149,7 @@
     shotURL=[tempDir URLByAppendingPathComponent:@"Ada.png"];
 }
 - (void)applicationWillTerminate:(NSNotification *)note {
-    [noteTimer invalidate];[self flushNote];[archiveQueue waitUntilAllOperationsAreFinished];
+    [archiveQueue waitUntilAllOperationsAreFinished];
     if(tempDir)[NSFileManager.defaultManager removeItemAtURL:tempDir error:nil];
 }
 - (void)showShot:(NSData *)data {

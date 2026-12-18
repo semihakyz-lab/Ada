@@ -49,7 +49,7 @@ final class Model:ObservableObject {
     }
     func open(){
         let config=NSWorkspace.OpenConfiguration()
-        config.arguments=accepted ? ["--terms-4.0"] : []
+        config.arguments=accepted ? ["--terms-4.0.1"] : []
         NSWorkspace.shared.openApplication(at:destination.target,configuration:config){app,error in
             DispatchQueue.main.async{
                 if app != nil {NSApp.terminate(nil)}
@@ -83,9 +83,10 @@ struct Setup:View {
                         Label("⌃⌥B   Pano",systemImage:"doc.on.doc")
                         Label("⌃⌥A   Araçlar",systemImage:"square.grid.2x2")
                     }.foregroundColor(mint).padding(.vertical,8)
+                    Text("Yerleşim Erişilebilirlik, Eject Giriş İzleme, OCR ve video Ekran Kaydı iznini kullanır. Bluetooth kulaklık, Kamera ayna, Takvim toplantı, Mikrofon ses ve Otomasyon medya içindir.").font(.callout).fixedSize(horizontal:false,vertical:true)
                     Text("Kurulum konumu").font(.headline)
                     Text(destination.target.path).foregroundColor(.secondary).textSelection(.enabled)
-                    if destination.updating {Text("Eski sürüm aynı klasöre yedeklenecek. Ada’dan çıkınca yalnızca bellekte tutulan geçmiş ve notlar silinir.").fixedSize(horizontal:false,vertical:true)}
+                    if destination.updating {Text("Eski sürüm aynı klasöre yedeklenecek. Ada’dan çıkınca yalnızca bellekte tutulan pano geçmişi silinir.").fixedSize(horizontal:false,vertical:true)}
                 } else if model.step==1 {
                     Text("Koşullar ve gizlilik").font(.title2.bold())
                     ScrollView{Text(terms.isEmpty ? "Sözleşme bulunamadı.":terms).textSelection(.enabled).lineSpacing(4).frame(maxWidth:.infinity,alignment:.leading).padding(13)}
@@ -103,7 +104,7 @@ struct Setup:View {
                 } else {
                     Image(systemName:"checkmark.circle.fill").font(.system(size:54)).foregroundColor(mint)
                     Text("Ada hazır").font(.largeTitle.bold())
-                    Text("Ada’yı açtığında ekranın üstünde göreceksin. Renk çemberini denemek için ⌃⌥C tuşlarına bas.")
+                    Text("Ada’yı açınca isteğe bağlı izinleri kurulu uygulamanın kendisinde ayarlayabilirsin. Daha sonra Tercihler → Gizlilik → İzin kurulumunu aç yolunu kullan.")
                     if let backup=model.backup {
                         Button("Önceki sürümü Finder’da göster"){NSWorkspace.shared.activateFileViewerSelecting([backup])}
                     }

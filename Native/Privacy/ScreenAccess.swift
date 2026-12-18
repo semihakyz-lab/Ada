@@ -10,13 +10,21 @@ final class ScreenAccess:ObservableObject {
         allowed=CGPreflightScreenCaptureAccess()
         if allowed {restart=false}
     }
-    @discardableResult func authorize()->Bool {
+    @discardableResult func authorize(explicit:Bool=false)->Bool {
         refresh()
         if allowed {return true}
-        guard !restart,Consent.ask("Ekran Kaydı","Metin yakalama, büyüteç ve kontrast yalnızca gerekli pikselleri okur. Video kaydı ayrıca Başlat düğmesiyle başlar. Görüntüler bir sunucuya gönderilmez.") else{return false}
-        let granted=CGRequestScreenCaptureAccess()
-        refresh();restart=granted && !allowed
-        if !granted,let url=URL(string:"x-apple.systempreferences:com.apple.preference.security?Privacy_ScreenCapture"){NSWorkspace.shared.open(url)}
+        let defaults=UserDefaults.standard
+        let key="permission.screen.requested"
+        if !explicit {
+            guard !defaults.bool(forKey:key) else{return false}
+            guard Consent.ask("Ekran ve sistem sesi kaydı","Metin yakalama ve ekran görüntüsü tek kare okur. Video yalnızca kaydı başlattığında alınır. İzni Tercihler → Gizlilik’ten yönetebilirsin.") else{return false}
+        }
+        if !defaults.bool(forKey:key) {
+            defaults.set(true,forKey:key)
+            let granted=CGRequestScreenCaptureAccess()
+            refresh();restart=granted && !allowed
+        }
+        if !allowed && !restart,let url=URL(string:"x-apple.systempreferences:com.apple.preference.security?Privacy_ScreenCapture"){NSWorkspace.shared.open(url)}
         return allowed
     }
     func reopen(){
@@ -40,7 +48,7 @@ struct ScreenAccessRow:View {
             Text("Metin yakalama, ekran görüntüsü, renk büyüteci ve isteğe bağlı video kaydı.").font(.caption).foregroundColor(.secondary)
             Toggle("Cam kontrastını otomatik ayarla",isOn:Binding(get:{contrast && access.allowed},set:{on in contrast=on && access.authorize()}))
             HStack{
-                if !access.allowed && !access.restart {Button("İzni denetle"){access.authorize()}}
+                if !access.allowed && !access.restart {Button("Sistem Ayarları"){access.authorize(explicit:true)}}
                 Button("Çık ve Yeniden Aç"){access.reopen()}
             }
         }.onAppear{access.refresh()}

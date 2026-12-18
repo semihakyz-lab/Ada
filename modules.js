@@ -2,7 +2,7 @@ const modules=[
  ['shelf','folder-open','Dosya rafı','Paylaş ve sakla','#fec276'],
  ['mirror','camera','Ayna','Canlı önizleme','#87e5cc'],
  ['agenda','calendar-clock','Takvim','Sıradaki toplantı','#f69bae'],
- ['capture','scan','Ekran görüntüsü','Çizim ve metin','#88c6ff'],
+ ['skyPanel','palette','Eğlence modu','Hava ve karakterler','#88c6ff'],
  ['actions','zap','Otomasyonlar','Apple Kısayolları','#c7a9ff'],
  ['devices','volume-2','Ses ve mikrofon','Aygıtları değiştir','#ffad8d'],
  ['themes','palette','Görünüm','Renk ve şekil','#a3baff'],
@@ -164,9 +164,6 @@ function moduleEvent(type,value){
  case 'savedKind':savedPulse(value);break
  case 'lrc':loadLyrics(value);break
  case 'lyricTime':syncVerse(value);break
- case 'assistantReply':
-  if(state.open){$('reply').textContent=value.text;$('copyReply').hidden=false;$('askSend').disabled=false}
-  break
  case 'near':{
   const root=$('island')
   if(!value.length){root.classList.remove('magnetic');break}
@@ -226,7 +223,7 @@ $('desk').addEventListener('wheel',e=>{
  lastWheel=now;if(rest)return
  delta+=e.deltaX
  if(Math.abs(delta)<46)return
- let pages=['board','focus','notes','hub','shelf','capture','themes','sound','devices','settings']
+ let pages=['board','focus','hub','shelf','capture','sound','devices','settings']
  let i=Math.max(0,pages.indexOf(tab));rest=1
  select(pages[(i+Math.sign(delta)+pages.length)%pages.length])
 },{passive:false})

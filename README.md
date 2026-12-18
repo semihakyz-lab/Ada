@@ -2,10 +2,14 @@
 
 [Ada’yı indir](https://github.com/semihakyz-lab/Ada/releases/latest/download/Ada-Kur.zip) · [Kurulumda sorun giderme](#kurulumda-sorun-giderme) · [Sürümler](https://github.com/semihakyz-lab/Ada/releases)
 
-macOS 12 ve üzeri için Intel ve Apple Silicon destekli masaüstü adası. Pano, notlar, medya, dosya rafı, ayna, toplantılar ve hızlı işlemler yerel çalışır. [Türkçe sözleşme](Sozlesme.txt) · [Kullanım](Kurulum.txt) · [Güvenlik bildirimi](SECURITY.md)
+macOS 12 ve üzeri için Intel ve Apple Silicon destekli masaüstü adası. Pano, medya, dosya rafı, ayna, toplantılar ve hızlı işlemler yerel çalışır. [Türkçe sözleşme](Sozlesme.txt) · [Kullanım](Kurulum.txt) · [Güvenlik bildirimi](SECURITY.md)
 [3D hava modu ve mimari](Hava-Mimarisi.md)
 
 ## Kurulumda sorun giderme
+
+İlk açılışta isteğe bağlı izinleri Ada’nın içinden seç. Rehberi **Tercihler → Gizlilik → İzin kurulumunu aç** yoluyla tekrar açabilirsin. macOS’ta **Sistem Ayarları → Gizlilik ve Güvenlik** altında Erişilebilirlik, Giriş İzleme ve Ekran ve Sistem Sesi Kaydı ayrı izinlerdir. ChatGPT için çıkan istek Ada’ya izin vermez.
+
+Ada açık göründüğü halde erişim çalışmıyorsa rehberin son adımında gösterilen uygulama yolunu kontrol et. Eski bir kopya etkinse kurulu Ada’yı seç ve rehberden yeniden başlat. Yerel imza değişince macOS onayı yeniden isteyebilir. Araçlar → Ekran kaydı ile oluşturulan dosyalar Belgeler → Ada → Ekran kaydı altında bulunur.
 
 ### “Ada Kurulumu 2” açılmadı
 
@@ -33,9 +37,8 @@ Dock ve Finder için ayrı bir izin yok. Ada, simge konumlarını okumak için *
 
 **Medya** · Albüm görseline tıklayarak plak ve kaset arasında geçiş yap. Müzik uygulamasında yerel kapak varsa kullanılır. Dalga biçimi ilerlemeyi gösteren dekoratif bir desendir. Dinlenen ses analiz edilmez. Müzik veya Spotify üzerinde Sözler ile UTF-8 zamanlı LRC dosyası seç. Sözler etkin olduğu sürece seçilmiş oynatıcının bilgileri periyodik okunur. Başka bir parçaya geçince sözler kapanır.
 
-**Renk** · Pano → Büyüteç ekranın tek karesini belleğe alır. Tıkla veya Esc ile iptal et. Büyüteç açıldığında varsayılan seçim yöntemi olur. Tercihler → Gizlilik ile kapatabilirsin. Kart beş ton ve oturumdaki son sekiz rengi gösterir. Kontrast puanları normal boyuttaki siyah ve beyaz metin için WCAG AA 4,5 ve AAA 7 eşiklerine dayanır. Renk adları yaklaşık değerlerdir.
+**Renk** · Pano’daki renk simgesiyle bir renk seçip HEX kodunu kopyala. Tercihler → Gizlilik’ten açılan büyüteç ekranın tek karesini belleğe alır. Tıkla veya Esc ile iptal et. Büyüteç açıldığında varsayılan seçim yöntemi olur. Tercihler → Gizlilik ile kapatabilirsin. Kart beş ton ve oturumdaki son sekiz rengi gösterir. Kontrast puanları normal boyuttaki siyah ve beyaz metin için WCAG AA 4,5 ve AAA 7 eşiklerine dayanır. Renk adları yaklaşık değerlerdir.
 
-**Araçlar → Ada’ya sor** · Gemini ile soru sormak ve Türkçeye çevirmek için kendi API anahtarını her gönderimde gir. Her istek bağımsızdır. Anahtar ve sohbet diske yazılmaz. Aynı bölümden masaüstündeki saat ve hava kartını ayrı ayrı açabilirsin. Hava kartı onayladığın şehrin tahminini kullanır.
 
 Pano → Renk seçici ve renk çemberi, örneklenen rengi imlecin yanındaki geçici kartta gösterir. HEX, RGB, HSL, CMYK ve SwiftUI seçenekleri aynı örneği dönüştürür. Pano geçmişindeki HEX kartlarında **Kodlar** düğmesi bulunur. Bu işlem ek ağ isteği veya ayrı renk arşivi oluşturmaz. Seçilen kodlar, pano geçmişi açıksa normal pano kurallarına tabidir.
 
@@ -69,11 +72,9 @@ Telemetri, reklam ve geliştirici sunucusuna otomatik raporlama yok. Temiz kurul
 | --- | --- | --- |
 | Hava durumu | Şehir onayında, sonraki açılışlarda ve 30 dakikada bir | api.open-meteo.com, sabit şehir koordinatları ve hava alanları |
 | Güncelleme | İstek ve ayrı indirme onayı | api.github.com, github.com, release-assets.githubusercontent.com |
-| Döviz | Her yenilemede ayrı onay | www.ecb.europa.eu, günlük referans tablosu |
-| Ada’ya sor | Her gönderimde ayrı onay | generativelanguage.googleapis.com, yazılan metin ve kullanıcının API anahtarı |
 | Harici işlemler | Kullanıcı başlatınca | Toplantı, AirDrop, script, Kısayol ve medya uygulamalarının kendi veri ve ağ davranışları olabilir |
 
-HTTPS servisleri istemcinin IP adresini görebilir. Not, pano ve görüntü içerikleri bu servislere eklenmez. İstemci geçici oturum kullanır. Yalnızca GitHub paketlerinin release-assets.githubusercontent.com adresine HTTPS yönlendirmesine izin verilir. [Open-Meteo](https://open-meteo.com/) verileri CC BY 4.0 kapsamındadır. [Avrupa Merkez Bankası](https://www.ecb.europa.eu/) kurları referans amaçlıdır.
+HTTPS servisleri istemcinin IP adresini görebilir. Pano ve görüntü içerikleri bu servislere eklenmez. İstemci geçici oturum kullanır. Yalnızca GitHub paketlerinin release-assets.githubusercontent.com adresine HTTPS yönlendirmesine izin verilir. [Open-Meteo](https://open-meteo.com/) verileri CC BY 4.0 kapsamındadır. [Avrupa Merkez Bankası](https://www.ecb.europa.eu/) kurları referans amaçlıdır.
 
 ## İzin matrisi
 
@@ -82,7 +83,8 @@ HTTPS servisleri istemcinin IP adresini görebilir. Not, pano ve görüntü içe
 | Pano | Aktif anahtarı açıkken yeni kopyaları izler. Kapatıldığında geçmiş gizlenir. |
 | Anahtar Zinciri | Yerel AES-256-GCM anahtarını korur. Eşzamanlama kapalıdır. |
 | Erişilebilirlik | Seçilen pencere işlemleri, Eject ve sistem medya komutları |
-| Ekran Kaydı | HEX büyüteci için tek kare. İstekle seçilen bölgeyi yakalama. İsteğe bağlı kontrast ayarı açıkken menünün arkasında iki saniyede bir küçük bir alanı örnekleme |
+| Mikrofon | Yalnızca seçildiğinde videoya ses ekleme |
+| Ekran Kaydı | macOS 13 ve üzerinde kullanıcı tarafından başlatılan yerel MOV kaydı.  HEX büyüteci için tek kare. İstekle seçilen bölgeyi yakalama. İsteğe bağlı kontrast ayarı açıkken menünün arkasında iki saniyede bir küçük bir alanı örnekleme |
 | Renk seçici | Sistem damlalığının döndürdüğü rengi kopyalama |
 | Kamera | Ayna açıkken canlı önizleme |
 | Takvim | Bağlanınca yaklaşan toplantıları bulma |
@@ -90,7 +92,7 @@ HTTPS servisleri istemcinin IP adresini görebilir. Not, pano ve görüntü içe
 | Otomasyon | Açık oynatıcıları ve etkin tarayıcı sekmesindeki medyayı sorgulama ve denetleme |
 | Dosyalar | Sürüklenen veya açıkça seçilen dosyaları işleme |
 
-Gizli, geçici, otomatik ve tanınan parola yöneticisi işaretleri okunmadan önce filtrelenir. İşaretsiz sırlar kaydedilebilir. Varsayılan geçmiş bellekte, notlar şifrelidir. 30 dakika seçeneği sabitler dahil her kaydı ve notu son düzenleme zamanına göre temizler. Uygulama kapalıysa kontrol sonraki açılıştadır. Eski şifresiz dosyaların yedekleri ayrıca yönetilmelidir.
+Gizli, geçici, otomatik ve tanınan parola yöneticisi işaretleri okunmadan önce filtrelenir. İşaretsiz sırlar kaydedilebilir. Varsayılan geçmiş bellektedir. 30 dakika seçeneği sabitler dahil her pano kaydını kopyalama zamanına göre temizler. Uygulama kapalıysa kontrol sonraki açılıştadır. Eski şifresiz dosyaların yedekleri ayrıca yönetilmelidir.
 
 ## Derleme
 

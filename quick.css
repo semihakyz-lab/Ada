@@ -36,9 +36,6 @@ body.swiftSurface #island,body.swiftSurface #island.open{background:transparent!
 #userScripts button{white-space:nowrap}
 #actions #shortcutList{height:auto;overflow:visible}
 #actions #pinned{margin-top:6px}
-#currencyList{height:196px;overflow:auto;font-variant-numeric:tabular-nums;margin:12px 0 8px;color:var(--dim)}
-#currencyList .row{padding:12px 4px;border-top:1px solid #ffffff1a;color:white}
-#currencyList b{color:var(--mint)}
 #settings #erase{color:#ffa7a7}
 #hub #goSky{font-size:12px;line-height:19px;padding:0 10px;color:var(--mint);background:#ffffff12}
 #hub #goSky:hover,#skyPanel button:hover{background:#ffffff26}
@@ -48,11 +45,5 @@ body.swiftSurface #island,body.swiftSurface #island.open{background:transparent!
 #skyPanel #skyChoices button{font-size:12px;padding:10px 2px;min-height:42px;line-height:14px}
 #skyPanel button[aria-pressed=true],#skyToggle[aria-checked=true]{color:var(--mint);background:#73f1c31a;box-shadow:inset 0 0 0 1px currentColor}
 #skyTip{display:block;color:var(--dim);margin-top:12px}
-#hub #goStudio{margin-right:8px;background:#ad9eff21;color:#cfbfff;font-size:12px;padding:0 12px;height:19px}
-#studio #askForm{background:#ffffff10;gap:5px;padding:6px 8px 6px 15px;border-radius:18px;margin:8px 0}
-#studio input{font-size:15px;flex:1}
-#studio #reply{height:142px;overflow:auto;font-size:14px;line-height:1.48;white-space:pre-wrap;overflow-wrap:anywhere;padding:12px 4px;-webkit-user-select:text;user-select:text}
-#studio #widgetToggles{border-top:1px solid #ffffff20;padding-top:11px}
-#studio button[aria-pressed=true]{color:var(--mint);background:#73f1c322}
-#studio button[aria-pressed=true]:before{content:'✓ ';margin-right:4px}
-#picker #magnify{margin-right:auto;padding:6px 9px;color:var(--mint)}
+#widgetToggles button[aria-pressed=true]{color:var(--mint);background:#73f1c322}
+#widgetToggles button[aria-pressed=true]:before{content:'✓ ';margin-right:4px}
