@@ -31,7 +31,7 @@ final class GlassModel: ObservableObject {
     var isBlack: Bool { mode == .black || (mode == .automatic && notch) }
     init() {
         let d = UserDefaults.standard
-        mode = GlassMode(rawValue:d.string(forKey:"glassMode") ?? "") ?? .automatic
+        mode = GlassMode(rawValue:d.string(forKey:"glassMode") ?? "") ?? .black
         intensity = d.object(forKey:"blurStrength") as? Double ?? 0.84
         edge = d.object(forKey:"specular") as? Double ?? 0.36
     }

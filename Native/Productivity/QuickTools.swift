@@ -201,6 +201,7 @@ final class QuickTools: ObservableObject {
     }
 #endif
     func refreshWeather(){
+        if city==weatherCity && !weather.isEmpty && (0..<1500).contains(Date().timeIntervalSince1970-weatherTime){return}
         weatherTask?.cancel()
         UserDefaults.standard.set(city,forKey:"approvedWeatherCity.v1")
         if city != weatherCity || Date().timeIntervalSince1970-weatherTime>3600 {

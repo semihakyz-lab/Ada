@@ -25,7 +25,7 @@
 </section>
 <section id="capture" class="page extra" hidden>
 <div class="heading">Ekran görüntüsü</div>
-<div class="flex shotTools"><button onclick="mod('shoot')" data-icon="scan" id="shoot">Alan seç</button><button onclick="mod('image')" data-icon="image">Son pano görseli</button><button onclick="undoInk()" data-icon="undo-2" title="Son çizgiyi geri al"></button><div id="pens" class="flex"></div></div>
+<div class="flex shotTools"><button onclick="mod('record')">Video kaydı</button><button onclick="mod('shoot')" data-icon="scan" id="shoot">Alan seç</button><button onclick="mod('image')" data-icon="image">Son pano görseli</button><button onclick="undoInk()" data-icon="undo-2" title="Son çizgiyi geri al"></button><div id="pens" class="flex"></div></div>
 <div id="paper"><small>Alan seç veya pano geçmişinden bir görsel aç.</small><canvas id="canvas" hidden></canvas></div>
 <div id="shotActions" class="flex" hidden><button onclick="mod('ocr')" data-icon="scan-text">Metni kopyala</button><button onclick="mod('copyShot')" data-icon="copy">Kopyala</button><button onclick="mod('airdrop',-1)" data-icon="radio">AirDrop</button><button data-index="-1" id="dragShot" data-icon="grip">Sürükle</button></div>
 </section>
@@ -41,5 +41,5 @@
 <section id="devices" class="page extra" hidden>
 <div class="heading">Ses ve mikrofon</div>
 <div id="mixers"></div>
-<div class="row"><button onclick="mod('devices')" data-icon="refresh-cw">Yenile</button></div>
+<div class="row"><button onclick="select('sound')">Kulaklık</button><button onclick="mod('devices')" data-icon="refresh-cw">Yenile</button></div>
 </section>

@@ -78,6 +78,10 @@ final class IslandCoordinator: NSObject,NSWindowDelegate,NSMenuDelegate {
         NotificationCenter.default.addObserver(self,selector:#selector(refreshOverlay),name:NSApplication.didChangeScreenParametersNotification,object:nil)
         line.backgroundColor=NSColor.systemMint.withAlphaComponent(0.65);line.isOpaque=false
         line.hasShadow=false
+        keys.doubleEject={ [weak self] in
+            guard let s=self else{return}
+            s.hidden=false;s.wake=false;s.closing=false;s.watchEdge();s.weatherClock();s.visibility();s.post("openBoard")
+        }
         keys.onToggle={ [weak self] in self?.toggle() }
         keys.onAction={ [weak self] id in self?.post("hotkey",["id":id]) }
         keys.onLabels={ [weak self] labels in self?.post("keyLabels",["board":labels[1],"shot":labels[2]]) }
@@ -110,8 +114,33 @@ final class IslandCoordinator: NSObject,NSWindowDelegate,NSMenuDelegate {
             #endif
             if self.hidden {self.visibility()}
         }
+        weatherClock()
+        NotificationCenter.default.addObserver(forName:NSApplication.didBecomeActiveNotification,object:nil,queue:.main){_ in ScreenAccess.shared.refresh()}
+    }
+    private var weatherTimer:Timer?,peekTimer:Timer?,entered:Double?
+    private func weatherClock(){
+        weatherTimer?.invalidate();weatherTimer=nil
+        guard !hidden || (tools.desktopFX && tools.fxMode == .live) || store.bool(forKey:"deskWeather") else{return}
         tools.refreshWeather()
-        Timer.scheduledTimer(withTimeInterval:1800,repeats:true){[weak self] _ in self?.tools.refreshWeather()}
+        weatherTimer=Timer.scheduledTimer(withTimeInterval:1800,repeats:true){[weak self] _ in self?.tools.refreshWeather()}
+    }
+    private func watchEdge(){
+        peekTimer?.invalidate();entered=nil
+        guard hidden else{return}
+        peekTimer=Timer.scheduledTimer(withTimeInterval:0.06,repeats:true){[weak self] _ in
+            guard let s=self,s.hidden,!s.expanded,!s.wake,!s.dropHold,let screen=s.placement.display else{return}
+            let base=s.placement.layout(on:screen,size:CGSize(width:198,height:36),airPods:false).rect
+            let zone=CGRect(x:base.midX-48,y:base.maxY-6,width:96,height:8)
+            let mouse=NSEvent.mouseLocation
+            if zone.insetBy(dx:-20,dy:-12).contains(mouse) {
+                s.line.setFrame(CGRect(x:base.midX-44,y:base.maxY-3,width:88,height:2),display:true)
+                s.line.orderFrontRegardless()
+            } else if !s.store.bool(forKey:"ambient"){s.line.orderOut(nil)}
+            guard zone.contains(mouse) else{s.entered=nil;return}
+            let now=ProcessInfo.processInfo.systemUptime
+            if s.entered==nil {s.entered=now}
+            if now-(s.entered ?? now)>=0.18 || NSEvent.pressedMouseButtons&1 != 0 {s.toggle()}
+        }
     }
     @objc private func activeApp(_ n:Notification) {
         guard let app=n.userInfo?[NSWorkspace.applicationUserInfoKey] as? NSRunningApplication,
@@ -176,6 +205,7 @@ final class IslandCoordinator: NSObject,NSWindowDelegate,NSMenuDelegate {
         if line.isVisible { _=pinPanel(Unmanaged.passUnretained(line).toOpaque()) }
     }
     private func visibility(){
+        if #available(macOS 13,*),Recorder.shared.recording {panel.orderOut(nil);return}
         if dropHold {panel.orderOut(nil);return}
         let hide = hidden && !wake && (!expanded || closing)
         if !hide {line.orderOut(nil)}
@@ -206,14 +236,16 @@ final class IslandCoordinator: NSObject,NSWindowDelegate,NSMenuDelegate {
     @objc func toggle(){
         hidden = expanded || wake ? true : !hidden;wake=false
         closing=hidden && expanded
+        watchEdge();weatherClock()
         visibility()
     }
     @objc private func quit(){NSApp.terminate(nil)}
     func windowDidResignKey(_ notification:Notification){keys.cancel()}
     @objc func settings(){
+        ScreenAccess.shared.refresh()
         if preferences == nil {
             let view=PreferencesView(keys:keys,glass:glass,windows:windows,tools:tools,login:login,placement:placement)
-            let window=NSWindow(contentRect:NSRect(x:0,y:0,width:516,height:558),
+            let window=NSWindow(contentRect:NSRect(x:0,y:0,width:748,height:600),
                 styleMask:[.titled,.closable,.miniaturizable,.fullSizeContentView],
                 backing:.buffered,defer:false)
             window.title="Ada · Tercihler"
@@ -242,7 +274,9 @@ final class IslandCoordinator: NSObject,NSWindowDelegate,NSMenuDelegate {
             visibility()
         case "recheck": refreshOverlay()
         case "layout":
-            let size=panel.frame.size
+            var size=panel.frame.size
+            let ear:CGFloat=[218,304,364,428,500].contains(size.width) ? 10:0
+            size.width-=2*ear
             expanded=size.width==684
             let notch=(placement.display?.safeAreaInsets.top ?? 0)>0 && placement.centered
             let shape=store.dictionary(forKey:"style")?["shape"] as? String ?? "auto"
@@ -252,7 +286,7 @@ final class IslandCoordinator: NSObject,NSWindowDelegate,NSMenuDelegate {
             glass.radius=expanded ? 30 : size.width==480 ? 32 : size.width==408 ? 28 : shape=="soft" ? 10 : 18
             // WebKit clips the whole transient surface during its morph.
             host.isHidden = !expanded && size.width != 198
-            host.frame=CGRect(x:0,y:0,width:size.width,height:size.width==684 ? 424 : size.width==480 ? 64 : size.width==408 ? 148 : size.width==198 ? 36:54)
+            host.frame=CGRect(x:ear,y:0,width:size.width,height:size.width==684 ? 424 : size.width==480 ? 64 : size.width==408 ? 148 : size.width==198 ? 36:54)
             if size.width == 198 {artworkID="";glass.tint = .clear}
             update()
         case "sync": login.refresh();visibility();update()
@@ -268,6 +302,9 @@ final class IslandCoordinator: NSObject,NSWindowDelegate,NSMenuDelegate {
             }
         case "hide":toggle()
         case "screens":placement.displays=NSScreen.screens
+        case "record":
+            if #available(macOS 13,*) {post("collapse");Task { @MainActor in await Recorder.shared.begin(panel){[weak self] in self?.visibility()} }}else{post("hint",["text":"Video kaydı macOS 13 gerektirir."])}
+        case "recorderStop":if #available(macOS 13,*) {Recorder.shared.stop()}
         case "skyWidget":skyPanel.open(tools,on:placement.display){[weak self] in self?.weatherScene.sweepAll()}
         case "skyToggle":tools.desktopFX.toggle()
         case "skyPick":if let kind=SkyMode(rawValue:value) {tools.fxMode=kind}

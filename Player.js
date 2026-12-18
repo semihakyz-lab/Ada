@@ -11,7 +11,13 @@ function webVideo(command) {
     if(command==='toggle'){if(v.paused)v.play();else v.pause()}
     if((command==='next'||command==='previous') && Number.isFinite(v.duration))
         v.currentTime=Math.max(0,Math.min(v.duration,v.currentTime+(command==='next'?10:-10)))
-    return JSON.stringify({playing:!v.paused,title:document.title.slice(0,160),position:v.currentTime,duration:Number.isFinite(v.duration)?v.duration:0})
+    var cover=''
+    try {
+        var c=document.createElement('canvas');c.width=128;c.height=96
+        var image=v.videoWidth?v:Array.from(document.images).find(function(i){return i.complete && i.naturalWidth && (i.currentSrc===v.poster || i.currentSrc===(document.querySelector('meta[property="og:image"]')||{}).content || i.currentSrc===(document.querySelector('link[rel~="icon"]')||{}).href)})
+        if(image){c.getContext('2d').drawImage(image,0,0,128,96);cover=c.toDataURL('image/jpeg',.74)}
+    } catch(e){}
+    return JSON.stringify({cover:cover,playing:!v.paused,title:document.title.slice(0,160),position:v.currentTime,duration:Number.isFinite(v.duration)?v.duration:0})
 }
 function browser(app,id,command) {
     if(!app.windows.length)return null
@@ -25,7 +31,7 @@ function browser(app,id,command) {
     var title=youtube?'YouTube':(safari?'Safari':'Chrome')
     if(!result)return known?{system:true,source:title,title:optional(function(){return safari?tab.name():tab.title()},title)}:null
     var data=JSON.parse(result)
-    return {source:title,title:String(data.title||title).slice(0,160),playing:data.playing===true,seek:true,position:Number(data.position)||0,duration:Number(data.duration)||0}
+    return {cover:String(data.cover||"").slice(0,40000),source:title,title:String(data.title||title).slice(0,160),playing:data.playing===true,seek:true,position:Number(data.position)||0,duration:Number(data.duration)||0}
 }
 function inspect(id,cmd) {
     var app=Application(id)

@@ -108,7 +108,7 @@ QUICK_HTML
 </section>
 <section id="notes" class="page" hidden><textarea id="memo" placeholder="Aklındakileri buraya yaz…" maxlength="50000" spellcheck="false"></textarea><div class="row"><span id="noteMode">Yerel şifreli not</span><button data-icon="copy" onclick="copyNote()">Notu kopyala</button></div></section>
 <section id="focus" class="page" hidden><div id="presets"></div><div id="dial">25:00</div><button id="start" onclick="run()">Başlat</button> <button onclick="resetTimer(minutes)" data-icon="rotate-ccw">Sıfırla</button><label id="focusAwake"><input type="checkbox" id="keep" onchange="lease()">Bu turda uyanık tut</label></section>
-<section id="sound" class="page" hidden><h2 id="deviceName">Kulaklık bağlı değil</h2><small id="airHint">Kulaklığını bağla ve Ada’ya Bluetooth erişimi ver.</small><div id="meters"></div><button class="primary" data-icon="refresh-cw" id="refresh" onclick="send('refreshAudio')">Yenile</button><button id="caseWatch" hidden onclick="send('caseWatch')" aria-pressed="false">Yakındaki kutuyu izle</button><div id="caseStatus"></div></section>
+<section id="sound" class="page" hidden><div id="deviceSculpt"></div><h2 id="deviceName">Kulaklık bağlı değil</h2><small id="airHint">Kulaklığını bağla ve Ada’ya Bluetooth erişimi ver.</small><div id="meters"></div><button class="primary" data-icon="refresh-cw" id="refresh" onclick="send('refreshAudio')">Yenile</button><button id="caseWatch" hidden onclick="send('caseWatch')" aria-pressed="false">Yakındaki kutuyu izle</button><div id="caseStatus"></div></section>
 <section id="settings" class="page" hidden>
 <div class="row"><div>Tercihler<small>Görünüm, kısayollar, konum ve gizlilik</small></div><button id="nativeSettings" onclick="mod('settings')" data-icon="settings-2">Tercihleri aç</button></div>
 <div class="row">Pano kapasitesi<div id="sizes"></div></div>
@@ -135,14 +135,17 @@ function send(action,value){if(bridge)bridge.postMessage({action,value:value??nu
 all('[data-icon]').forEach(b=>b.insertAdjacentHTML('afterbegin',icon(b.dataset.icon)))
 all('[data-tab]').forEach(b=>b.onclick=()=>select(b.dataset.tab))
 all('[data-filter]').forEach(b=>b.onclick=()=>{filter=b.dataset.filter;draw();$('grid').scrollTop=0})
+const editable=t=>t?.matches?.('textarea,input:not([type=range]):not([type=checkbox]),[contenteditable=true]')
+document.addEventListener('pointerdown',e=>{if(state.open&&bridge)send('inputFocus',!!editable(e.target))},true)
+document.addEventListener('focusout',()=>setTimeout(()=>{if(state.open&&bridge&&!editable(document.activeElement))send('inputFocus',false)},0))
 function select(name){
  changeModule(name);tab=name;all('.page').forEach(p=>p.hidden=p.id!==name)
  all('[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===name))
  if(name==='studio'||name==='skyPanel'||name==='rates'||modules.some(m=>m[0]===name))$('toolsNav').classList.add('active')
  $('erase').textContent='Tümünü sil'
  if(name==='sound')renderAudioAccess()
- if(name==='notes')$('memo').focus()
- if(name==='board'&&!state.paused&&!state.locked)$('query').focus()
+
+
 }
 function notify(text){
  clearTimeout(timeout);flash=text;$('notice').textContent=text;$('toast').textContent=text;$('toast').hidden=!text||tab==='board'

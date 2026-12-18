@@ -11,7 +11,7 @@
     wheel.opaque=NO;wheel.backgroundColor=NSColor.clearColor;wheel.hasShadow=NO;
     wheel.level=panel.level+2;wheel.collectionBehavior=panel.collectionBehavior;
     wheel.hidesOnDeactivate=NO;wheel.animationBehavior=NSWindowAnimationBehaviorNone;
-    wheel.movable=NO;wheel.acceptsMouseMovedEvents=YES;
+    wheel.editingInput=YES;wheel.movable=NO;wheel.acceptsMouseMovedEvents=YES;
     WKWebViewConfiguration *cfg=[WKWebViewConfiguration new];
     cfg.websiteDataStore=WKWebsiteDataStore.nonPersistentDataStore;
     [cfg.userContentController addScriptMessageHandler:self name:@"wheel"];
@@ -35,7 +35,20 @@
             if(rows.count==5)break;
         }
     }
-    NSDictionary *data=@{@"session":@(wheelSession),@"page":@(wheelPage),@"store":@(APP_STORE),
+    NSMutableArray *apps=[NSMutableArray array];
+    if(wheelPage==4){
+        NSArray *paths=[NSUserDefaults.standardUserDefaults stringArrayForKey:@"wheelApps"];
+        for(NSUInteger i=0;i<MIN(8,paths.count);i++){
+            NSString *path=paths[i],*bid=[NSBundle bundleWithPath:path].bundleIdentifier;
+            if(!bid)continue;
+            NSImage *icon=[NSWorkspace.sharedWorkspace iconForFile:path];
+            NSImage *thumb=[[NSImage alloc]initWithSize:NSMakeSize(48,48)];
+            [thumb lockFocus];[icon drawInRect:NSMakeRect(0,0,48,48)];[thumb unlockFocus];
+            NSData *png=[[NSBitmapImageRep imageRepWithData:thumb.TIFFRepresentation] representationUsingType:NSBitmapImageFileTypePNG properties:@{}];
+            [apps addObject:@{@"id":@(i),@"name":path.lastPathComponent.stringByDeletingPathExtension,@"icon":[png base64EncodedStringWithOptions:0]?:@"",@"running":@([NSRunningApplication runningApplicationsWithBundleIdentifier:bid].count>0)}];
+        }
+    }
+    NSDictionary *data=@{@"apps":apps,@"session":@(wheelSession),@"page":@(wheelPage),@"store":@(APP_STORE),
         @"clips":rows,@"disabled":paused?@"Kapalı":vaultLocked?@"Kilitli":@"",
         @"mode":[NSUserDefaults.standardUserDefaults stringForKey:@"glassMode"]?:@"",@"hasQuick":@(quick.count>0),@"quick":wheelPage==3&&!APP_STORE?quick?:@[]:@[]};
     NSString *json=[[NSString alloc] initWithData:[NSJSONSerialization dataWithJSONObject:data options:0 error:nil] encoding:NSUTF8StringEncoding];
@@ -67,7 +80,7 @@
     if(!wheelTimeout || ![m[@"session"] isEqual:@(wheelSession)])return;
     NSString *action=m[@"action"],*v=m[@"value"];
     if(![v isKindOfClass:NSString.class])return;
-    if([action isEqual:@"tab"] && [@[@"0",@"1",@"2",@"3"] containsObject:v]){[self openWheel:v.integerValue];return;}
+    if([action isEqual:@"tab"] && [@[@"0",@"1",@"2",@"3",@"4"] containsObject:v]){AdaCommand("haptic","");[self openWheel:v.integerValue];return;}
     NSInteger page=wheelPage;
     [self closeWheel];
     if(![action isEqual:@"choose"])return;
@@ -85,4 +98,11 @@
         if([v isEqual:@"shot"] || [v isEqual:@"ocr"]){quickOCR=[v isEqual:@"ocr"];[self takeShot];}
         else if([@[@"coffee",@"settings",@"pair",@"undo"] containsObject:v])AdaCommand(v.UTF8String,"");
     }else if(page==3)[self runShortcut:v];
+    else if(page==4){
+        NSArray *paths=[NSUserDefaults.standardUserDefaults stringArrayForKey:@"wheelApps"];
+        NSUInteger i=v.integerValue;
+        if(i<MIN(8,paths.count) && [v isEqual:@(i).stringValue] && [[paths[i] pathExtension] isEqual:@"app"]){
+            [NSWorkspace.sharedWorkspace openApplicationAtURL:[NSURL fileURLWithPath:paths[i]] configuration:NSWorkspaceOpenConfiguration.configuration completionHandler:nil];
+        }
+    }
 }

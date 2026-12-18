@@ -87,10 +87,10 @@ final class UpdateController {
                 guard let build=Int(Bundle.main.infoDictionary?["CFBundleVersion"] as? String ?? ""),
                       let version=Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String else{throw UpdateError.invalid}
                 guard release.newer(than:build,version:version) else{
-                    alert("Ada \(version)","Daha yeni bir kararlı sürüm bulunamadı.");return
+                    alert("\(ReleasePolicy.title(version))","Daha yeni bir kararlı sürüm bulunamadı.");return
                 }
-                guard Consent.ask("Ada \(release.version) indirilsin mi?","Yüklü sürüm \(version). GitHub’dan doğrulanmış kurucu indirilecek. Kurucu açılınca Ada kapanacak. Kurulumu son adımda sen başlatırsın.") else{return}
-                entry.title="Ada \(release.version) indiriliyor…"
+                guard Consent.ask("\(ReleasePolicy.title(release.version)) indirilsin mi?","Yüklü sürüm \(version). GitHub’dan doğrulanmış kurucu indirilecek. Kurucu açılınca Ada kapanacak. Kurulumu son adımda sen başlatırsın.") else{return}
+                entry.title="\(ReleasePolicy.title(release.version)) indiriliyor…"
                 let app=try await ReleaseTransport.prepare(release)
                 try await Self.launch(app)
                 NSApp.terminate(nil)

@@ -75,6 +75,9 @@ function mediaDisc(row){
    $('waveform').append(bar)
   }
  }
+ if(/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(row.cover||'')){
+  $('art').style.setProperty('--cover','url('+row.cover+')');$('art').classList.add('withCover')
+ }
 }
 function applyCover(value){
  if(!chosen||chosen.id!=='com.apple.Music'||value.key!==chosen.title+' '+chosen.artist||!/^[-+/=a-zA-Z0-9]+$/.test(value.image))return

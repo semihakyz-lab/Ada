@@ -49,7 +49,7 @@ final class Model:ObservableObject {
     }
     func open(){
         let config=NSWorkspace.OpenConfiguration()
-        config.arguments=accepted ? ["--terms-2.4"] : []
+        config.arguments=accepted ? ["--terms-4.0"] : []
         NSWorkspace.shared.openApplication(at:destination.target,configuration:config){app,error in
             DispatchQueue.main.async{
                 if app != nil {NSApp.terminate(nil)}
@@ -68,7 +68,7 @@ struct Setup:View {
                 Image(nsImage:NSApp.applicationIconImage).resizable().frame(width:52,height:52)
                 VStack(alignment:.leading,spacing:3){
                     Text("Ada").font(.title.bold())
-                    Text("macOS   /   3.9.2").foregroundColor(.secondary)
+                    Text("Ada Gökçeada   /   4.0").foregroundColor(.secondary)
                 }
                 Spacer()
                 ForEach(0..<4){i in Capsule().fill(i<=model.step ? mint : Color.white.opacity(0.14)).frame(width:26,height:4)}

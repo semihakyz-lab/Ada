@@ -67,12 +67,7 @@ struct PrivacyPane:View {
             #if !APP_STORE
             Toggle("Otomasyon · Üzerine gelince medya bilgisi ve kontrolü",isOn:$media)
             Text("Açık oynatıcılar ve desteklenen tarayıcının etkin sekmesindeki video sorgulanır. macOS her uygulama için izin isteyebilir.").font(.caption)
-            Toggle("Ekran Kaydı · Cam kontrastını otomatik ayarla",isOn:Binding(get:{contrast},set:{ enabled in
-                if !enabled {contrast=false;return}
-                if CGPreflightScreenCaptureAccess(){contrast=true;return}
-                guard Consent.ask("Arka plan parlaklığı ölçülsün mü?","Menü açıkken iki saniyede bir Ada altından 48 × 12 puanlık alan okunur. Görüntü diske yazılmaz. Bu ayarı kapatarak durdurabilirsin.") else{return}
-                contrast=CGPreflightScreenCaptureAccess() || CGRequestScreenCaptureAccess()
-            }))
+            ScreenAccessRow()
             if !AXIsProcessTrusted() {
                 Button("Erişilebilirlik izni ver"){windows.requestPermission()}
             }

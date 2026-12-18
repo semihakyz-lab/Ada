@@ -97,6 +97,7 @@ struct WeatherPanelView:View {
             }
             Divider()
             SkySliders(tools:tools)
+            DisclosureGroup("Karakter ve kar küreme"){PlayControls()}
             Text(tools.desktopFX && tools.desktopMode==nil ? "Şehir seç veya hazır bir efekt dene.":"Pencere içeriği her zaman korunur.").font(.caption).foregroundColor(.secondary)
             HStack {
                 IconAccessStatus().font(.caption).frame(maxWidth:.infinity,alignment:.leading)
@@ -169,5 +170,20 @@ final class WeatherPanel:NSObject,NSWindowDelegate {
         guard let p=panel,let area=p.screen?.visibleFrame else{return}
         let origin=WeatherPanelBounds.origin(p.frame.origin,size:p.frame.size,area:area)
         if origin != p.frame.origin {p.setFrameOrigin(origin)}
+    }
+}
+
+struct PlayControls:View {
+    @AppStorage("sky.friend") var visible=true
+    @AppStorage("sky.scale") var scale=1.0
+    @AppStorage("sky.plough") var automatic=false
+    var body:some View{
+        VStack(alignment:.leading,spacing:10){
+            Toggle("Karakteri göster",isOn:$visible)
+            Slider(value:$scale,in:0.65...1.6,step:0.05){Text("Karakter boyutu")}.disabled(!visible)
+            Toggle("Otomatik kar küreme",isOn:$automatic)
+            Text("Karakteri sürükle. Kar yağarken Control tuşuna basarak imlece kartopu fırlat. Canlı eşitleme için Güncel hava’yı seç.").font(.caption).foregroundColor(.secondary)
+            Button("Kardan adamı ve etkileşimleri sıfırla"){UserDefaults.standard.set(UUID().uuidString,forKey:"sky.reset")}
+        }
     }
 }

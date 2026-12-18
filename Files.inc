@@ -169,10 +169,10 @@
     }
     quickOCR=NO;
 #else
-    if(!CGPreflightScreenCaptureAccess()){
-        if(!permit(@"Ekran görüntüsü için izin",@"Yalnızca seçeceğin alan bir kez yakalanır. OCR metni Mac’te tanır. Görüntü geçici klasörde tutulur. Video kaydedilmez.") || !CGRequestScreenCaptureAccess()){
-            quickOCR=NO;[self hint:@"Ekran Kaydı izni gerekiyor"];return;
-        }
+    if(!AdaScreenAccess()){
+        quickOCR=NO;
+        [self hint:@"Ekran Kaydı iznini Tercihler → Gizlilik’ten denetle"];
+        return;
     }
     capturing=YES;
     if(expanded)[self toggle];

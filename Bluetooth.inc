@@ -257,14 +257,13 @@ static NSString *activeAirPods(void) {
         [self scanHeadsets];
         dispatch_after(dispatch_time(DISPATCH_TIME_NOW,NSEC_PER_SEC),dispatch_get_main_queue(),^{[self scanHeadsets];});
     })==noErr;
-    deviceTimer=[NSTimer scheduledTimerWithTimeInterval:12 repeats:YES block:^(NSTimer *timer){
-        [self scanHeadsets];
-        if((self->headset || self->fallbackName) && ++self->reportTicks>=5){self->reportTicks=0;[self readBattery];}
+    deviceTimer=[NSTimer scheduledTimerWithTimeInterval:60 repeats:YES block:^(NSTimer *timer){
+        if(self->headset || self->fallbackName){self->reportTicks=0;[self readBattery];}
     }];
     deviceTimer.tolerance=1;
     [self send:@""];
 #if !APP_STORE
-    probeTimer=[NSTimer scheduledTimerWithTimeInterval:1 repeats:YES block:^(NSTimer *timer){[self probeBattery];}];
+    probeTimer=[NSTimer scheduledTimerWithTimeInterval:5 repeats:YES block:^(NSTimer *timer){if(self->headset)[self probeBattery];}];
     probeTimer.tolerance=0.15;
 #endif
 }

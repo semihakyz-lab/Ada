@@ -90,7 +90,7 @@ struct PositionPane:View {
             HStack {
                 Button("Üst ortaya sıfırla"){settings.reset()}
 #if !APP_STORE
-                Text("3.9.2 · " + settings.overlayStatus).font(.caption)
+                Text("Gökçeada 4.0 · " + settings.overlayStatus).font(.caption)
 #endif
             }
 #if !APP_STORE

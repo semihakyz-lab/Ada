@@ -8,9 +8,9 @@
 @keyframes charge{from{stroke-dashoffset:100}}
 @keyframes ping{from{box-shadow:0 0 0 0 #73f1c355}to{box-shadow:0 0 0 11px #73f1c300}}
 @keyframes spin{to{transform:rotate(360deg)}}
-#island.open{animation:unfold .34s cubic-bezier(.18,.8,.25,1)}
+#island.open{animation:unfold .45s cubic-bezier(.19,.89,.26,1.08)}
 #island:not(.open):not(.listening){animation:beat .23s}
-#island.folding{animation:unfold .18s reverse both}
+#island.folding{animation:unfold .36s .06s reverse both}
 .page:not([hidden]),#toast:not([hidden]),#empty:not([hidden]),.message{animation:rise .23s both}
 .card,.blank{animation:rise .26s backwards;animation-delay:var(--delay,0ms);transition:transform .2s,border-color .2s,background .2s}
 .card:hover{transform:translateY(-1px);background-color:#26262c}

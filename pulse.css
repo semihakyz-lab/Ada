@@ -76,3 +76,22 @@ body.swiftSurface #island:is(.pulse,.media,.listening):not(.open),body.demo #isl
 #player #art.cassette:before,#player #art.cassette:after{border:3px double #e9dac8;width:10px;height:10px}
 #player #art.cassette{position:relative}
 #player #art.cassette:active{transform:scale(.92)}
+#island.open:not(.folding) #desk{animation:surfaceIn .33s .08s cubic-bezier(.22,.83,.25,1) backwards}
+#island.folding #desk{animation:surfaceIn .12s reverse both}
+@keyframes surfaceIn{from{opacity:0;transform:scale(.95)}to{opacity:1;transform:none}}
+#player #art.video.withCover{background:var(--cover) center/cover;border-radius:13px;overflow:hidden}
+#player #art.video.withCover svg{display:none}
+#hub #fast button{height:42px;flex-direction:row;gap:6px;border-radius:23px;font-size:12px}
+#hub #fast svg{width:16px;height:16px}
+#hub #toolbox{grid-template-columns:repeat(3,minmax(0,1fr))}
+#hub #toolbox button{flex-direction:column;gap:7px;border-radius:19px;background:linear-gradient(155deg,#ffffff16,#ffffff06)}
+#hub #toolbox svg{height:32px;width:32px}
+#hub .sectionTitle button{font-size:11px;padding:2px 8px;background:#ffffff12;border-radius:16px}
+#sound{position:relative}
+#deviceSculpt{width:82px;height:74px;position:absolute;top:0;right:28px;perspective:200px;pointer-events:none}
+#deviceSculpt svg,#arrival .badge .model{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 4px 4px #0005)}
+#deviceSculpt svg{animation:deviceFloat 5s ease-in-out infinite alternate}
+.model .lid{transform-origin:50% 44%;animation:caseUp 1.15s cubic-bezier(.2,.85,.25,1.12) both}
+@keyframes caseUp{from{transform:translateY(21px) scaleY(.92)}to{transform:translateY(-2px) scaleY(.76)}}
+@keyframes deviceFloat{from{transform:rotateY(-15deg) rotateX(5deg)}to{transform:rotateY(16deg) rotateX(-4deg) translateY(-3px)}}
+@media(prefers-reduced-motion:reduce){#deviceSculpt svg,.model .lid,#island.open #desk{animation:none!important}}

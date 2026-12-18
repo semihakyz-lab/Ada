@@ -69,7 +69,7 @@ final class WindowTilingManager: ObservableObject {
     var canSnap:()->Bool = {true}
     private var presets:[String:[SavedPlacement]]=[:]
     private var recent:[ManagedWindow]=[]
-    private var previous:[(ManagedWindow,CGRect)]=[]
+    private var history=[[(ManagedWindow,CGRect)]]()
     private var drag:(ManagedWindow,CGPoint,CGRect)?
     private var active:SnapZone?
     private var mouseDown=false
@@ -156,13 +156,12 @@ final class WindowTilingManager: ObservableObject {
         // Passive pointer movement must never present a permission dialog.
         guard AXIsProcessTrusted(),canSnap() else { if mouseDown {endDrag()};return }
         let point=NSEvent.mouseLocation, pressed=NSEvent.pressedMouseButtons & 1 != 0
-        let time=ProcessInfo.processInfo.systemUptime
         if !pressed {
-            if let (win,_,original)=drag,let zone=active, bar.isVisible {
+            if let (win,_,original)=drag,let zone=active, ghost.isVisible {
                 apply([(win,flip(zone.frame(in:work,gap:gap)))],original:[(win,original)])
             }
             if mouseDown {endDrag()}
-            if time-lastPoll>0.8 {lastPoll=time;_=focused()}
+
             return
         }
         guard enabled else {return}
@@ -178,7 +177,15 @@ final class WindowTilingManager: ObservableObject {
         let x=max(work.minX,min((anchor?.midX ?? work.midX)-323,work.maxX-646))
         let y=min(work.maxY,anchor?.maxY ?? work.maxY)-82
         let area=CGRect(x:x,y:y,width:646,height:82)
-        guard area.insetBy(dx:-10,dy:-42).contains(point) else {hideOverlay();return}
+        guard area.insetBy(dx:-10,dy:-42).contains(point) else {
+            if work.insetBy(dx:-6,dy:-6).contains(point),let f=win.frame,hypot(f.minX-initial.minX,f.minY-initial.minY)>8,
+               abs(f.width-initial.width)<3,abs(f.height-initial.height)<3,
+               point.x<work.minX+15 || point.x>work.maxX-15 || point.y>work.maxY-12 {
+                let zone:SnapZone=point.x<work.minX+15 ? .left:point.x>work.maxX-15 ? .right:.full
+                active=zone;bar.orderOut(nil);ghost.setFrame(zone.frame(in:work,gap:gap),display:true);ghost.orderFrontRegardless()
+            }else{hideOverlay()}
+            return
+        }
         if !bar.isVisible {
             guard hypot(point.x-start.x,point.y-start.y)>9,let frame=win.frame,
                   hypot(frame.minX-initial.minX,frame.minY-initial.minY)>3,
@@ -200,17 +207,29 @@ final class WindowTilingManager: ObservableObject {
     }
     private func hideOverlay(){active=nil;bar.orderOut(nil);ghost.orderOut(nil)}
     private func endDrag(){hideOverlay();drag=nil;mouseDown=false}
+    func grid(){
+        guard AXIsProcessTrusted() else{requestPermission();return}
+        let wins=Array(candidates().prefix(4))
+        guard wins.count==4 else{status="Dört pencere gerekli.";return}
+        let r=work.insetBy(dx:gap,dy:gap),w=(r.width-gap)/2,h=(r.height-gap)/2
+        var targets=[(ManagedWindow,CGRect)]()
+        for i in 0..<4 {
+            let box=CGRect(x:r.minX+CGFloat(i%2)*(w+gap),y:r.minY+CGFloat(1-i/2)*(h+gap),width:w,height:h)
+            targets.append((wins[i],flip(box)))
+        }
+        apply(targets)
+    }
     func arrange(_ zones:[SnapZone]) {
         guard AXIsProcessTrusted() else {requestPermission();return}
         let wins=candidates()
         guard wins.count>=zones.count else {status="Bu düzen için yeterli pencere yok.";return}
         apply(zip(wins,zones).map{($0.0,flip($0.1.frame(in:work,gap:gap)))})
     }
-    private func apply(_ targets:[(ManagedWindow,CGRect)],original:[(ManagedWindow,CGRect)]?=nil) {
+    private func apply(_ targets:[(ManagedWindow,CGRect)],original:[(ManagedWindow,CGRect)]?=nil,remember:Bool=true) {
         motion?.invalidate()
         let starts=targets.compactMap{w,t in w.frame.map{(w,$0,t)}}
         guard !starts.isEmpty else {status="Pencere bulunamadı.";return}
-        previous=original ?? starts.map{($0.0,$0.1)}
+        if remember {history.append(original ?? starts.map{($0.0,$0.1)});if history.count>3 {history.removeFirst()}}
         status="Düzen uygulandı. Geri alabilirsin."
         let start=ProcessInfo.processInfo.systemUptime
         let reduced=NSWorkspace.shared.accessibilityDisplayShouldReduceMotion
@@ -227,8 +246,8 @@ final class WindowTilingManager: ObservableObject {
         motion=timer;RunLoop.main.add(timer,forMode:.common)
     }
     func undo(){
-        guard !previous.isEmpty else {status="Geri alınacak düzen yok.";return}
-        apply(previous)
+        guard let previous=history.popLast() else {status="Geri alınacak düzen yok.";return}
+        apply(previous,remember:false)
     }
     private func persist(){
         UserDefaults.standard.set(try? JSONEncoder().encode(presets),forKey:"snap.presets")

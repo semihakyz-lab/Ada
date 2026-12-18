@@ -5,6 +5,7 @@ import QuartzCore
 /// No event monitors, screenshots,  network calls.
 final class DesktopWeather {
     weak var island:NSPanel?
+    private let play=PlayScene()
     private let geometry=WeatherColliders()
     private var protectedLayer=CALayer()
     private var dry=DryWorkspace()
@@ -66,6 +67,7 @@ final class DesktopWeather {
     private var height:CGFloat {screenFrame.height}
     private func clear(){
         gpuClock?.invalidate();gpuClock=nil
+        play.reset()
         IconAccess.shared.reset()
         strip.hide();geometry.reset();autumn.clear();nextMask=0;frames=[];shields=[]
         protectedLayer=CALayer();dry=DryWorkspace();trim=ExteriorTrim()
@@ -81,6 +83,7 @@ final class DesktopWeather {
         guard let screen=screen,let requested=requested,requested != .live else{
             if window != nil {clear();geometry.reset()};return
         }
+        play.refresh()
         let quiet=NSWorkspace.shared.accessibilityDisplayShouldReduceMotion
         let save=ProcessInfo.processInfo.isLowPowerModeEnabled
         wind=CGFloat(max(0,min(70,speed)))
@@ -136,6 +139,9 @@ final class DesktopWeather {
                 engine.impact={ [weak self] hits in
                     guard let self=self,self.physics,self.gpuStart==born else{return}
                     for (id,x) in hits.prefix(64) {
+                        if id==Int.min,let u=self.play.umbrella {
+                            self.scatter([CGPoint(x:x,y:u.minY)],side:x<u.midX ? -1:1);continue
+                        }
                         guard let j=self.ledgeIndex[id],self.ledges[j].visible(x) else{continue}
                         self.ledges[j].deposit(x,frozen:requested.frozen,intensity:self.amount,wind:requested == .snow ? self.snowWind:0)
                     }
@@ -213,7 +219,7 @@ final class DesktopWeather {
         let total=min((slow ? 58:160)*(density+1),kind.wet ? count:count/3)
         let texture=SkyTexture.make(kind)
         for _ in 0..<total {
-            let z=CGFloat.random(in:0...1)
+            let z=CGFloat.random(in:0...0.16)+[CGFloat(0.03),0.42,0.81].randomElement()!
             depth.append(z)
             let radius:CGFloat=kind == .snow ? 3+z*8:kind == .hail ? 3+z*5:2+z*3
             var size=CGSize(width:radius,height:radius)
@@ -262,12 +268,13 @@ final class DesktopWeather {
         objects+=frames
         let files=geometry.icons(now,screen:screenFrame,primary:primary.frame)
         objects+=files
+        objects.append((WeatherLedge.floorID,CGRect(x:0,y:height-1,width:width,height:18)))
         IconAccess.shared.scan(dock:icons.count,files:files.count)
         obstacles=objects.map{$0.1}
         let next=WeatherLedge.build(objects,old:ledges,screen:stage.bounds)
         for id in Array(banks.keys) where !next.contains(where:{$0.id==id}) {banks.removeValue(forKey:id)?.removeFromSuperlayer()}
         ledges=next
-        surfaces=SkySurface.spans(next)
+        surfaces=physics ? SkySurface.spans(next):[]
         ledgeIndex=[:]
         for j in ledges.indices {ledgeIndex[ledges[j].id]=j}
         for i in ledges.indices {
@@ -278,7 +285,11 @@ final class DesktopWeather {
                 for j in ledge.profile.indices where ledge.mask[j] && ledge.profile[j]>0.5 {
                     loose.append(CGPoint(x:r.minX+(CGFloat(j)+0.5)*ledge.width,y:r.minY-ledge.profile[j]))
                 }
-                scatter(Array(loose.shuffled().prefix(45)))
+                for cell in ledge.profile.indices where ledge.mask[cell] && ledge.profile[cell]>0.05 {
+                    let side:CGFloat=cell<ledge.profile.count/2 ? -1:1
+                    let origin=CGPoint(x:side<0 ? r.minX-1:r.maxX+1,y:r.minY-ledge.profile[cell])
+                    trim.drop(origin,area:ledge.profile[cell]*ledge.width,vx:side*CGFloat.random(in:24...130),fluffy:mode == .snow)
+                }
                 ledges[i].profile=Array(repeating:0,count:ledge.mask.count)
                 banks.removeValue(forKey:ledge.id)?.removeFromSuperlayer()
             }
@@ -309,6 +320,7 @@ final class DesktopWeather {
         bank.strokeColor=nil
     }
     func sweepAll(){
+        play.reset()
         for j in ledges.indices {
             ledges[j].profile=Array(repeating:0,count:ledges[j].mask.count)
             ledges[j].cooldown=Array(repeating:2,count:ledges[j].mask.count)
@@ -339,7 +351,7 @@ final class DesktopWeather {
         if reduced || !geometry.ready {return}
         let interactive=kind.wet || kind == .wind || kind == .fog
         let dragging=interactive && NSEvent.pressedMouseButtons & 1 != 0
-        if physics && interactive && now>=scan {
+        if (physics && interactive || play.enabled) && now>=scan {
             scan=now+(dragging ? 0.035: min(mouse.x,width-mouse.x,height-mouse.y)<145 ? 0.1:0.18)
             scanWindows(now:now,dragging:dragging)
         }
@@ -420,6 +432,7 @@ final class DesktopWeather {
             if !kind.wet {l.opacity=Float(0.26+0.19*sin(time*1.6+part.phase))}
             particles[i]=part
         }
+        play.step(stage:stage,screen:screenFrame,edges:&ledges,frames:shields,mouse:mouse,dt:dt,t:time,kind:kind,wind:breeze,trim:trim,physics:physics)
         let snow=kind == .snow && physics
         let canClean=physics && cleaning && kind.wet
         let sweeping=canClean && delta>0.4 && oldMouse.x != -500
@@ -475,7 +488,13 @@ final class DesktopWeather {
             if !(running && kind == .snow) && ledges[j].height>0.12 {paint(ledges[j],frozen:frozen)}
             else {banks.removeValue(forKey:ledges[j].id)?.removeFromSuperlayer()}
         }
-        if running && kind.wet {surfaces=SkySurface.spans(ledges)}
+        if running && kind.wet && physics {
+            surfaces=SkySurface.spans(ledges)
+            if let u=play.umbrella {
+                let cap=SkySurface(id:Int.min,ends:SIMD4(1,1,0,0),span:SIMD4(Float(u.minX),Float(u.maxX),Float(u.minY),1))
+                surfaces.insert(cap,at:surfaces.firstIndex(where:{$0.span.z>cap.span.z}) ?? surfaces.count)
+            }
+        }
         strip.paint(ledges,kind:kind)
         if running && kind == .snow {ridges=SnowRidge.segments(ledges)}
     }

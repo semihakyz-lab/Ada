@@ -186,7 +186,7 @@ static NSArray *queryPlayers(NSArray *ids,NSString *command){
     lastInside=now;
     if(!hoverStart){hoverStart=now;lastQuery=0;}
     if(now-hoverStart<.22)return;
-    if(!lastQuery)[self pushPlayers:@""];
+    if(!lastQuery && ![NSUserDefaults.standardUserDefaults boolForKey:@"allowMedia"])[self pushPlayers:@""];
     if(!lastQuery || (now-lastQuery>(players.count?2.5:4) && !mediaBusy)){
         lastQuery=now;
         if(!mediaBusy)[self readPlayers:@"status" target:nil];

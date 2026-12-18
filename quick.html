@@ -1,14 +1,13 @@
 <section id="hub" class="page" hidden>
 <div class="sectionTitle">Hızlı işlemler</div>
 <div id="fast">
-<button id="ocrQuick" data-icon="scan-text" onclick="mod('instantOCR')" title="Seçtiğin alandaki metni kopyala">Metin yakala</button>
-<button data-icon="coffee" id="awake" onclick="mod('coffee')" aria-pressed="false" title="Mac’in uykuya geçmesini önle">Uyanık tut</button>
-<button class="directOnly" data-icon="columns-2" onclick="mod('pair')" title="İki pencereyi yan yana yerleştir">Yan yana diz</button>
-<button class="directOnly" data-icon="undo-2" onclick="mod('undo')" title="Önceki pencere düzenine dön">Düzeni geri al</button>
-<button data-icon="rates" onclick="select('rates')">Döviz kurları</button>
+<button id="ocrQuick" data-icon="scan-text" onclick="mod('instantOCR')">Metin yakala</button>
+<button data-icon="scan" onclick="mod('shoot')">Ekran görüntüsü</button>
+<button class="directOnly" data-icon="columns-2" onclick="mod('pair')">Yan yana diz</button>
+<button data-icon="coffee" id="awake" onclick="mod('coffee')">Uyanık tut</button>
 </div>
 <div id="launchers" class="flex" hidden></div>
-<div class="sectionTitle row">Araçlar<div class="row"><button id="goStudio" onclick="select('studio')">✦ Ada’ya sor</button><button id="goSky" onclick="select('skyPanel')">Eğlence modu</button></div></div>
+<div class="sectionTitle row">Araçlar<div class="row"><button onclick="select('rates')">Döviz</button><button class="directOnly" onclick="mod('undo')">Geri al</button><button onclick="select('themes')">Görünüm</button><button id="goStudio" onclick="select('studio')">✦ Ada’ya sor</button><button id="goSky" onclick="select('skyPanel')">Eğlence modu</button></div></div>
 <div id="toolbox"></div>
 </section>
 <section id="rates" class="page extra" hidden>

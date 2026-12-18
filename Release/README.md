@@ -4,7 +4,7 @@ Doğrudan sürüm yalnızca semihakyz-lab/Ada deposunun son kararlı GitHub Rele
 
 ## GitHub yayın biçimi
 
-Şimdilik başlıkta yalnızca Ada ve sürüm numarasını kullan. Sürüm açıklamasına, README’ye veya kurulum rehberine değişiklik özeti ekleme. Otomatik sürüm notlarını kapalı tut. İndirme, kurulum ve güvenlik bilgilerini koru. İmza satırını GitHub sayfasında gizlemek için ayrı satırlara sırasıyla `<!--`, eksiksiz `ADA1` kaydı ve `-->` yaz.
+Başlıkta Ada, seriye ait yer adı ve sürüm numarasını kullan. 3.9 serisi Bozcaada, 4.0 serisi Gökçeada adını taşır. Küçük düzeltmelerde adı değiştirme. Sürüm açıklamasına, README’ye veya kurulum rehberine değişiklik özeti ekleme. Otomatik sürüm notlarını kapalı tut. İndirme, kurulum ve güvenlik bilgilerini koru. İmza satırını GitHub sayfasında gizlemek için ayrı satırlara sırasıyla `<!--`, eksiksiz `ADA1` kaydı ve `-->` yaz.
 
 ## İmzalama
 

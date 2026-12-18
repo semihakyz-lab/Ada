@@ -41,8 +41,9 @@ function renderAudioAccess(){
 }
 function audioUpdate(info){
  headphones=info
+ if(info.name)sculpt(info.name)
  const has=!!info.name,rows=batteryRows(info.levels||{}),valid=rows.some(([,v])=>v!=null)
- $('go-sound').classList.toggle('connected',has)
+ $('go-sound')?.classList.toggle('connected',has)
  $('miniPods').hidden=!has
  $('deviceName').textContent=info.name||'Kulaklık bağlı değil'
  $('arrivalName').textContent=info.name||''
@@ -98,5 +99,20 @@ function inspectAudio(){
 function fold(){
  if(!state.open || reduced.matches){send('toggle');return}
  $('island').classList.add('folding')
- setTimeout(()=>{if(state.open)send('toggle');$('island').classList.remove('folding')},185)
+ setTimeout(()=>{if(state.open)send('toggle');$('island').classList.remove('folding')},425)
+}
+
+function sculpt(name){
+ const style=/homepod/i.test(name)?'pod':/beats/i.test(name)?'beats':/max/i.test(name)?'max':/pro/i.test(name)?'pro':'classic'
+ const box=$('deviceSculpt')
+ if(box.dataset.style===style)return
+ box.dataset.style=style
+ const dark=style==='beats'||style==='pod'
+ const buds=[-1,1].map(side=>'<g transform="translate('+(50+side*16)+' 33) rotate('+side*14+')"><rect x="-4" width="9" height="'+(style==='pro'?17:26)+'" rx="4"/><ellipse rx="12" ry="10"/><ellipse cx="'+side*4+'" cy="-2" rx="4" ry="2.6" fill="#252631"/>'+(style==='pro'?'<ellipse cx="'+-side*11+'" rx="5" ry="6"/>':'')+'</g>').join('')
+ const shape=style==='pod'?'<rect x="16" y="13" width="68" height="70" rx="27"/><rect x="17" y="21" width="66" height="61" rx="24" fill="url(#meshID)"/><ellipse cx="50" cy="18" rx="25" ry="9" fill="#20222d"/><ellipse cx="50" cy="17" rx="14" ry="5" fill="#80f7ff" opacity=".72"/>':
+ ['max','beats'].includes(style)?'<path d="M17 51V39C17 -1 83 -1 83 39V52" stroke="url(#glossID)" stroke-width="9" fill="none"/>'+[-1,1].map(side=>'<g transform="translate('+(50+side*29)+' 57) rotate('+side*-10+')"><rect x="-16" y="-23" width="32" height="47" rx="14"/><ellipse rx="9" ry="17" fill="#151724" opacity=".28"/>'+(dark?'<text x="-6" y="6" fill="#ff664f" font-size="20" font-weight="700">b</text>':'')+'</g>').join(''):
+ '<g class="lid"><rect x="12" y="5" width="76" height="31" rx="15"/><ellipse cx="50" cy="29" rx="34" ry="7" fill="#a6acb9"/></g>'+buds+'<path d="M11 46 Q50 53 89 46 V61 Q89 84 67 84 H33 Q11 84 11 61 Z"/><path d="M15 48 Q50 54 85 48" fill="none" stroke="#fff" stroke-width="2"/><circle cx="50" cy="62" r="2.4" fill="#32ba77"/>'
+ const svg='<svg class="model" viewBox="0 0 100 90" fill="url(#glossID)"><defs><linearGradient id="glossID" x2=".95" y2=".24">'+(dark?'<stop stop-color="#222331"/><stop offset=".36" stop-color="#686a7d"/><stop offset="1" stop-color="#14151d"/>':'<stop stop-color="#9398a6"/><stop offset=".22" stop-color="#f0f2fa"/><stop offset=".5" stop-color="#ffffff"/><stop offset=".87" stop-color="#d9dbe3"/><stop offset="1" stop-color="#828a99"/>')+'</linearGradient><pattern id="meshID" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#14141a"/></pattern></defs>'+shape+'</svg>'
+ box.innerHTML=svg.replaceAll('ID','Big')
+ document.querySelector('#arrival .badge').innerHTML=svg.replaceAll('ID','Mini')
 }

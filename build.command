@@ -2,6 +2,9 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 targetName=${1:-Direct}
+if [[ "${ADA_DISTRIBUTION:-0}" == 1 ]]; then
+  [[ "${ADA_IDENTITY:-}" == "Developer ID Application:"* && -n "${ADA_TEAM_ID:-}" ]] || { echo "Dağıtım için Developer ID ve takım kimliği gerekiyor."; exit 1; }
+fi
 flags=()
 case "$targetName" in
   Direct) app=Ada.app ;;
@@ -25,7 +28,7 @@ for arch in arm64 x86_64; do
   target="$arch-apple-macosx12.0"
   xcrun clang -target "$target" -isysroot "$sdk" -Os -fobjc-arc -fblocks ${flags[@]+"${flags[@]}"} -c main.m -o "$objdir/$arch.o"
   xcrun swiftc -swift-version 5 -sdk "$sdk" -target "$target" -O -module-name AdaNative ${flags[@]+"${flags[@]}"} Native/*/*.swift "$objdir/$arch.o" \
-    -framework Security -framework CryptoKit -framework SwiftUI -framework ServiceManagement -framework CoreServices -framework IOKit -framework ApplicationServices -framework CoreAudio -framework AVFoundation \
+    -framework ScreenCaptureKit -framework AVFAudio -framework CoreMedia -framework Security -framework CryptoKit -framework SwiftUI -framework ServiceManagement -framework CoreServices -framework IOKit -framework ApplicationServices -framework CoreAudio -framework AVFoundation \
     -framework EventKit -framework Metal -framework QuartzCore -framework Vision -framework AudioToolbox -framework Cocoa \
     -framework WebKit -framework CoreBluetooth -framework IOBluetooth -framework Carbon -framework ImageIO -framework CoreGraphics -o "$objdir/$arch"
 done
@@ -34,6 +37,9 @@ sign=(--force --options runtime --entitlements "$targetName.entitlements" --sign
 if [ -n "${ADA_IDENTITY:-}" ]; then sign+=(--timestamp); fi
 codesign "${sign[@]}" "$app"
 codesign --verify --strict "$app"
+if [[ "${ADA_DISTRIBUTION:-0}" == 1 ]]; then
+  codesign -dv --verbose=4 "$app" 2>&1 | grep -Fx "TeamIdentifier=$ADA_TEAM_ID"
+fi
 if [ -n "${ADA_NOTARY_PROFILE:-}" ]; then
   [ "$targetName" = Direct ] && [ -n "${ADA_IDENTITY:-}" ] || exit 2
   ditto -c -k --keepParent "$app" "$objdir/submit.zip"

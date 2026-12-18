@@ -21,14 +21,14 @@ extern void AdaCommand(const char *, const char *);
 static int32_t AdaPin(void *object){return 0;}
 #endif
 @interface Island : NSPanel
-@property(nonatomic) BOOL pinnedAtTop;
+@property(nonatomic) BOOL pinnedAtTop,editingInput;
 @end
 @implementation Island
 - (NSRect)constrainFrameRect:(NSRect)frame toScreen:(NSScreen *)screen {
     if(self.pinnedAtTop)return frame;
     return [super constrainFrameRect:frame toScreen:screen];
 }
-- (BOOL)canBecomeKeyWindow { return YES; }
+- (BOOL)canBecomeKeyWindow { return self.editingInput; }
 - (BOOL)performKeyEquivalent:(NSEvent *)e {
     if ((e.modifierFlags & NSEventModifierFlagDeviceIndependentFlagsMask)==NSEventModifierFlagCommand) {
         SEL action = NSSelectorFromString(@{@"c":@"copy:",@"v":@"paste:",@"a":@"selectAll:",@"x":@"cut:",@"z":@"undo:"}[e.charactersIgnoringModifiers] ?: @"");
@@ -119,7 +119,11 @@ static NSString *thumbnail(NSData *data) {
 - (void)takeShot;
 - (void)openWheel:(NSInteger)page;
 @end
+extern int32_t AdaDeferQuit(void), AdaScreenAccess(void);
 @implementation Ada
+- (NSApplicationTerminateReply)applicationShouldTerminate:(NSApplication *)sender {
+    return AdaDeferQuit() ? NSTerminateLater : NSTerminateNow;
+}
 #include "Privacy.inc"
 #include "Bluetooth.inc"
 #include "Media.inc"
@@ -146,8 +150,8 @@ static NSString *thumbnail(NSData *data) {
     NSUserDefaults *prefs=NSUserDefaults.standardUserDefaults;
     archiveQueue=[NSOperationQueue new];archiveQueue.maxConcurrentOperationCount=1;
     archiveQueue.qualityOfService=NSQualityOfServiceUtility;
-    if(![prefs boolForKey:@"terms.v2.4"]){
-        if(![NSProcessInfo.processInfo.arguments containsObject:@"--terms-2.4"]){
+    if(![prefs boolForKey:@"terms.v4.0"]){
+        if(![NSProcessInfo.processInfo.arguments containsObject:@"--terms-4.0"]){
             NSURL *url=[NSBundle.mainBundle URLForResource:@"Sozlesme" withExtension:@"txt"];
             NSString *terms=url?[NSString stringWithContentsOfURL:url encoding:NSUTF8StringEncoding error:nil]:nil;
             if(!terms.length){[NSApp terminate:nil];return;}
@@ -167,7 +171,7 @@ static NSString *thumbnail(NSData *data) {
             if([a runModal]!=NSAlertSecondButtonReturn){[NSApp terminate:nil];return;}
             }
         }
-        [prefs setBool:YES forKey:@"terms.v2.4"];
+        [prefs setBool:YES forKey:@"terms.v4.0"];
     }
     limit=MAX(5,MIN(50,[prefs integerForKey:@"limit"] ?: 10));
     save=[prefs boolForKey:@"save"];
@@ -273,11 +277,21 @@ static NSString *thumbnail(NSData *data) {
     CGFloat cap=AdaPlace(w,h,showingAudio?1:0,[shape isEqual:@"auto"]?1:[shape isEqual:@"notch"]?2:0,&x,&y);
     BOOL notch=cap>0,dock=notch||[shape isEqual:@"notch"];
     panel.pinnedAtTop=dock;
-    NSRect pinned=NSMakeRect(x,y,w,h+cap);
+    CGFloat ear=(dock&&!expanded)?10:0;
+    NSRect pinned=NSMakeRect(x-ear,y,w+ear*2,h+cap);
     if(!NSEqualRects(panel.frame,pinned))[panel setFrame:pinned display:YES animate:NO];
-    web.frame=NSMakeRect(0,0,w,h);
-    bridgeView.hidden=!notch || expanded;
-    bridgeView.frame=NSMakeRect(0,h-1,w,cap+1);
+    web.frame=NSMakeRect(ear,0,w,h);
+    bridgeView.hidden=!ear;
+    bridgeView.frame=NSMakeRect(0,h-10,w+ear*2,cap+10);
+    if(ear){
+        CGMutablePathRef path=CGPathCreateMutable();
+        CGFloat top=cap+10;
+        CGPathMoveToPoint(path,NULL,0,top);CGPathAddLineToPoint(path,NULL,w+20,top);
+        CGPathAddQuadCurveToPoint(path,NULL,w+10,top,w+10,cap);
+        CGPathAddLineToPoint(path,NULL,w+10,0);CGPathAddLineToPoint(path,NULL,10,0);
+        CGPathAddLineToPoint(path,NULL,10,cap);CGPathAddQuadCurveToPoint(path,NULL,10,top,0,top);
+        CAShapeLayer *mask=[CAShapeLayer layer];mask.path=path;bridgeView.layer.mask=mask;CGPathRelease(path);
+    }
     blur.hidden=YES;
     AdaCommand("layout","");
     blur.layer.maskedCorners=dock?(kCALayerMinXMinYCorner|kCALayerMaxXMinYCorner):(kCALayerMinXMinYCorner|kCALayerMaxXMinYCorner|kCALayerMinXMaxYCorner|kCALayerMaxXMaxYCorner);
@@ -290,8 +304,8 @@ static NSString *thumbnail(NSData *data) {
     if(expanded){AdaCommand("wake","0");[self stopCamera];[self placeHandles:@[]];stickyShelf=NO;[self finishDrop];}
     pulseWidth=0;showingMedia=NO;mediaEpoch++;hoverStart=0;lastBrowser=nil;players=@[];showingAudio=NO; expanded=!expanded;
     [self layout];
-    if(expanded && !dropActive && !choosingFiles){ [panel makeKeyAndOrderFront:nil]; [panel makeFirstResponder:web]; }
-    else { [panel makeFirstResponder:nil]; if(panel.isKeyWindow)[panel resignKeyWindow]; }
+    if(expanded && !dropActive && !choosingFiles){ [panel orderFrontRegardless]; }
+    else { panel.editingInput=NO; [panel makeFirstResponder:nil]; if(panel.isKeyWindow)[panel resignKeyWindow]; }
     [self send:@""];
     AdaCommand("sync","");
 }
@@ -315,6 +329,7 @@ static NSString *thumbnail(NSData *data) {
         return;
     }
     if([event.object isEqual:@"reposition"]){[self layout];return;}
+    if([event.object isEqual:@"openBoard"]){[self showModule:@"board"];return;}
     if([event.object isEqual:@"collapse"]){if(expanded)[self toggle];}
     if([event.object isEqual:@"context"])[self emit:@"context" data:event.userInfo[@"page"]];
     if([event.object isEqual:@"assistantReply"] && expanded)[self emit:@"assistantReply" data:event.userInfo];
@@ -417,6 +432,12 @@ static NSString *thumbnail(NSData *data) {
     if([action isEqual:@"lyricsOff"]){lyricPlayer=nil;return;}
 #endif
     if([action isEqual:@"album"] && [val isKindOfClass:NSString.class]){AdaCommand("art",[val UTF8String]);return;}
+    if([action isEqual:@"inputFocus"] && expanded){
+        panel.editingInput=[val boolValue];
+        if(panel.editingInput){[panel makeKeyWindow];[panel makeFirstResponder:web];}
+        else if(panel.isKeyWindow)[panel resignKeyWindow];
+        return;
+    }
     if([action isEqual:@"pulse"]){
         NSInteger width=[val isKindOfClass:NSNumber.class]?[val integerValue]:0;
         if(!width || (!expanded && !showingMedia && !showingAudio && (width==284 || width==344))){

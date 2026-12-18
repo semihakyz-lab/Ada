@@ -13,28 +13,60 @@ struct PreferencesView: View {
     @Environment(\.accessibilityReduceMotion) var reduceMotion
     @State private var preset=""
     @ObservedObject var placement:PositionSettings
-    var body: some View {
-        VStack(alignment:.leading,spacing:14){
-            PreferencesHeader(toggle:keys.onToggle)
-            Picker("",selection:$placement.section){
-                Text("Genel").tag(2);Text("Görünüm").tag(0)
-#if !APP_STORE
-                Text("Pencereler").tag(1)
-#endif
-                Text("Kısayollar").tag(5);Text("Konum").tag(3);Text("Gizlilik").tag(4)
-            }.pickerStyle(.segmented).labelsHidden()
-            ScrollView {
-                VStack(alignment:.leading,spacing:15){
-                    if placement.section==5 {ShortcutsPane(keys:keys)} else if placement.section==0 {appearance} else if placement.section==2 {productivity} else if placement.section==3 {PositionPane(settings:placement)} else if placement.section==4 {PrivacyPane(tools:tools,keys:keys,windows:windows)} else {layouts}
-                }.id(placement.section).transition(.opacity.combined(with:.offset(y:reduceMotion ? 0:6))).padding(5).frame(maxWidth:.infinity,alignment:.leading)
+    @State private var search=""
+    private var categories:[(Int,String,String)] {
+        var rows=[(2,"Genel","gearshape"),(0,"Görünüm","paintpalette"),(5,"Kısayollar","keyboard"),(3,"Konum","display"),(4,"Gizlilik","hand.raised"),(6,"Eğlence modu","cloud.snow")]
+        #if !APP_STORE
+        rows.insert((1,"Pencereler","rectangle.split.2x1"),at:2)
+        #endif
+        return rows.filter{search.isEmpty || $0.1.localizedCaseInsensitiveContains(search)}
+    }
+    private var sidebar:some View {
+        VStack(alignment:.leading){
+            TextField("Ayar ara",text:$search).textFieldStyle(.roundedBorder).padding(.bottom,8)
+            ForEach(categories,id:\.0){item in
+                Button{placement.section=item.0}label:{
+                    HStack{Image(systemName:item.2).frame(width:23,height:23).background(Color.mint.opacity(0.18),in:RoundedRectangle(cornerRadius:6));Text(item.1);Spacer()}
+                        .padding(6).background(placement.section==item.0 ? Color.accentColor.opacity(0.48):Color.clear,in:RoundedRectangle(cornerRadius:8))
+                }.buttonStyle(.plain)
             }
-        }.animation(reduceMotion ? nil : .easeOut(duration:0.21),value:placement.section).padding(.horizontal,22).padding(.vertical,16).frame(width:516,height:558)
-        .background(MenuGlass(model:glass))
-        .ignoresSafeArea()
-        .preferredColorScheme(.dark)
-        .onAppear { login.refresh() }
-        .onChange(of:placement.section){ _ in keys.cancel() }
-        .onDisappear{ keys.cancel() }
+            if categories.isEmpty {Text("Kategori bulunamadı").font(.caption)}
+            Spacer()
+        }.padding(10)
+    }
+    @ViewBuilder private var details:some View {
+        switch placement.section {
+        case 0:appearance
+        case 1:layouts
+        case 2:productivity
+        case 3:PositionPane(settings:placement)
+        case 4:PrivacyPane(tools:tools,keys:keys,windows:windows)
+        case 5:ShortcutsPane(keys:keys);FavoritesPane()
+        default:fun
+        }
+    }
+    private var fun:some View {
+        VStack(alignment:.leading,spacing:12){
+            Toggle("Eğlence modu",isOn:$tools.desktopFX)
+            Picker("Hava",selection:$tools.fxMode){ForEach(SkyMode.allCases,id:\.self){Text($0.rawValue).tag($0)}}
+            SkySliders(tools:tools)
+            IconAccessStatus()
+            PlayControls()
+        }
+    }
+    var body: some View {
+        VStack(spacing:8){
+            PreferencesHeader(toggle:keys.onToggle)
+            if #available(macOS 13,*) {
+                NavigationSplitView { sidebar.navigationSplitViewColumnWidth(192) } detail:{
+                    Form {details}.formStyle(.grouped).id(placement.section)
+                }.navigationSplitViewStyle(.balanced)
+            } else {
+                HStack{sidebar.frame(width:194);Divider();ScrollView{details.padding(12)}}
+            }
+        }.padding(16).frame(width:748,height:600).background(MenuGlass(model:glass)).ignoresSafeArea()
+        .preferredColorScheme(.dark).onAppear{login.refresh()}
+        .onChange(of:placement.section){_ in keys.cancel()}.onDisappear{keys.cancel()}
     }
     private var appearance: some View {
         Group {
@@ -58,6 +90,7 @@ struct PreferencesView: View {
             Slider(value:$windows.gap,in:0...16,step:1){Text("Boşluk  \(Int(windows.gap)) pt")}
             HStack {
                 Button("Yan yana diz"){windows.arrange([.left,.right])}
+                Button("2 × 2"){windows.grid()}
                 Button("Üç sütun"){windows.arrange([.first,.middle,.last])}
                 Button("Geri al"){windows.undo()}
             }
@@ -98,19 +131,6 @@ struct PreferencesView: View {
             }
             Text("Open-Meteo · Seçilen şehir için 30 dakikada bir güncellenir. Kapalı seçimi bağlantıyı durdurur.").font(.caption)
             Divider()
-            Toggle("Eğlence modu",isOn:$tools.desktopFX)
-            Text("Hava efektlerini Ada’nın bulunduğu ekrana yayar.").font(.caption).foregroundColor(.secondary)
-            if tools.desktopFX {
-                Picker("Ekran efekti",selection:$tools.fxMode){
-                    ForEach(SkyMode.allCases,id:\.self){kind in Text(kind.rawValue).tag(kind)}
-                }
-                SkySliders(tools:tools)
-                if reduceMotion {Text("Hareketi Azalt açıkken efektler sabit kalır.").font(.caption)}
-                if tools.desktopMode == nil {
-                    Text(tools.city.isEmpty ? "Güncel hava için şehir seç veya hazır bir efekt dene." : "Güncel hava verisi bekleniyor.").font(.caption)
-                }
-                Text("Karı imleçle süpür veya pencereyi salla. Dock ve masaüstü simgeleri için mevcut Erişilebilirlik izni kullanılır. Pencere konumları yalnızca bellekte kullanılır.").font(.caption)
-            }
 #if !APP_STORE
             DisclosureGroup("Özel komutlar") {
             VStack(alignment:.leading,spacing:8){

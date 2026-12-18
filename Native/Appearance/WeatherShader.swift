@@ -21,7 +21,7 @@ kernel void integrate(device Drop *drops [[buffer(0)]], constant Frame& f [[buff
     if(i<uint(f.config.x))d=drops[i];
     if(d.pos.w<=0.f || i>=uint(f.config.x)) {
         uint k=i+uint(t*1300.f)*13007u;
-        d.pos=float4(size.x*rnd(k+7u), i>=uint(f.config.x)?size.y*rnd(k+13u):-10.f,rnd(k+17u),1.f);
+        d.pos=float4(size.x*rnd(k+7u), i>=uint(f.config.x)?size.y*rnd(k+13u):-10.f,(.03f+.39f*float(i%3u)+.16f*rnd(k+17u)),1.f);
         d.vel=float4(f.air.x,0.f,0.f,rnd(k+31u)*6.28f);
     }
     float2 old=d.pos.xy;
@@ -62,7 +62,7 @@ kernel void integrate(device Drop *drops [[buffer(0)]], constant Frame& f [[buff
             }
         }
         d.vel.xy+= (target+push-d.vel.xy)*min(1.f,dt*(snow?5.f:14.f));
-        d.pos.z=clamp(z+dt*.038f*sin(phi+t),.01f,.99f);
+        float band=.39f*float(i%3u);d.pos.z=clamp(z+dt*.038f*sin(phi+t),band+.03f,band+.19f);
     } else {
         d.vel.y+=dt*880.f;
         d.vel.z-=dt;

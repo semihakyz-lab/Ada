@@ -6,6 +6,14 @@ final class EjectKeyManager: ObservableObject {
     @Published private(set) var target:Int?
     @Published private(set) var message=""
     @Published private(set) var unavailable=Set<Int>()
+    var doubleEject:()->Void={}
+    private var pendingEject:DispatchWorkItem?
+    private func tapEject(){
+        if let work=pendingEject {work.cancel();pendingEject=nil;doubleEject();return}
+        let work=DispatchWorkItem{[weak self] in self?.pendingEject=nil;self?.onToggle()}
+        pendingEject=work
+        DispatchQueue.main.asyncAfter(deadline:.now()+0.30,execute:work)
+    }
     var onToggle:()->Void={}
     var onAction:(Int)->Void={_ in}
     var onLabels:([String])->Void={_ in}
@@ -183,7 +191,7 @@ final class EjectKeyManager: ObservableObject {
             self.ejectCount += 1
             self.lastSource=via
             self.status(hardware ? "Fiziksel Eject sinyali alındı" : "Eject sinyali alındı")
-            if self.target==0 { self.assign(.eject) } else if self.recording { self.message="Eject yalnızca Ada’yı gösterip gizlemek için kullanılabilir." } else if self.binding == .eject { self.onToggle() }
+            if self.target==0 { self.assign(.eject) } else if self.recording { self.message="Eject yalnızca Ada’yı gösterip gizlemek için kullanılabilir." } else if self.binding == .eject { self.tapEject() }
         }
     }
 

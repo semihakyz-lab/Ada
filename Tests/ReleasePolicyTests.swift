@@ -4,6 +4,8 @@ import CryptoKit
 #endif
 @main enum ReleaseTests {
     static func main()throws{
+        precondition(ReleasePolicy.title("4.0.1")=="Ada Gökçeada 4.0.1")
+        precondition(ReleasePolicy.title("3.9.2")=="Ada Bozcaada 3.9.2")
         let digest=String(repeating:"a",count:64)
         let message="ADA1 35 3.10.0 "+digest
         #if canImport(CryptoKit)
@@ -23,6 +25,8 @@ import CryptoKit
                 #endif
             }
         }
+        let wrapped=try parse("<!--\n"+line+"\n-->")
+        precondition(wrapped.digest==digest)
         let next=try parse("Notes\r\n"+line)
         precondition(next.newer(than:34,version:"3.9.0"))
         precondition(!next.newer(than:35,version:"3.9.0"))

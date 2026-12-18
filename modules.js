@@ -19,7 +19,7 @@ function button(node,title,fn,symbol){
  node.append(b);return b
 }
 function buildModules(){
- modules.forEach(([key,symbol,label,sub,tone],i)=>{
+ modules.filter(m=>!['sound','themes'].includes(m[0])).forEach(([key,symbol,label,sub,tone],i)=>{
   const b=button($('toolbox'),'',()=>select(key),symbol)
   b.title=sub; b.style.setProperty('--paint',tone);b.style.setProperty('--bg',tone+'1c');b.style.animationDelay=i*24+'ms'
   b.insertAdjacentHTML('beforeend','<b>'+label+'</b><small>'+sub+'</small>');b.id='go-'+key

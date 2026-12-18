@@ -34,6 +34,7 @@ enum SkyMode:String,CaseIterable {
 }
 
 struct WeatherLedge {
+    static let floorID = -2999
     static let islandID=1 << 40
     let id:Int
     let rect:CGRect
@@ -275,14 +276,14 @@ struct WeatherLedge {
         var result=[Self](),above=[CGRect]()
         for (id,r) in windows where r.intersects(screen) && (id<0 ? min(r.width,r.height)>=12 : r.width>=30 && r.height>=20) {
             // Retired IDs represented WebKit/AX controls and the screen floor.
-            guard id > -999 || id <= -3000 else{continue}
+            guard id > -999 || id <= -3000 || id == floorID else{continue}
             defer {above.append(r)}
             guard r.minY<screen.maxY,id==islandID || (r.minY>8 && (id<0 || (r.width>=110 && r.height>=48))) else{continue}
             let count=(id<0 && id > -998) || id <= -3000 ? 12:min(360,max(5,Int(r.width/7))),unit=r.width/CGFloat(count)
             let previous=old.first(where:{$0.id==id})
             var edge=Self(id:id,rect:r)
             let icon=(id<0 && id > -998) || id <= -3000
-            let estimate:CGFloat=icon ? r.width*0.22:id>0 ? 14:7
+            let estimate:CGFloat=id == floorID ? 0:icon ? r.width*0.22:id>0 ? 14:7
             edge.radius=min(r.width/2,r.height/2,estimate)
             edge.cooldown=Array(repeating:0,count:count)
             if let values=previous?.cooldown,values.count==count {edge.cooldown=values}

@@ -14,7 +14,7 @@ final class VisibilityAnimator {
         timer = nil
         hiding = !visible
         let reduced = NSWorkspace.shared.accessibilityDisplayShouldReduceMotion
-        let duration = reduced ? 0.13 : (visible ? 0.38 : 0.24)
+        let duration = reduced ? 0.13 : (visible ? 0.45 : 0.36)
         let target: CGFloat = visible ? 1 : 0
         let start = amount
         if start == target {

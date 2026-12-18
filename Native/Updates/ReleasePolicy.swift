@@ -8,6 +8,9 @@ enum UpdateError:Error {case invalid,unavailable}
 struct ReleasePolicy {
     static let publicKey="XUA3caO5gddp8weymYTo+Ai2+4rXqR6LZ4ObXgBiEYQ="
     static let repository="semihakyz-lab/Ada"
+    static func title(_ v:String)->String {
+        (v.hasPrefix("3.9.") ? "Ada Bozcaada ":v.hasPrefix("4.0.") ? "Ada Gökçeada ":"Ada ")+v
+    }
     let build:Int
     let version:String
     let digest:String
