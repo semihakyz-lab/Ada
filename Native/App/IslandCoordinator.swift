@@ -38,7 +38,7 @@ public func place(_ w:Double, _ h:Double, _ wide:Int32, _ shape:Int32,
 }
 
 final class IslandCoordinator: NSObject,NSWindowDelegate,NSMenuDelegate {
-    private let startupEntry=NSMenuItem(title:"Oturum açıldığında başlat",action:#selector(changeStartup),keyEquivalent:"")
+    private let startupEntry=NSMenuItem(title:L("Oturum açıldığında başlat"),action:#selector(changeStartup),keyEquivalent:"")
     let placement=PositionSettings()
     let login=LoginItem(),keys=EjectKeyManager(),glass=GlassModel(),windows=WindowTilingManager(),tools=QuickTools()
     private let skyPanel=WeatherPanel()
@@ -62,6 +62,7 @@ final class IslandCoordinator: NSObject,NSWindowDelegate,NSMenuDelegate {
         self.pinPanel=pin
         self.panel=panel;host=NSHostingView(rootView:LiquidGlassView(model:glass))
         super.init()
+        _=AdaLanguage.launchCode
     }
     #if !APP_STORE
     private let updater=UpdateController()
@@ -100,13 +101,13 @@ final class IslandCoordinator: NSObject,NSWindowDelegate,NSMenuDelegate {
         let status=NSStatusBar.system.statusItem(withLength:NSStatusItem.variableLength)
         status.button?.image=NSImage(systemSymbolName:"capsule.fill",accessibilityDescription:"Ada")
         let menu=NSMenu()
-        for (name,action) in [("Ada’yı göster / gizle",#selector(toggle)),("Tercihler…",#selector(settings)),("Çık",#selector(quit))] {
+        for (name,action) in [(L("Ada’yı göster / gizle"),#selector(toggle)),(L("Tercihler…"),#selector(settings)),(L("Çık"),#selector(quit))] {
             let entry=NSMenuItem(title:name,action:action,keyEquivalent:"");entry.target=self;menu.addItem(entry)
         }
         startupEntry.target=self
         menu.insertItem(startupEntry,at:1)
         #if !APP_STORE
-        let check=NSMenuItem(title:"Güncellemeleri denetle…",action:#selector(checkUpdates(_:)),keyEquivalent:"")
+        let check=NSMenuItem(title:L("Güncellemeleri denetle…"),action:#selector(checkUpdates(_:)),keyEquivalent:"")
         check.target=self;menu.insertItem(check,at:menu.items.count-1)
         #endif
         menu.delegate=self
@@ -172,7 +173,7 @@ final class IslandCoordinator: NSObject,NSWindowDelegate,NSMenuDelegate {
     }
     private func syncLoginMenu(){
         startupEntry.state=login.enabled ? .on : login.needsApproval ? .mixed : .off
-        startupEntry.title=login.needsApproval ? "Oturum açıldığında başlat · Onayla…" : "Oturum açıldığında başlat"
+        startupEntry.title=login.needsApproval ? L("Oturum açıldığında başlat · Onayla…") : L("Oturum açıldığında başlat")
     }
     @objc private func changeStartup(){
         login.refresh()
@@ -280,7 +281,7 @@ final class IslandCoordinator: NSObject,NSWindowDelegate,NSMenuDelegate {
             let window=NSWindow(contentRect:NSRect(x:0,y:0,width:748,height:600),
                 styleMask:[.titled,.closable,.miniaturizable,.resizable],
                 backing:.buffered,defer:false)
-            window.title="Ada · Tercihler"
+            window.title=L("Ada · Tercihler")
             window.isReleasedWhenClosed=false
             window.contentMinSize=NSSize(width:680,height:510)
             window.toolbarStyle = .preference
@@ -314,7 +315,7 @@ final class IslandCoordinator: NSObject,NSWindowDelegate,NSMenuDelegate {
         case "hide":toggle()
         case "screens":placement.displays=NSScreen.screens
         case "record":
-            if #available(macOS 13,*) {post("collapse");Task { @MainActor in await Recorder.shared.begin(panel){[weak self] in self?.visibility()} }}else{post("hint",["text":"Video kaydı macOS 13 gerektirir."])}
+            if #available(macOS 13,*) {post("collapse");Task { @MainActor in await Recorder.shared.begin(panel){[weak self] in self?.visibility()} }}else{post("hint",["text":L("Video kaydı macOS 13 gerektirir.")])}
         case "recorderStop":if #available(macOS 13,*) {Recorder.shared.stop()}
         case "skyWidget":skyPanel.open(tools,on:placement.display){[weak self] in self?.weatherScene.sweepAll()}
         case "skyToggle":tools.desktopFX.toggle()

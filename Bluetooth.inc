@@ -5,7 +5,7 @@
 #if !APP_STORE
     watching=caseScan!=nil;offline=scanUnavailable;
 #endif
-    NSDictionary *info=@{@"nearby":@(watching),@"offline":@(offline),@"name":headset.name ?: fallbackName ?: (headset?@"Kulaklık":@""),
+    NSDictionary *info=@{@"nearby":@(watching),@"offline":@(offline),@"name":headset.name ?: fallbackName ?: (headset?AL(@"Kulaklık"):@""),
                          @"levels":battery ?: @{},@"stale":@(lastBattery && -lastBattery.timeIntervalSinceNow>50),@"connected":@(connected),@"loading":@(reading)};
     NSData *json=[NSJSONSerialization dataWithJSONObject:info options:0 error:nil];
     [web evaluateJavaScript:[NSString stringWithFormat:@"audioUpdate(%@)",[[NSString alloc] initWithData:json encoding:NSUTF8StringEncoding]] completionHandler:nil];

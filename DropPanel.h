@@ -13,7 +13,7 @@
 }
 - (void)drawRect:(NSRect)dirty {
     [[NSColor colorWithCalibratedWhite:0.045 alpha:1] setFill];NSRectFill(self.bounds);
-    [self label:self.accepted?@"Bırakmaya hazır":@"Dosyayı bir alana sürükle" y:370 x:342 size:18 color:NSColor.whiteColor];
+    [self label:self.accepted?AL(@"Bırakmaya hazır"):AL(@"Dosyayı bir alana sürükle") y:370 x:342 size:18 color:NSColor.whiteColor];
     for(int i=0;i<2;i++){
         CGFloat x=i?349:20,mid=x+157.5;
         BOOL selected=self.accepted && self.air==(BOOL)i;
@@ -29,9 +29,9 @@
         NSImage *icon=[symbol imageWithSymbolConfiguration:cfg];
         CGFloat ratio=icon.size.width>0?icon.size.height/icon.size.width:1;
         [icon drawInRect:NSMakeRect(mid-21,220-21*ratio,42,42*ratio)];
-        [self label:i?@"AirDrop":@"Rafta tut" y:126 x:mid size:23 color:selected?accent:NSColor.whiteColor];
-        [self label:i?@"Alıcıyı macOS’te seç":@"Diğer masaüstlerinden eriş" y:99 x:mid size:13 color:NSColor.lightGrayColor];
-        if(selected)[self label:@"Buraya bırak" y:52 x:mid size:13 color:accent];
+        [self label:i?@"AirDrop":AL(@"Rafta tut") y:126 x:mid size:23 color:selected?accent:NSColor.whiteColor];
+        [self label:i?AL(@"Alıcıyı macOS’te seç"):AL(@"Diğer masaüstlerinden eriş") y:99 x:mid size:13 color:NSColor.lightGrayColor];
+        if(selected)[self label:AL(@"Buraya bırak") y:52 x:mid size:13 color:accent];
     }
 }
 @end

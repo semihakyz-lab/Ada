@@ -16,7 +16,7 @@ private final class RegionView:NSView {
     override func draw(_ dirtyRect:NSRect){
         NSColor.black.withAlphaComponent(0.36).setFill();bounds.fill()
         if !box.isEmpty {NSColor.white.withAlphaComponent(0.02).setFill();box.fill(using:.copy);NSColor.systemMint.setStroke();NSBezierPath(rect:box).stroke()}
-        ("Alan seçmek için sürükle    ·    Esc ile iptal" as NSString).draw(at:CGPoint(x:30,y:36),withAttributes:[.foregroundColor:NSColor.white,.font:NSFont.systemFont(ofSize:16,weight:.medium)])
+        (L("Alan seçmek için sürükle    ·    Esc ile iptal") as NSString).draw(at:CGPoint(x:30,y:36),withAttributes:[.foregroundColor:NSColor.white,.font:NSFont.systemFont(ofSize:16,weight:.medium)])
     }
     static func select(_ screen:NSScreen)->CGRect?{
         let panel=RegionPanel(contentRect:screen.frame,styleMask:.borderless,backing:.buffered,defer:false)
@@ -80,7 +80,7 @@ private final class MovieSink:NSObject,SCStreamOutput,SCStreamDelegate,AVCapture
     func captureOutput(_ output:AVCaptureOutput,didOutput sampleBuffer:CMSampleBuffer,from connection:AVCaptureConnection){append(sampleBuffer,to:voice)}
     func append(_ sample:CMSampleBuffer,to track:AVAssetWriterInput?){
         guard !paused,!finished,sample.isValid,let track=track else{return}
-        if writer.status == .failed {failed(writer.error?.localizedDescription ?? "Kayıt yazılamadı");return}
+        if writer.status == .failed {failed(writer.error?.localizedDescription ?? L("Kayıt yazılamadı"));return}
         guard track.isReadyForMoreMediaData else{return}
         let pts=sample.presentationTimeStamp-skipped
         if !started {
@@ -98,7 +98,7 @@ private final class MovieSink:NSObject,SCStreamOutput,SCStreamDelegate,AVCapture
             guard CMSampleBufferCreateCopyWithNewTiming(allocator:kCFAllocatorDefault,sampleBuffer:sample,sampleTimingEntryCount:count,sampleTimingArray:&items,sampleBufferOut:&copy)==0,let copy=copy else{return}
             buffer=copy
         }
-        if !track.append(buffer){failed(writer.error?.localizedDescription ?? "Kare yazılamadı")}
+        if !track.append(buffer){failed(writer.error?.localizedDescription ?? L("Kare yazılamadı"))}
     }
     func setPaused(_ flag:Bool){
         queue.async {
@@ -125,9 +125,9 @@ private struct RecordBadge:View {
             Circle().fill(recorder.paused ? Color.orange:.red).frame(width:9,height:9)
             Text(recorder.clock).monospacedDigit().bold()
             Button{recorder.pause()} label:{Image(systemName:recorder.paused ? "play.fill":"pause.fill")}
-                .help(recorder.paused ? "Devam et":"Duraklat")
+                .help(recorder.paused ? L("Devam et"):L("Duraklat"))
             Button{recorder.stop()} label:{Image(systemName:"stop.fill").foregroundColor(.red)}
-                .help("Durdur ve kaydet")
+                .help(L("Durdur ve kaydet"))
         }.buttonStyle(.plain).frame(width:168,height:36).background(.black,in:Capsule()).preferredColorScheme(.dark)
     }
 }
@@ -190,21 +190,21 @@ final class Recorder:ObservableObject {
                 app.processID != getpid() && !app.applicationName.isEmpty &&
                 windows.contains{$0.owningApplication?.processID==app.processID && $0.frame.intersects(d.frame)}
             }.sorted{$0.applicationName<$1.applicationName}
-            let appNames=apps.map{"Uygulama · "+$0.applicationName}
-            let a=NSAlert();a.messageText="Ekran kaydı";a.informativeText="Uygulama seçersen bu ekranda yalnızca onun pencereleri görünür. Üstteki sayaçtan duraklat veya bitir. Kayıtlar Belgeler → Ada → Ekran kaydı klasörüne kaydedilir."
+            let appNames=apps.map{L("Uygulama · ")+$0.applicationName}
+            let a=NSAlert();a.messageText=L("Ekran kaydı");a.informativeText=L("Uygulama seçersen bu ekranda yalnızca onun pencereleri görünür. Üstteki sayaçtan duraklat veya bitir. Kayıtlar Belgeler → Ada → Ekran kaydı klasörüne kaydedilir.")
             let stack=NSStackView();stack.orientation = .vertical;stack.alignment = .leading
-            let mode=NSPopUpButton();mode.addItems(withTitles:["Tam ekran","Alan seç"]+appNames+windows.map{($0.owningApplication?.applicationName ?? "")+" · "+($0.title ?? "Pencere")})
+            let mode=NSPopUpButton();mode.addItems(withTitles:[L("Tam ekran"),L("Alan seç")]+appNames+windows.map{($0.owningApplication?.applicationName ?? "")+" · "+($0.title ?? L("Pencere"))})
             mode.widthAnchor.constraint(lessThanOrEqualToConstant:310).isActive=true
-            let audio=NSButton(checkboxWithTitle:"Sistem sesi",target:nil,action:nil),mic=NSButton(checkboxWithTitle:"Mikrofon",target:nil,action:nil)
+            let audio=NSButton(checkboxWithTitle:L("Sistem sesi"),target:nil,action:nil),mic=NSButton(checkboxWithTitle:L("Mikrofon"),target:nil,action:nil)
             for v in [mode,audio,mic]{stack.addArrangedSubview(v)}
             stack.frame=CGRect(x:0,y:0,width:320,height:96);a.accessoryView=stack
-            a.addButton(withTitle:"Kaydı başlat");a.addButton(withTitle:"Vazgeç")
+            a.addButton(withTitle:L("Kaydı başlat"));a.addButton(withTitle:L("Vazgeç"))
             NSApp.activate(ignoringOtherApps:true)
             guard a.runModal() == .alertFirstButtonReturn else{return}
             let withMic=mic.state == .on
             if withMic {
                 if AVCaptureDevice.authorizationStatus(for:.audio) == .notDetermined {_ = await AVCaptureDevice.requestAccess(for:.audio)}
-                guard AVCaptureDevice.authorizationStatus(for:.audio) == .authorized else{alert("Mikrofon erişimi kapalı.");return}
+                guard AVCaptureDevice.authorizationStatus(for:.audio) == .authorized else{alert(L("Mikrofon erişimi kapalı."));return}
             }
             let config=SCStreamConfiguration(),filter:SCContentFilter
             let choice=mode.indexOfSelectedItem
@@ -273,13 +273,13 @@ final class Recorder:ObservableObject {
                 self.busy=false;self.finishing=false
                 if self.quitPending {
                     self.quitPending=false
-                    if !ok {self.alert("Kayıt kaydedilemedi.")}
+                    if !ok {self.alert(L("Kayıt kaydedilemedi."))}
                     NSApp.reply(toApplicationShouldTerminate:true)
                     return
                 }
                 self.restore()
                 if ok,let path=self.url {NSWorkspace.shared.activateFileViewerSelecting([path])}
-                if let reason=reason {self.alert(reason)}else if !ok {self.alert("Kayıt kaydedilemedi.")}
+                if let reason=reason {self.alert(reason)}else if !ok {self.alert(L("Kayıt kaydedilemedi."))}
                 self.url=nil
             }}
         }

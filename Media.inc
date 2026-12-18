@@ -1,5 +1,5 @@
 static NSDictionary *mediaApps(void){
-    return @{@"com.apple.Music":@"Müzik",@"com.spotify.client":@"Spotify",
+    return @{@"com.apple.Music":AL(@"Müzik"),@"com.spotify.client":@"Spotify",
         @"com.apple.QuickTimePlayerX":@"QuickTime",@"org.videolan.vlc":@"VLC",
         @"com.apple.Safari":@"Safari",@"com.google.Chrome":@"Chrome",
         @"com.apple.TV":@"Apple TV",@"com.colliderli.iina":@"IINA",
@@ -71,7 +71,7 @@ static NSArray *queryPlayers(NSArray *ids,NSString *command){
     for(NSRunningApplication *app in NSWorkspace.sharedWorkspace.runningApplications){
         NSString *bid=app.bundleIdentifier;
         if(bid && mediaApps()[bid] && ([audible containsObject:bid] || [bid isEqual:@"com.apple.Music"] || [bid isEqual:@"com.spotify.client"]))
-            [rows addObject:@{@"id":bid,@"source":mediaApps()[bid],@"title":@"Oynatıcıya geç",@"launcher":@YES}];
+            [rows addObject:@{@"id":bid,@"source":mediaApps()[bid],@"title":AL(@"Oynatıcıya geç"),@"launcher":@YES}];
     }
     players=rows;[self pushPlayers:@""];return;
 #else
@@ -110,13 +110,13 @@ static NSArray *queryPlayers(NSArray *ids,NSString *command){
                 for(NSDictionary *r in result)if([r[@"id"] isEqual:bid]){row=r;break;}
                 BOOL live=[active containsObject:bid];
                 if(action && (!row || row[@"error"] || row[@"system"])){
-                    [self pushPlayers:@"Oynatıcıya erişilemedi"];return;
+                    [self pushPlayers:AL(@"Oynatıcıya erişilemedi")];return;
                 }
                 if(!row || row[@"error"]){
                     if(browserID(bid) && !live && ![self->lastBrowser isEqual:bid] && ![bid isEqual:front])continue;
                     if([bid isEqual:@"com.apple.QuickTimePlayerX"] && !row && !live)continue;
-                    if([pending containsObject:bid])row=@{@"id":bid,@"source":mediaApps()[bid],@"title":@"Kontrol için izin ver",@"permission":@YES};
-                    else row=@{@"id":bid,@"source":mediaApps()[bid],@"title":row[@"error"]?@"Otomasyon iznini kontrol et":@"Sistem oynatıcısı",@"system":@YES};
+                    if([pending containsObject:bid])row=@{@"id":bid,@"source":mediaApps()[bid],@"title":AL(@"Kontrol için izin ver"),@"permission":@YES};
+                    else row=@{@"id":bid,@"source":mediaApps()[bid],@"title":row[@"error"]?AL(@"Otomasyon iznini kontrol et"):AL(@"Sistem oynatıcısı"),@"system":@YES};
                 }
                 NSMutableDictionary *entry=[row mutableCopy];
                 if(row[@"system"]){entry[@"playing"]=@(live);if(live && browserID(bid))self->lastBrowser=bid;}
@@ -142,15 +142,15 @@ static NSArray *queryPlayers(NSArray *ids,NSString *command){
     for(NSDictionary *r in players)if([r[@"id"] isEqual:bid])song=r;
     if(!song || ![@[@"com.apple.Music",@"com.spotify.client"] containsObject:bid])return;
     NSOpenPanel *open=[NSOpenPanel openPanel];
-    open.title=@"Zamanlı şarkı sözü seç";
-    open.message=@"Yerel .lrc dosyası seç. Sözler açıkken Ada parça adını ve süresini oynatıcıdan düzenli okur. Durdurmak için sözler düğmesine tekrar bas.";
+    open.title=AL(@"Zamanlı şarkı sözü seç");
+    open.message=AL(@"Yerel .lrc dosyası seç. Sözler açıkken Ada parça adını ve süresini oynatıcıdan düzenli okur. Durdurmak için sözler düğmesine tekrar bas.");
     open.allowedFileTypes=@[@"lrc"];open.allowsMultipleSelection=NO;
     if([open runModal]!=NSModalResponseOK)return;
     NSNumber *size=nil;
     [open.URL getResourceValue:&size forKey:NSURLFileSizeKey error:nil];
     NSString *text=size && size.unsignedIntegerValue<=262144?[NSString stringWithContentsOfURL:open.URL encoding:NSUTF8StringEncoding error:nil]:nil;
     if(!text.length || [text rangeOfString:@"\\[[0-9]+:[0-9]{2}" options:NSRegularExpressionSearch].location==NSNotFound){
-        [self hint:@"UTF-8 biçiminde zamanlı LRC seç (en fazla 256 KB)."];return;
+        [self hint:AL(@"UTF-8 biçiminde zamanlı LRC seç (en fazla 256 KB).")];return;
     }
     lyricPlayer=[bid copy];lyricQuery=0;
     [self emit:@"lrc" data:@{@"song":song,@"text":text}];
@@ -207,8 +207,8 @@ static NSArray *queryPlayers(NSArray *ids,NSString *command){
         if([row[@"permission"] boolValue]){[self readPlayers:@"status" target:bid];return;}
         if(![row[@"system"] boolValue]){[self readPlayers:cmd target:bid];return;}
         if(!CGPreflightPostEventAccess()){
-            if(permit(@"Sistem medya tuşu gönderilsin mi?",@"Doğrudan desteklenmeyen oynatıcıyı kontrol etmek için Erişilebilirlik izni gerekir.")) CGRequestPostEventAccess();
-            [self pushPlayers:@"Erişilebilirlik izni gerekiyor"];return;
+            if(permit(AL(@"Sistem medya tuşu gönderilsin mi?"),AL(@"Doğrudan desteklenmeyen oynatıcıyı kontrol etmek için Erişilebilirlik izni gerekir."))) CGRequestPostEventAccess();
+            [self pushPlayers:AL(@"Erişilebilirlik izni gerekiyor")];return;
         }
         for(NSNumber *flag in @[@0xa00,@0xb00]){
             NSEvent *e=[NSEvent otherEventWithType:NSEventTypeSystemDefined location:NSZeroPoint
@@ -216,7 +216,7 @@ static NSArray *queryPlayers(NSArray *ids,NSString *command){
              windowNumber:0 context:nil subtype:8 data1:([keys[cmd] integerValue]<<16)|flag.integerValue data2:-1];
             if(e.CGEvent)CGEventPost(kCGHIDEventTap,e.CGEvent);
         }
-        [self pushPlayers:@"macOS medya tuşu gönderildi"];return;
+        [self pushPlayers:AL(@"macOS medya tuşu gönderildi")];return;
     }
 #endif
 }

@@ -15,12 +15,12 @@ static NSURL *conference(EKEvent *event){
     BOOL on=[NSUserDefaults.standardUserDefaults boolForKey:@"agenda"];
     EKAuthorizationStatus status=[EKEventStore authorizationStatusForEntityType:EKEntityTypeEvent];
     BOOL allowed=status==EKAuthorizationStatusAuthorized;
-    NSString *reason=@"Eksik";
-    if(status==EKAuthorizationStatusDenied)reason=@"Takvim izni reddedildi";
-    if(status==EKAuthorizationStatusRestricted)reason=@"Takvim erişimi kısıtlı";
+    NSString *reason=AL(@"Eksik");
+    if(status==EKAuthorizationStatusDenied)reason=AL(@"Takvim izni reddedildi");
+    if(status==EKAuthorizationStatusRestricted)reason=AL(@"Takvim erişimi kısıtlı");
     if(@available(macOS 14.0,*)){
         allowed=status==EKAuthorizationStatusFullAccess;
-        if(status==EKAuthorizationStatusWriteOnly)reason=@"Yalnızca yazma izni var";
+        if(status==EKAuthorizationStatusWriteOnly)reason=AL(@"Yalnızca yazma izni var");
     }
     if(!on||!allowed){
         joinURL=nil;eventStart=nil;
@@ -29,7 +29,7 @@ static NSURL *conference(EKEvent *event){
     if(!events)events=[EKEventStore new];
     if(![events calendarsForEntityType:EKEntityTypeEvent].count){
         joinURL=nil;eventStart=nil;
-        [self emit:@"agenda" data:@{@"on":@YES,@"reason":events.sources.count?@"Okunabilir takvim yok":@"Takvim hesabı yok"}];return;
+        [self emit:@"agenda" data:@{@"on":@YES,@"reason":events.sources.count?AL(@"Okunabilir takvim yok"):AL(@"Takvim hesabı yok")}];return;
     }
     NSDate *now=NSDate.date;
     NSPredicate *p=[events predicateForEventsWithStartDate:now endDate:[now dateByAddingTimeInterval:86400] calendars:nil];
@@ -80,10 +80,10 @@ static NSURL *conference(EKEvent *event){
     if(![quick containsObject:name])return;
     NSURLComponents *url=[NSURLComponents componentsWithString:@"shortcuts://run-shortcut"];
     url.queryItems=@[[NSURLQueryItem queryItemWithName:@"name" value:name]];
-    if(permit(@"Kısayol çalıştırılsın mı?",[name stringByAppendingString:@" · Bu kısayol seçtiğin işlemlere göre internete ve dosyalara erişebilir."])) [NSWorkspace.sharedWorkspace openURL:url.URL];
+    if(permit(AL(@"Kısayol çalıştırılsın mı?"),[name stringByAppendingString:AL(@" · Bu kısayol seçtiğin işlemlere göre internete ve dosyalara erişebilir.")])) [NSWorkspace.sharedWorkspace openURL:url.URL];
 }
 
 #else
-- (void)shortcutList { [self hint:@"Kısayollar doğrudan dağıtım sürümünde kullanılabilir."]; }
+- (void)shortcutList { [self hint:AL(@"Kısayollar doğrudan dağıtım sürümünde kullanılabilir.")]; }
 - (void)runShortcut:(NSString *)name {}
 #endif

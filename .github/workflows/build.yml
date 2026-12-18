@@ -19,6 +19,7 @@ jobs:
       - name: Test
         run: |
           bash -n Installer/build.sh
+          swiftc Native/App/Language.swift Tests/LanguageTests.swift -o /tmp/language-tests && /tmp/language-tests
           swiftc Native/Updates/ReleasePolicy.swift Tests/ReleasePolicyTests.swift -o /tmp/release-tests && /tmp/release-tests
           swiftc Native/Preferences/StartupPolicy.swift Tests/StartupTests.swift -o /tmp/login-tests && /tmp/login-tests
           swiftc Installer/Install.swift Tests/SetupTests.swift -o /tmp/setup-tests && /tmp/setup-tests
@@ -26,7 +27,7 @@ jobs:
           cc Tests/CaseTests.c -o /tmp/case-tests && /tmp/case-tests
           cc Tests/DropZoneTests.c -o /tmp/drop-tests && /tmp/drop-tests
           swiftc Native/Preferences/WeatherPanelBounds.swift Tests/WeatherPanelBoundsTests.swift -o /tmp/panel-bounds && /tmp/panel-bounds
-          swiftc Native/Preferences/WeatherPanelBounds.swift Native/Preferences/WeatherPanel.swift Native/Appearance/WeatherPhysics.swift Tests/WeatherPanelTests.swift -o /tmp/panel-close && /tmp/panel-close
+          swiftc Native/App/Language.swift Native/Preferences/WeatherPanelBounds.swift Native/Preferences/WeatherPanel.swift Native/Appearance/WeatherPhysics.swift Tests/WeatherPanelTests.swift -o /tmp/panel-close && /tmp/panel-close
           swiftc Native/Appearance/WeatherPhysics.swift Tests/WeatherPhysicsTests.swift -o /tmp/weather-tests && /tmp/weather-tests
           swiftc Native/Appearance/WeatherPhysics.swift Native/Appearance/WeatherGeometry.swift Tests/WeatherGeometryTests.swift -o /tmp/geometry-tests && /tmp/geometry-tests
           swiftc Native/Appearance/WeatherPhysics.swift Native/Appearance/WeatherGeometry.swift Tests/SnowWindTests.swift -o /tmp/snow-wind && /tmp/snow-wind

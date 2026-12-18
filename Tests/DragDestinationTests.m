@@ -1,5 +1,6 @@
 #import <Cocoa/Cocoa.h>
 #import "../Views.h"
+static NSString *AL(NSString *key){return key;}
 #import "../DropPanel.h"
 #import <assert.h>
 @interface TestDrag:NSObject

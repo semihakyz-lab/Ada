@@ -24,26 +24,29 @@ private struct LayoutTile:View {
 struct MosaicPicker:View {
     @ObservedObject var manager:WindowTilingManager
     let available:Int
+    private func label(_ index:Int)->String {
+        "\(L("Pencere sayısı")) · \(count), \(L("Düzen")) \(index+1)"
+    }
     @State private var count=2
     @State private var patterns=Mosaic.patterns(2)
     @Environment(\.accessibilityReduceMotion) private var reduced
     var body:some View {
         VStack(alignment:.leading,spacing:14){
-            Picker("Pencere sayısı",selection:$count){
+            Picker(L("Pencere sayısı"),selection:$count){
                 ForEach(1...max(1,available),id:\.self){Text(String($0)).tag($0)}
             }.pickerStyle(.segmented)
             HStack{
-                Text("\(patterns.count) düzen").font(.headline)
+                Text(L("Düzenler")+" · "+String(patterns.count)).font(.headline)
                 Spacer()
-                Text("Önizle · Sürükle · Esc ile iptal et").foregroundColor(.secondary)
+                Text(L("Önizle · Sürükle · Esc ile iptal et")).foregroundColor(.secondary)
             }
-            let layouts=available==0 ? []:patterns
+            let layouts:[[CGRect]]=available==0 ? []:patterns
             ScrollView{
                 LazyVGrid(columns:Array(repeating:GridItem(.flexible(),spacing:10),count:4),spacing:10){
                     ForEach(layouts.indices,id:\.self){i in
                         let boxes=layouts[i]
                         Button{manager.tile(boxes)}label:{LayoutTile(boxes:boxes)}
-                            .buttonStyle(.plain).accessibilityLabel("\(count) pencere, düzen \(i+1)")
+                            .buttonStyle(.plain).accessibilityLabel(Text(label(i)))
                     }
                 }.padding(5)
             }.id(count).transition(.opacity.combined(with:.scale(scale:0.97)))

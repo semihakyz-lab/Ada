@@ -29,10 +29,10 @@ final class EjectKeyManager: ObservableObject {
     private var earlyRetry=0.0
     @Published private(set) var ejectStatus=""
     @Published private(set) var ejectCount=0
-    @Published private(set) var lastSource="Henüz sinyal yok"
+    @Published private(set) var lastSource=L("Henüz sinyal yok")
     @Published private(set) var panelState=""
     func reportVisibility(_ visible:Bool){
-        let value=visible ? "Görünür" : "Gizli"
+        let value=visible ? L("Görünür") : L("Gizli")
         if panelState != value {panelState=value}
     }
     func testVisibility(){cancel();onToggle()}
@@ -60,16 +60,16 @@ final class EjectKeyManager: ObservableObject {
         let ready=device.count>0
         if ready != hardwareReady {hardwareReady=ready}
         let detail:String
-        if !allowed {detail="Giriş İzleme bu kopyaya açık değil."}
-        else if ready {detail="Fiziksel Eject bağlı · \(device.count) arayüz"}
-        else if device.blocked>0 {detail="Eject bulundu ancak aygıta erişilemedi."}
-        else if device.active {detail="Fiziksel Eject bulunamadı. Sistem olayları bekleniyor."}
-        else {detail="Aygıt taraması başlatılamadı."}
+        if !allowed {detail=L("Giriş İzleme bu kopyaya açık değil.")}
+        else if ready {detail=L("Fiziksel Eject bağlı")+" · "+String(device.count)}
+        else if device.blocked>0 {detail=L("Eject bulundu ancak aygıta erişilemedi.")}
+        else if device.active {detail=L("Fiziksel Eject bulunamadı. Sistem olayları bekleniyor.")}
+        else {detail=L("Aygıt taraması başlatılamadı.")}
         if detail != deviceStatus {deviceStatus=detail}
     }
     func enableHardware(){
         if !CGPreflightListenEventAccess(){
-            guard Consent.ask("Fiziksel Eject tuşu dinlensin mi?","Bazı klavyeler kısa basışta macOS Eject olayı göndermez. Giriş İzleme izniyle Ada yalnızca Eject denetimini dinler. Yazdığın tuşlar okunmaz ve kaydedilmez.") else{return}
+            guard Consent.ask(L("Fiziksel Eject tuşu dinlensin mi?"),L("Bazı klavyeler kısa basışta macOS Eject olayı göndermez. Giriş İzleme izniyle Ada yalnızca Eject denetimini dinler. Yazdığın tuşlar okunmaz ve kaydedilmez.")) else{return}
             _=CGRequestListenEventAccess()
         }
         nextAttempt=0
@@ -134,13 +134,13 @@ final class EjectKeyManager: ObservableObject {
                 mods |= UInt32(mask);prefix += symbol
             }
             guard !flags.intersection([.command,.option,.control]).isEmpty else{
-                self.message="⌘, ⌥ veya ⌃ ile birlikte bir tuşa bas.";return nil
+                self.message=L("⌘, ⌥ veya ⌃ ile birlikte bir tuşa bas.");return nil
             }
-            let named:[UInt16:String]=[49:"Boşluk",36:"↩",48:"⇥",51:"⌫",117:"⌦",123:"←",124:"→",125:"↓",126:"↑"]
+            let named:[UInt16:String]=[49:L("Boşluk"),36:"↩",48:"⇥",51:"⌫",117:"⌦",123:"←",124:"→",125:"↓",126:"↑"]
             let code=Int(e.keyCode)
             let functionCodes=[122,120,99,118,96,97,98,100,101,109,103,111,105,107,113,106,64,79,80,90]
             let title=named[e.keyCode] ?? functionCodes.firstIndex(of:code).map{"F\($0+1)"} ?? e.characters(byApplyingModifiers:[])?.uppercased() ?? ""
-            guard !title.isEmpty else{self.message="Başka bir tuş seç.";return nil}
+            guard !title.isEmpty else{self.message=L("Başka bir tuş seç.");return nil}
             self.assign(KeyChoice(key:UInt32(code),modifiers:mods,label:prefix+title),at:row)
             return nil
         }
@@ -151,13 +151,13 @@ final class EjectKeyManager: ObservableObject {
     }
     func assign(_ choice:KeyChoice,at index:Int=0){
         if let conflict=ShortcutMap.conflict(choice,at:index,in:bindings){
-            message="Bu tuşlar “"+ShortcutMap.names[conflict]+"” için kullanılıyor."
+            message=L("Bu tuşlar “")+L(ShortcutMap.names[conflict])+L("” için kullanılıyor.")
             return
         }
         if choice.overlaps(bindings[index]) && handles[index] != nil {cancel();return}
         let replacement=register(choice,at:index)
         if choice.key != nil && replacement==nil {
-            message="Bu kısayol kullanılamıyor. Başka bir birleşim seç.";return
+            message=L("Bu kısayol kullanılamıyor. Başka bir birleşim seç.");return
         }
         #if !APP_STORE
         if index==0 && choice == .eject {
@@ -174,7 +174,7 @@ final class EjectKeyManager: ObservableObject {
         cancel();refresh()
     }
     #if !APP_STORE
-    @discardableResult private func consume(_ event: NSEvent, via:String="Oturum") -> Bool {
+    @discardableResult private func consume(_ event: NSEvent, via:String=L("Oturum")) -> Bool {
         guard event.type == .systemDefined, target==0 || binding == .eject else{return false}
         switch press.process(subtype:Int(event.subtype.rawValue),data:event.data1,time:event.timestamp) {
         case .pass:return false
@@ -184,14 +184,14 @@ final class EjectKeyManager: ObservableObject {
         signal(hardware:false,via:via)
         return true
     }
-    private func signal(hardware:Bool,via:String="Fiziksel tuş"){
+    private func signal(hardware:Bool,via:String=L("Fiziksel tuş")){
         guard gate.accept(hardware:hardware,now:ProcessInfo.processInfo.systemUptime) else{return}
         DispatchQueue.main.async { [weak self] in
             guard let self = self else { return }
             self.ejectCount += 1
             self.lastSource=via
-            self.status(hardware ? "Fiziksel Eject sinyali alındı" : "Eject sinyali alındı")
-            if self.target==0 { self.assign(.eject) } else if self.recording { self.message="Eject yalnızca Ada’yı gösterip gizlemek için kullanılabilir." } else if self.binding == .eject { self.tapEject() }
+            self.status(hardware ? L("Fiziksel Eject sinyali alındı") : L("Eject sinyali alındı"))
+            if self.target==0 { self.assign(.eject) } else if self.recording { self.message=L("Eject yalnızca Ada’yı gösterip gizlemek için kullanılabilir.") } else if self.binding == .eject { self.tapEject() }
         }
     }
 
@@ -206,7 +206,7 @@ final class EjectKeyManager: ObservableObject {
         if inputAllowed || axAllowed {
             if globalEject == nil {
                 globalEject=NSEvent.addGlobalMonitorForEvents(matching:.systemDefined){[weak self] event in
-                    _=self?.consume(event,via:"Genel")
+                    _=self?.consume(event,via:L("Genel"))
                 }
             }
         } else if let monitor=globalEject {
@@ -248,7 +248,7 @@ final class EjectKeyManager: ObservableObject {
         syncHardware();syncMonitors()
         guard axAllowed else{
             if port != nil {removeSession()}
-            if !ejectStatus.contains("sinyali") {status(hardwareReady ? "Fiziksel dinleyici etkin" : inputAllowed ? "Pasif dinleme etkin" : "Erişilebilirlik izni gerekiyor")}
+            if !ejectStatus.contains("sinyali") {status(hardwareReady ? L("Fiziksel dinleyici etkin") : inputAllowed ? L("Pasif dinleme etkin") : L("Erişilebilirlik izni gerekiyor"))}
             return
         }
         if let port=port {
@@ -270,10 +270,10 @@ final class EjectKeyManager: ObservableObject {
     func installTap(interactive:Bool=true) {
         guard port == nil else { return }
         if !AXIsProcessTrusted() {
-            status("Erişilebilirlik izni gerekiyor")
-            guard interactive,Consent.ask("Eject tuşu Ada’yı gizlesin mi?","Eject olayını yakalamak için Erişilebilirlik gerekir. Normal yazı tuşları bu dinleyiciye girmez.") else{return}
+            status(L("Erişilebilirlik izni gerekiyor"))
+            guard interactive,Consent.ask(L("Eject tuşu Ada’yı gizlesin mi?"),L("Eject olayını yakalamak için Erişilebilirlik gerekir. Normal yazı tuşları bu dinleyiciye girmez.")) else{return}
             _=AXIsProcessTrustedWithOptions(["AXTrustedCheckOptionPrompt":true] as CFDictionary)
-            message=binding == .eject ? "İzin verildiğinde otomatik bağlanır." : "İzin verdikten sonra Eject’i tekrar seç."
+            message=binding == .eject ? L("İzin verildiğinde otomatik bağlanır.") : L("İzin verdikten sonra Eject’i tekrar seç.")
             return
         }
         removeSession()
@@ -291,11 +291,11 @@ final class EjectKeyManager: ObservableObject {
             source = CFMachPortCreateRunLoopSource(nil, port, 0)
             CFRunLoopAddSource(CFRunLoopGetMain(), source, .commonModes)
             CGEvent.tapEnable(tap: port, enable: true)
-            status("Eject dinleyicisi etkin")
+            status(L("Eject dinleyicisi etkin"))
             message = ""
         } else {
             retryAt=ProcessInfo.processInfo.systemUptime+30
-            status(globalEject == nil ? "Ada içinde dinleme etkin" : "Eject pasif dinleme modunda")
+            status(globalEject == nil ? L("Ada içinde dinleme etkin") : L("Eject pasif dinleme modunda"))
         }
     }
     private func removeTap(){

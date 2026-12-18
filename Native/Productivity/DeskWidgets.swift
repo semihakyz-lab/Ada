@@ -42,18 +42,18 @@ private struct DesktopFace:View {
                     VStack(spacing:-10){
                         Text(date,format:.dateTime.weekday(.wide).day().month(.wide)).font(.system(size:20,weight:.medium))
                         Text(date,style:.time).font(.system(size:136,weight:.ultraLight,design:.rounded)).monospacedDigit()
-                    }.environment(\.locale,Locale(identifier:"tr_TR")).foregroundColor(.white.opacity(0.86))
+                    }.environment(\.locale,Locale(identifier:AdaLanguage.selected)).foregroundColor(.white.opacity(0.86))
                     .shadow(color:.black.opacity(0.25),radius:12,y:4).padding(.top,85).frame(maxWidth:.infinity)
                 }
                 if forecast {
                     VStack(alignment:.leading,spacing:10){
-                        if reading.isEmpty {Text("Hava durumu").bold();Text("Araçlar’dan bir şehir seçip hava durumuna izin ver.")}
+                        if reading.isEmpty {Text(L("Hava durumu")).bold();Text(L("Araçlar’dan bir şehir seçip hava durumuna izin ver."))}
                         else {
                             HStack{Text(city).bold();Spacer();Text(reading).font(.title.bold())}
-                            HStack{Text(SkyMode.current(code,day:day,wind:0)?.rawValue ?? "");Spacer();Image(systemName:symbol).symbolRenderingMode(.multicolor).font(.system(size:42))}
+                            HStack{Text(L(SkyMode.current(code,day:day,wind:0)?.rawValue ?? ""));Spacer();Image(systemName:symbol).symbolRenderingMode(.multicolor).font(.system(size:42))}
                             HStack{
                                 ForEach(hours.indices,id:\.self){i in
-                                    VStack{Text(i==0 ? "Şimdi":"+\(i) sa").font(.caption);Text("\(hours[i])°").bold()}.frame(maxWidth:.infinity)
+                                    VStack{Text(i==0 ? L("Şimdi"):"+\(i) "+L("sa")).font(.caption);Text("\(hours[i])°").bold()}.frame(maxWidth:.infinity)
                                 }
                             }
                         }

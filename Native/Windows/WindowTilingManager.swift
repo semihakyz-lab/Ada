@@ -33,16 +33,35 @@ private struct ManagedWindow {
 }
 
 private final class PlacementGuide {
-    let area:CGRect,windows:[ManagedWindow],originals:[CGRect],frames:[CGRect],targets:[CGRect]
+    let area:CGRect,windows:[ManagedWindow]
+    private var frames:[CGRect],targets:[CGRect]
+    private var originals:[CGRect]
+    private let change=NSPanel(contentRect:.zero,styleMask:[.borderless,.nonactivatingPanel],backing:.buffered,defer:false)
+    var choose:()->Void={}
+    @objc private func changeLayout(){choose()}
     private let panel=NSPanel(contentRect:.zero,styleMask:[.borderless,.nonactivatingPanel],backing:.buffered,defer:false)
     private var plan:PlacementPlan
     private var timer:Timer?,global:Any?,local:Any?,space:NSObjectProtocol?
-    private var picked:Int?,hover:Int?,pressed=false,committing=false
-    private var touched=Set<Int>()
+    private var picked:Int?,hover:Int?,pressed=false
+
     private var finish:((String?)->Void)?
     init(area:CGRect,windows:[ManagedWindow],originals:[CGRect],frames:[CGRect],targets:[CGRect]){
         self.area=area;self.windows=windows;self.originals=originals
         self.frames=frames;self.targets=targets;plan=PlacementPlan(frames.count)
+    }
+    func changeZones(_ newFrames:[CGRect],targets newTargets:[CGRect]){
+        frames=newFrames;targets=newTargets
+        plan=PlacementPlan(newFrames.count)
+        for i in windows.indices {
+            if let frame=windows[i].frame {
+                originals[i]=frame
+                if let slot=targets.firstIndex(where:{PlacementPlan.matches(frame,$0)}) {
+                    _=plan.place(i,in:slot,actual:frame,target:targets[slot])
+                }
+            }
+        }
+        picked=nil;hover=nil;pressed=false
+        redraw()
     }
     func start(_ done:@escaping(String?)->Void){
         finish=done
@@ -50,6 +69,12 @@ private final class PlacementGuide {
         panel.hasShadow=false;panel.hidesOnDeactivate=false;panel.level = .statusBar
         panel.setFrame(area,display:false)
         redraw();panel.orderFrontRegardless()
+        let button=NSButton(title:L("Düzeni değiştir"),target:self,action:#selector(changeLayout))
+        button.sizeToFit()
+        change.isOpaque=false;change.backgroundColor = .clear;change.hidesOnDeactivate=false
+        change.level=NSWindow.Level(rawValue:panel.level.rawValue+1)
+        change.setFrame(CGRect(x:area.maxX-button.frame.width-16,y:area.minY+12,width:button.frame.width,height:button.frame.height),display:false)
+        change.contentView=button;change.orderFrontRegardless()
         global=NSEvent.addGlobalMonitorForEvents(matching:.keyDown){[weak self] event in
             if event.keyCode==53 {self?.cancel()}
         }
@@ -69,7 +94,7 @@ private final class PlacementGuide {
             box.wantsLayer=true;box.layer?.borderColor=color.cgColor
             box.layer?.borderWidth=hover==i ? 3:1;box.layer?.cornerRadius=12
             box.layer?.backgroundColor=color.withAlphaComponent(hover==i ? 0.24:0.07).cgColor
-            let name=plan.slots[i].map{"✓ "+windows[$0].appID.components(separatedBy:".").last!+" · "+String($0+1)} ?? "Boş"
+            let name=plan.slots[i].map{"✓ "+windows[$0].appID.components(separatedBy:".").last!+" · "+String($0+1)} ?? L("Boş")
             let label=NSTextField(labelWithString:"  \(i+1)  ·  \(name)  ")
             label.drawsBackground=true;label.backgroundColor=NSColor.black.withAlphaComponent(0.8);label.textColor=color
             label.sizeToFit();label.setFrameOrigin(CGPoint(x:box.bounds.midX-label.frame.width/2,y:box.bounds.midY))
@@ -95,8 +120,8 @@ private final class PlacementGuide {
     private func poll(){
         ticks+=1
         if ticks%15==0 {
-            if ticks>=5400 || !NSScreen.screens.contains(where:{$0.visibleFrame==area}) {cancel();return}
-            if windows.contains(where:{$0.frame==nil}) {cancel("Bir pencere kapandı veya yanıt vermiyor.");return}
+            if !NSScreen.screens.contains(where:{$0.visibleFrame==area}) {cancel();return}
+            if windows.contains(where:{$0.frame==nil}) {cancel(L("Bir pencere kapandı veya yanıt vermiyor."));return}
         }
         let down=NSEvent.pressedMouseButtons & 1 != 0,pt=NSEvent.mouseLocation
         defer {pressed=down}
@@ -108,43 +133,51 @@ private final class PlacementGuide {
         guard pressed else{return}
         if picked==nil && (!down || ticks%2==0) {
             picked=draggedWindow()
-            if let index=picked {touched.insert(index)}
+            if picked != nil {change.ignoresMouseEvents=true}
         }
         let slot=frames.firstIndex{$0.contains(pt)}
         if down {
             let next=picked==nil ? nil:slot
             if next != hover {hover=next;redraw()}
         } else {
-            if let i=picked {
-                if let slot=slot {plan.assign(i,to:slot)}
-                windows[i].set(originals[i])
-            }
-            picked=nil;hover=nil;redraw()
-            if plan.complete {commit()}
-        }
-    }
-    private func commit(){
-        timer?.invalidate()
-        guard plan.slots.compactMap({$0}).allSatisfy({windows[$0].usable}) else{cancel("Bir pencere artık taşınamıyor.");return}
-        committing=true
-        for (i,slot) in plan.slots.enumerated(){windows[slot!].set(targets[i])}
-        DispatchQueue.main.asyncAfter(deadline:.now()+0.25){[weak self] in
-            guard let self=self,self.committing else{return}
-            for (i,slot) in self.plan.slots.enumerated(){
-                if !PlacementPlan.matches(self.windows[slot!].frame,self.targets[i]){
-                    self.cancel("Bölge \(i+1) uygulanamadı. Pencere kapandı veya boyut sınırına ulaştı.");return
+            let window=picked
+            picked=nil;hover=nil;change.ignoresMouseEvents=false
+            if let i=window {
+                guard let slot=slot else{windows[i].set(originals[i]);redraw();return}
+                let win=windows[i],target=targets[slot]
+                guard win.usable else{cancel(L("Pencere kapandı."));return}
+                win.set(target)
+                // AX may constrain the first resize to the old display or origin.
+                if !PlacementPlan.matches(win.frame,target) {win.set(target)}
+                guard plan.place(i,in:slot,actual:win.frame,target:target) else{
+                    win.set(originals[i]);cancel(L("Pencere bu bölgeye sığmıyor."));return
                 }
+                originals[i]=target
+                if plan.complete {close(nil);return}
+                MicroSound.play("Pop")
             }
-            self.close(nil)
+            redraw()
         }
     }
     func cancel(_ message:String?=nil){
-        if let i=picked ?? (pressed ? draggedWindow():nil) {touched.insert(i)}
-        for i in touched where windows[i].usable {windows[i].set(originals[i])}
+        if let i=picked ?? (pressed ? draggedWindow():nil) {
+            let window=windows[i],before=originals[i]
+            window.set(before)
+            // The other application's native tracking loop may still own the drag.
+            if NSEvent.pressedMouseButtons & 1 != 0 {
+                let restore=Timer(timeInterval:0.03,repeats:true){timer in
+                    if NSEvent.pressedMouseButtons & 1 == 0 {
+                        timer.invalidate()
+                        if window.usable {window.set(before)}
+                    }
+                }
+                RunLoop.main.add(restore,forMode:.common)
+            }
+        }
         close(message)
     }
     private func close(_ message:String?){
-        committing=false;timer?.invalidate();panel.orderOut(nil)
+        change.orderOut(nil);timer?.invalidate();panel.orderOut(nil)
         if let global=global {NSEvent.removeMonitor(global)}
         if let local=local {NSEvent.removeMonitor(local)}
         if let space=space {NSWorkspace.shared.notificationCenter.removeObserver(space)}
@@ -169,7 +202,7 @@ private struct SnapBar: View {
                         RoundedRectangle(cornerRadius:3).fill(selected == zone ? Color.mint : Color.white.opacity(0.5))
                             .frame(width:r.width,height:r.height).offset(x:r.minX,y:r.minY)
                     }.frame(width:39,height:25)
-                    Text(zone.rawValue).font(.system(size:11,weight:.medium))
+                    Text(L(zone.rawValue)).font(.system(size:11,weight:.medium))
                 }.frame(width:70,height:66)
                 .background(selected == zone ? Color.mint.opacity(0.19) : Color.clear)
                 .cornerRadius(13)
@@ -182,9 +215,7 @@ final class WindowTilingManager: ObservableObject {
     @Published var enabled = UserDefaults.standard.bool(forKey:"snap.enabled") {
         didSet { UserDefaults.standard.set(enabled,forKey:"snap.enabled"); if !enabled { endDrag();clock?.invalidate();clock=nil } else {start()} }
     }
-    @Published var gap:Double = (UserDefaults.standard.object(forKey:"snap.gap") as? Double) ?? 8 {
-        didSet { UserDefaults.standard.set(gap,forKey:"snap.gap") }
-    }
+    private let gap:CGFloat=0
     @Published private(set) var status = ""
     @Published private(set) var names:[String]=[]
     var canSnap:()->Bool = {true}
@@ -194,15 +225,15 @@ final class WindowTilingManager: ObservableObject {
     private var layoutArea=CGRect.zero
     private var guide:PlacementGuide?
     func showLayouts(){
-        guide?.cancel()
+        if guide != nil {layoutPanel?.orderFrontRegardless();return}
         layoutArea=NSScreen.screens.first{$0.frame.contains(NSEvent.mouseLocation)}?.visibleFrame ?? work
         guard AXIsProcessTrusted() else{requestPermission();return}
         let count=candidates(in:layoutArea).count
-        status=count==0 ? "Bu ekranda taşınabilir pencere yok.":"Düzen seç, ardından pencere başlıklarını bölgelere sürükle. Esc ile iptal et."
+        status=count==0 ? L("Bu ekranda taşınabilir pencere yok."):L("Düzen seç, ardından pencere başlıklarını bölgelere sürükle. Esc ile iptal et.")
         if layoutPanel==nil {
             let p=NSPanel(contentRect:CGRect(x:0,y:0,width:556,height:408),styleMask:[.titled,.closable,.nonactivatingPanel],backing:.buffered,defer:false)
-            p.title="Pencere yerleşimi";p.isReleasedWhenClosed=false;p.hidesOnDeactivate=false
-            p.level = .floating;p.collectionBehavior=[.moveToActiveSpace,.fullScreenAuxiliary]
+            p.title=L("Pencere yerleşimi");p.isReleasedWhenClosed=false;p.hidesOnDeactivate=false
+            p.level=NSWindow.Level(rawValue:NSWindow.Level.statusBar.rawValue+2);p.collectionBehavior=[.moveToActiveSpace,.fullScreenAuxiliary]
             layoutPanel=p
         }
         layoutPanel?.contentView=NSHostingView(rootView:MosaicPicker(manager:self,available:min(6,count)))
@@ -211,22 +242,29 @@ final class WindowTilingManager: ObservableObject {
     }
     func tile(_ boxes:[CGRect]){
         guard AXIsProcessTrusted() else{requestPermission();return}
+        let frames=Mosaic.frames(boxes,in:layoutArea,gap:0)
+        guard frames.allSatisfy({$0.width>=64 && $0.height>=44}) else{status=L("Bu ekranda alan çok dar.");return}
+        if let activeGuide=guide {
+            layoutPanel?.orderOut(nil)
+            activeGuide.changeZones(frames,targets:frames.map(flip))
+            return
+        }
         let list=candidates(in:layoutArea)
         let initial=list.compactMap{$0.frame}
-        guard initial.count==list.count,list.count>=boxes.count else{status="Pencere sayısı değişti. Düzeni yeniden aç.";return}
-        let frames=Mosaic.frames(boxes,in:layoutArea,gap:gap)
-        guard frames.allSatisfy({$0.width>=64 && $0.height>=44}) else{status="Bu ekranda alan çok dar.";return}
+        guard initial.count==list.count,list.count>=boxes.count else{status=L("Pencere sayısı değişti. Düzeni yeniden aç.");return}
         layoutPanel?.orderOut(nil)
         motion?.invalidate();endDrag()
         guide=PlacementGuide(area:layoutArea,windows:list,originals:initial,frames:frames,targets:frames.map(flip))
+        guide?.choose={ [weak self] in self?.layoutPanel?.orderFrontRegardless() }
         guide?.start{[weak self] message in
-            self?.guide=nil
+            self?.guide=nil;self?.waitForRelease=NSEvent.pressedMouseButtons & 1 != 0;self?.layoutPanel?.orderOut(nil)
             if let error=message {self?.status=error;self?.layoutPanel?.orderFrontRegardless()}
-            else {MicroSound.play("Pop")}
+
         }
     }
     private var drag:(ManagedWindow,CGPoint,CGRect)?
     private var active:SnapZone?
+    private var waitForRelease=false
     private var mouseDown=false
     private var motion:Timer?
     private var clock:Timer?
@@ -265,8 +303,8 @@ final class WindowTilingManager: ObservableObject {
     }
     deinit { clock?.invalidate();motion?.invalidate() }
     func requestPermission() {
-        if AXIsProcessTrusted(){status="Pencere erişimi açık.";return}
-        status="Sistem Ayarları → Gizlilik ve Güvenlik → Erişilebilirlik bölümünde Ada’yı aç."
+        if AXIsProcessTrusted(){status=L("Pencere erişimi açık.");return}
+        status=L("Sistem Ayarları → Gizlilik ve Güvenlik → Erişilebilirlik bölümünde Ada’yı aç.")
         if let url=URL(string:"x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility"){NSWorkspace.shared.open(url)}
     }
     private func windows(_ app:NSRunningApplication,focused:Bool)->[ManagedWindow] {
@@ -313,6 +351,10 @@ final class WindowTilingManager: ObservableObject {
     }
     private func poll() {
         guard enabled,guide==nil else {return}
+        if waitForRelease {
+            waitForRelease=NSEvent.pressedMouseButtons & 1 != 0
+            return
+        }
         // Passive pointer movement must never present a permission dialog.
         guard AXIsProcessTrusted(),canSnap() else { if mouseDown {endDrag()};return }
         let point=NSEvent.mouseLocation, pressed=NSEvent.pressedMouseButtons & 1 != 0
@@ -370,26 +412,22 @@ final class WindowTilingManager: ObservableObject {
     func grid(){
         guard AXIsProcessTrusted() else{requestPermission();return}
         let wins=Array(candidates().prefix(4))
-        guard wins.count==4 else{status="Dört pencere gerekli.";return}
-        let r=work.insetBy(dx:gap,dy:gap),w=(r.width-gap)/2,h=(r.height-gap)/2
-        var targets=[(ManagedWindow,CGRect)]()
-        for i in 0..<4 {
-            let box=CGRect(x:r.minX+CGFloat(i%2)*(w+gap),y:r.minY+CGFloat(1-i/2)*(h+gap),width:w,height:h)
-            targets.append((wins[i],flip(box)))
-        }
+        guard wins.count==4 else{status=L("Dört pencere gerekli.");return}
+        let frames=Mosaic.frames(Mosaic.patterns(4)[0],in:work,gap:0)
+        let targets=zip(wins,frames).map{($0.0,flip($0.1))}
         apply(targets)
     }
     func arrange(_ zones:[SnapZone]) {
         guard AXIsProcessTrusted() else {requestPermission();return}
         let wins=candidates()
-        guard wins.count>=zones.count else {status="Bu düzen için yeterli pencere yok.";return}
+        guard wins.count>=zones.count else {status=L("Bu düzen için yeterli pencere yok.");return}
         apply(zip(wins,zones).map{($0.0,flip($0.1.frame(in:work,gap:gap)))})
     }
     private func apply(_ targets:[(ManagedWindow,CGRect)]) {
         motion?.invalidate()
         let starts=targets.compactMap{w,t in w.frame.map{(w,$0,t)}}
-        guard !starts.isEmpty else {status="Pencere bulunamadı.";return}
-        status="Düzen uygulandı."
+        guard !starts.isEmpty else {status=L("Pencere bulunamadı.");return}
+        status=L("Düzen uygulandı.")
         let start=ProcessInfo.processInfo.systemUptime
         let reduced=NSWorkspace.shared.accessibilityDisplayShouldReduceMotion
         let timer=Timer(timeInterval:1/45.0,repeats:true){ timer in
@@ -411,8 +449,8 @@ final class WindowTilingManager: ObservableObject {
     func save(_ name:String){
         guard AXIsProcessTrusted() else {requestPermission();return}
         let label=name.trimmingCharacters(in:.whitespacesAndNewlines)
-        guard !label.isEmpty,!work.isEmpty else {status="Düzene bir ad ver.";return}
-        guard presets[label]==nil else {status="Bu ad kullanılıyor.";return}
+        guard !label.isEmpty,!work.isEmpty else {status=L("Düzene bir ad ver.");return}
+        guard presets[label]==nil else {status=L("Bu ad kullanılıyor.");return}
         var counts=[String:Int]()
         let saved=candidates().compactMap{ w -> SavedPlacement? in
             guard let f=w.frame else {return nil}
@@ -422,8 +460,8 @@ final class WindowTilingManager: ObservableObject {
             return SavedPlacement(app:w.appID,ordinal:i,normalized:CGRect(x:(r.minX-work.minX)/work.width,
                 y:(r.minY-work.minY)/work.height,width:r.width/work.width,height:r.height/work.height))
         }
-        guard !saved.isEmpty else {status="Kaydedilecek pencere yok.";return}
-        presets[label]=saved;persist();status="Düzen kaydedildi."
+        guard !saved.isEmpty else {status=L("Kaydedilecek pencere yok.");return}
+        presets[label]=saved;persist();status=L("Düzen kaydedildi.")
     }
     func remove(_ name:String){presets.removeValue(forKey:name);persist()}
     func restore(_ name:String){

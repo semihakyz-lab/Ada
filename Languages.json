@@ -1,0 +1,6005 @@
+{
+ "10 saniye geri": [
+  "10 seconds back",
+  "返回10秒",
+  "10秒後退",
+  "10 segundos atrás",
+  "10 secondes en arrière",
+  "10 Sekunden zurück",
+  "10초 후"
+ ],
+ "10 saniye ileri": [
+  "10 seconds ahead",
+  "提前10秒",
+  "10秒前へ",
+  "10 segundos más adelante",
+  "10 secondes plus loin",
+  "10 Sekunden nach vorne",
+  "10초 더 앞당겨"
+ ],
+ "30 dakika sonra panoyu temizle": [
+  "Clean the panel after 30 minutes",
+  "30分钟后清除表格",
+  "30分後にパネルを掃除",
+  "Limpiar el panel después de 30 minutos",
+  "Nettoyer le panneau après 30 minutes",
+  "30 Minuten später reinigen",
+  "30분 후에 패널을 청소"
+ ],
+ "30 dakika sonra temizlensin mi?": [
+  "Should we clean it in 30 minutes?",
+  "需要30分钟后清理吗?",
+  "30分後に掃除する?",
+  "¿Debería limpiar en 30 minutos?",
+  "Il doit être nettoyé dans 30 minutes ?",
+  "Soll das in 30 Minuten reinigen?",
+  "30분 후에 청소해야 할까요?"
+ ],
+ "30 dakikalık kayıtlar temizlendi": [
+  "30 minute records cleared",
+  "清除了30分钟的记录",
+  "30分間の記録が清掃されました",
+  "Los registros de 30 minutos fueron eliminados",
+  "Les enregistrements de 30 minutes ont été nettoyés",
+  "Die 30-minütigen Aufnahmen wurden gelöscht",
+  "30분간의 기록이 정리되었습니다"
+ ],
+ "30 dk": [
+  "30 min",
+  "30 分",
+  "30 分",
+  "30 min",
+  "30 min",
+  "30 Min.",
+  "30 분"
+ ],
+ "30 dk ✓": [
+  "30 min ✓",
+  "30 分 ✓",
+  "30 分 ✓",
+  "30 min ✓",
+  "30 min ✓",
+  "30 Min. ✓",
+  "30 분 ✓"
+ ],
+ "32 MB sınırı": [
+  "32 MB limit",
+  "32 MB 的限制",
+  "32MBの制限",
+  "Límites de 32 MB",
+  "Limite de 32 Mo",
+  "32 MB Grenze",
+  "32MB의 제한"
+ ],
+ "5 dakika kala küçük adada geri sayım göster.": [
+  "Count back on the little island five minutes from now.",
+  "现在,你在小岛上数回.",
+  "5分後 小島で数える",
+  "Cuenta en la isla de cinco minutos.",
+  "Retourne à l'île, cinq minutes plus tard.",
+  "Fünf Minuten auf der kleinen Insel.",
+  "5분 뒤에 작은 섬에 다시 계산해봐"
+ ],
+ "Ada güncellemeleri denetlensin mi?": [
+  "Should we check the island updates?",
+  "岛上更新是否可以检查?",
+  "島更新をチェックする?",
+  "¿Se revisarán las actualizaciones de la isla?",
+  "On vérifiera les mises à jour de l'île ?",
+  "Soll ich die Insel-Updates überprüfen?",
+  "섬 업데이트를 확인해 보죠?"
+ ],
+ "Ada içinde dinleme etkin": [
+  "Listening in the Island",
+  "岛内听力启用",
+  "島内で聴く機能",
+  "Activación de escucha en la isla",
+  "Écoute en ligne activée",
+  "In-Inside-Listen aktiviert",
+  "섬 내에서 듣기 활성화"
+ ],
+ "Ada seçtiğin ekranı veya pencereyi kaydetmek ve tek kare yakalamak için ekran erişimi kullanır. Gizlilik ve Güvenlik → Ekran ve Sistem Sesi Kaydı bölümünde Ada’yı aç. Zaten açıksa Ada’yı yeniden başlat.": [
+  "Ada uses screen access to save the screen or window you have selected and capture a single square. Open Ada in Privacy and Security → Screen and System Voice Record section. Restart Ada if it is already open.",
+  "岛使用屏幕访问来保存您选择的屏幕或窗口,并捕获单个方形.",
+  "島は,選択した画面やウィンドウを保存し,単一スクエアを捕まえるために画面アクセスを使用します.プライバシーとセキュリティ → スクリーンおよびシステム音声記録のセクションで Ada を開く. すでに開いている場合は Ada を再起動します.",
+  "Ada utiliza el acceso a la pantalla para registrar la pantalla o ventana que has seleccionado y capturar un solo cuadro.",
+  "L'île utilise l'accès à l'écran pour enregistrer le écran ou la fenêtre que vous avez sélectionné et capturer une seule image.",
+  "Die Insel nutzt den Screen-Anschluss, um den Bildschirm oder das gewählte Fenster zu speichern und ein einzelnes Quadrat zu erfassen. Öffnen Sie in der Abteilung \"Datenschutz → Bildschirm und Systemgeräusche\" die Ada . Wenn sie bereits offen ist, starten Sie die Ada erneut.",
+  "이 섬은 화면 또는 창을 저장하고 하나의 광장을 캡처하기 위해 스크린 액세스를 사용합니다."
+ ],
+ "Ada sıradaki çevrim içi toplantı bağlantısını ve saatini gösterir.": [
+  "The island will show the next online meeting link and time.",
+  "岛上显示下一次在线会议的连接和时间.",
+  "島は次のオンライン会議の時間と接続を表示します",
+  "La isla muestra la conexión y el horario de la reunión en línea.",
+  "L'île affiche le lien et l'heure de la réunion en ligne suivante.",
+  "Die Insel zeigt die nächste Online-Meeting-Verbindung an und zeitlich.",
+  "이 섬은 온라인 회의 연결과 시계를 표시합니다."
+ ],
+ "Ada toplantıları ve katılım bağlantılarını okumak için takvim erişimi ister. Etkinlikleri değiştirmez.": [
+  "Ada reads meetings and join links from your calendar. It does not change events.",
+  "Ada 仅读取日历中的会议和加入链接，不会修改日程。",
+  "Ada はカレンダーから会議と参加リンクを読み取ります。予定は変更しません。",
+  "Ada lee reuniones y enlaces de tu calendario. No modifica eventos.",
+  "Ada lit les réunions et leurs liens dans votre calendrier sans modifier les événements.",
+  "Ada liest Termine und Teilnahmelinks aus dem Kalender. Ereignisse bleiben unverändert.",
+  "Ada가 캘린더에서 회의와 참여 링크를 읽습니다. 이벤트를 변경하지 않습니다."
+ ],
+ "Ada ve genişlemeleri siyah kalır. Otomatik mod çentiksiz ekranlarda menüleri cam yapar.": [
+  "The island and the expansions stay black, so automatic mode will make menus appear on non-pointed screens.",
+  "岛屿和扩展将保持黑色,自动化模式将显示出无线屏幕上的菜单.",
+  "島と拡張子は黒くなります オートモッドは 無線画面でメニューを表示します",
+  "La isla y sus extensiones se quedan en negro, el modo automático hace que los menús se muestren en pantallas sin centrículos.",
+  "L'île et ses extensions restent noires, le mode automatique vitrage les menus sur des écrans sans accents.",
+  "Die Insel und die Ausdehnung bleiben schwarz, der Automatikmodus macht die Menüs auf den untrennbaren Bildschirmen glatt.",
+  "섬과 확장자는 검은색으로 남아 있습니다. 자동 모드는 미끄러진 화면에서 메뉴를 니다."
+ ],
+ "Ada yeni kopyaları okur. İşaretlenmeyen parolalar kaydedilebilir. Aktif anahtarını kapatarak durdurabilirsin.": [
+  "The island reads new copies, you can save unmarked passwords, you can stop it by closing the active key.",
+  "岛上可以读取新拷贝,保存未被标记的密码,关闭主机键就可以阻止.",
+  "島は新しいコピーを読み 無印良品パスワードを保存し アクティブキーを切ることで停止できます",
+  "La isla lee las nuevas copias, puede guardar contraseñas sin marcar, puede detenerlo cerrando la clave activa.",
+  "L'île lit de nouvelles copies, les mots de passe non identifiés peuvent être enregistrés, vous pouvez l'arrêter en fermant la clé active.",
+  "Die Insel liest neue Kopien, sie speichert unbestimmte Passwörter und kann durch das Schalten des Aktiven-Key gestoppt werden.",
+  "섬은 새로운 복사본을 읽습니다. 비밀번호를 저장할 수 있습니다."
+ ],
+ "Ada · Dinamik pano": [
+  "Island · Dynamic panel",
+  "岛 · 动态板",
+  "島 · 動態パネル",
+  "Isla · Panel dinámico",
+  "Île · Panneau dynamique",
+  "Insel · Dynamische Schaltplatte",
+  "섬 · 동적 패널"
+ ],
+ "Ada · Eğlence modu": [
+  "Ada · Fun mode",
+  "Ada · 趣味模式",
+  "Ada · お楽しみモード",
+  "Ada · Modo divertido",
+  "Ada · Mode ludique",
+  "Ada · Spaßmodus",
+  "Ada · 재미 모드"
+ ],
+ "Ada · Kullanım ve gizlilik koşulları": [
+  "Island · Terms of use and privacy",
+  "岛屿 · 使用和隐私条款",
+  "島 · 使用条件とプライバシー",
+  "Isla · Condiciones de uso y privacidad",
+  "Île · Conditions d' utilisation et de confidentialité",
+  "Insel · Nutzung und Datenschutzbedingungen",
+  "섬 · 사용 및 비밀 조건"
+ ],
+ "Ada · Odak turu": [
+  "Island tour",
+  "岛 · 焦点巡回",
+  "島 · 焦点ツアー",
+  "Isla · gira de foco",
+  "Voyage à l'île",
+  "Insel- Tour",
+  "섬 · 초점 투어"
+ ],
+ "Ada · Tercihler": [
+  "Ada · Settings",
+  "Ada · 设置",
+  "Ada · 設定",
+  "Ada · Ajustes",
+  "Ada · Réglages",
+  "Ada · Einstellungen",
+  "Ada · 설정"
+ ],
+ "Ada · Uyanık tut": [
+  "Island · Keep on the Watch",
+  "岛屿 · 保持警觉",
+  "島 · 目をつける",
+  "Isla · Manténgase despierto",
+  "La île · Restez éveillés",
+  "Die Insel · Bleib wach",
+  "섬 · 깨어 있는 자"
+ ],
+ "Ada · Çember": [
+  "The Island · Circle",
+  "岛 · 圆",
+  "島 · 円",
+  "Isla · círculo",
+  "Île · cercle",
+  "Insel · Kreis",
+  "섬 · 원"
+ ],
+ "Ada, kulaklık bağlantısını ve pil seviyelerini göstermek için Bluetooth erişimi kullanır. İstersen yakındaki kutuların pil yayınları da izlenir.": [
+  "Ada uses Bluetooth to show headphone connections and battery levels. Nearby case monitoring is optional.",
+  "Ada 使用蓝牙显示耳机连接和电量。可选择监测附近充电盒的电量。",
+  "Ada は Bluetooth でヘッドフォンの接続とバッテリー残量を表示します。付近の充電ケースの検出は任意です。",
+  "Ada usa Bluetooth para mostrar la conexión y la batería de los auriculares. La detección de estuches cercanos es opcional.",
+  "Ada utilise le Bluetooth pour afficher la connexion et la batterie des écouteurs. La détection des boîtiers proches est facultative.",
+  "Ada zeigt über Bluetooth Verbindung und Akkustand der Kopfhörer an. Die Erkennung naher Ladecases ist optional.",
+  "Ada는 Bluetooth로 헤드폰 연결과 배터리 잔량을 표시합니다. 주변 충전 케이스 감지는 선택 사항입니다."
+ ],
+ "Ada, medya panelinde oynatılan içeriği göstermek ve oynatmayı kontrol etmek için açık oynatıcılara erişir.": [
+  "Ada accesses open media players to show what’s playing and control playback.",
+  "Ada 访问已打开的播放器，显示正在播放的内容并控制播放。",
+  "Ada は開いているプレーヤーにアクセスし、再生内容を表示して再生を操作します。",
+  "Ada accede a los reproductores abiertos para mostrar el contenido y controlar la reproducción.",
+  "Ada accède aux lecteurs ouverts pour afficher le contenu et contrôler la lecture.",
+  "Ada greift auf offene Player zu, um die Wiedergabe anzuzeigen und zu steuern.",
+  "Ada가 열린 플레이어에 접근하여 재생 중인 콘텐츠를 표시하고 제어합니다."
+ ],
+ "Ada’dan çık ve yeniden aç": [
+  "Get off the island and reopen",
+  "离开岛 并重新开启",
+  "島から出て再開する",
+  "Salira de la isla y vuelva a abrirla",
+  "Sortez de l'île et rouvrez",
+  "Verlassen Sie die Insel und öffnen Sie sie erneut",
+  "이 섬에서 나와 다시 열"
+ ],
+ "Ada’yı ayarla": [
+  "Set up Ada",
+  "设置 Ada",
+  "Ada を設定",
+  "Configurar Ada",
+  "Configurer Ada",
+  "Ada einrichten",
+  "Ada 설정"
+ ],
+ "Ada’yı aç": [
+  "Open the island",
+  "打开一个岛",
+  "島を開く",
+  "Abre el archivo",
+  "Ouvrez l'île",
+  "Öffnen Sie die Insel",
+  "열을 열"
+ ],
+ "Ada’yı gizle": [
+  "Hide Ada",
+  "隐藏 Ada",
+  "Ada を隠す",
+  "Ocultar Ada",
+  "Masquer Ada",
+  "Ada ausblenden",
+  "Ada 가리기"
+ ],
+ "Ada’yı gizle veya göster": [
+  "Hide or display the image",
+  "隐藏或显示标签",
+  "ファイルを隠すまたは表示する",
+  "Escondir o mostrar la identidad",
+  "Afficher ou cacher l'adresse",
+  "Verbergen oder zeigen Sie die Adresse",
+  "이 문자를 숨기거나 표시"
+ ],
+ "Ada’yı göster / gizle": [
+  "Show / hide Ada",
+  "显示或隐藏 Ada",
+  "Ada を表示／非表示",
+  "Mostrar u ocultar Ada",
+  "Afficher ou masquer Ada",
+  "Ada ein-/ausblenden",
+  "Ada 표시 또는 가리기"
+ ],
+ "AirDrop kullanılamıyor": [
+  "AirDrop is not available",
+  "无法使用AirDrop",
+  "AirDrop を使用できていません",
+  "No se puede usar AirDrop",
+  "Pas d' AirDrop",
+  "AirDrop nicht nutzen",
+  "AirDrop 사용이 불가능"
+ ],
+ "AirDrop veya bu dosya türü desteklenmiyor": [
+  "AirDrop or this file type is not supported",
+  "支持不支持AirDrop或此类文件",
+  "AirDrop またはこのファイルタイプがサポートされていません",
+  "AirDrop o este tipo de archivo no se admite",
+  "AirDrop ou ce type de fichier ne sont pas pris en charge",
+  "AirDrop oder diese Dateiart werden nicht unterstützt",
+  "AirDrop 또는 이 파일 타입이 지원되지 않습니다"
+ ],
+ "AirDrop zaten açık": [
+  "AirDrop is already open",
+  "已经开放了AirDrop",
+  "AirDrop は既に開いている",
+  "AirDrop ya está abierto",
+  "AirDrop est déjà ouvert",
+  "AirDrop ist bereits offen",
+  "AirDrop은 이미 열려 있습니다"
+ ],
+ "AirDrop’a aktarıldı": [
+  "Imported to AirDrop",
+  "输入到AirDrop",
+  "AirDrop に転送されました",
+  "Se ha transferido a AirDrop",
+  "Il est importé vers AirDrop",
+  "Im AirDrop gebracht",
+  "AirDrop에 전송"
+ ],
+ "Aktif": [
+  "Active",
+  "启用",
+  "有効",
+  "Activo",
+  "Actif",
+  "Aktiv",
+  "활성"
+ ],
+ "Alan seç": [
+  "Select area",
+  "选择区域",
+  "範囲を選択",
+  "Elegir área",
+  "Choisir la zone",
+  "Bereich wählen",
+  "영역 선택"
+ ],
+ "Alan seç veya pano geçmişinden bir görsel aç.": [
+  "Select the area or view a screen history.",
+  "选择一个区域,或者从板格段中查看.",
+  "領域を選択するか,ボードの履歴から視覚化してください.",
+  "Seleccione el área o haga una visualización del historial de la pantalla.",
+  "Sélectionnez un domaine ou visualisez le passé du panneau.",
+  "Wählen Sie einen Bereich aus oder visualisieren Sie die Vergangenheit des Paneels.",
+  "영역을 선택하거나 게시판의 역사에서 시각화하십시오."
+ ],
+ "Alan seçmek için sürükle    ·    Esc ile iptal": [
+  "Drag to select the area · Cancel with Esc",
+  "拖动选区 · Esc取消",
+  "領域を選択するにはドラッグする · Escでキャンセルする",
+  "Arrastrar para seleccionar el área · Cancelar con Esc",
+  "Tirez pour sélectionner le domaine · Annuler avec Esc",
+  "Ziehen Sie das Feld aus · Stornieren mit Esc",
+  "영역을 선택하기 위해 드래그 · Esc로 취소"
+ ],
+ "Alan çek": [
+  "Check the area",
+  "检查区域",
+  "領域をチェック",
+  "Revisar el área",
+  "Télécharger le champ",
+  "Fläche-Scheck",
+  "영역을 확인"
+ ],
+ "Almanca": [
+  "German",
+  "德国语",
+  "ドイツ語",
+  "En alemán",
+  "En allemand",
+  "Deutsch",
+  "독일어"
+ ],
+ "Altın": [
+  "Gold",
+  "黄金",
+  "金",
+  "El oro",
+  "L'or",
+  "Gold",
+  "금"
+ ],
+ "Alıcı seç": [
+  "Select the receiver",
+  "选择接收器",
+  "受信機を選択",
+  "Seleccione el receptor",
+  "Sélectionner le destinataire",
+  "Wählen Sie den Empfänger aus",
+  "수신기를 선택"
+ ],
+ "Alıcıyı macOS’te seç": [
+  "Select the receiver in macOS",
+  "在 macOS 中选择接收器",
+  "macOSで受信機を選択",
+  "Seleccione el receptor en macOS",
+  "Sélectionnez le récepteur dans macOS",
+  "Wählen Sie den Empfänger in macOS",
+  "macOS에서 수신기를 선택"
+ ],
+ "Ana ekran": [
+  "Main screen",
+  "主屏幕",
+  "メイン画面",
+  "El pantalla principal",
+  "L'écran principal",
+  "Hauptbildschirm",
+  "메인 화면"
+ ],
+ "Analiz ve takip yok. Hava durumu yalnızca şehir seçtiğinde bağlanır.": [
+  "No analysis and tracking, the weather only connects when you choose a city.",
+  "没有分析和跟踪,只有当你选择城市时才能连接到天气.",
+  "分析も追跡も無い 天気は都市を選んだ時だけ接続される",
+  "No hay análisis ni seguimiento, el clima sólo se conecta cuando la ciudad elige.",
+  "Il n'y a pas d'analyse et de suivi, mais la météo ne se connecte que si vous choisissez une ville.",
+  "Keine Analyse und keine Überwachung, nur wenn die Stadt wählt.",
+  "분석과 추적이 없습니다. 시내가 정해진 경우에만 연결됩니다."
+ ],
+ "Apple Kısayolları": [
+  "Apple shortcuts",
+  "果缩写",
+  "Appleの短縮字",
+  "Apple abreviaturas",
+  "Abréviations d'Apple",
+  "Apple-Abkürzungen",
+  "애플 단축"
+ ],
+ "Ara": [
+  "Searching",
+  "查找",
+  "検索",
+  "Busca",
+  "Cherchez",
+  "Suchen Sie",
+  "검색"
+ ],
+ "Araçlar": [
+  "Tools",
+  "工具",
+  "ツール",
+  "Herramientas",
+  "Outils",
+  "Werkzeuge",
+  "도구"
+ ],
+ "Araçlar · ⌘K": [
+  "Tools · ⌘K",
+  "工具 · ⌘K",
+  "ツール · ⌘K",
+  "Herramientas · ⌘K",
+  "Outils · ⌘K",
+  "Werkzeuge · ⌘K",
+  "도구 · ⌘K"
+ ],
+ "Araçlar çemberi": [
+  "Tool wheel",
+  "工具轮盘",
+  "ツールホイール",
+  "Rueda de herramientas",
+  "Roue des outils",
+  "Werkzeugrad",
+  "도구 휠"
+ ],
+ "Araçlara dön": [
+  "Back to tools",
+  "返回工具",
+  "ツールに戻る",
+  "Volver a herramientas",
+  "Retour aux outils",
+  "Zurück zu Werkzeugen",
+  "도구로 돌아가기"
+ ],
+ "Araçlar’dan bir şehir seçip hava durumuna izin ver.": [
+  "Pick a city from the vehicles and let the weather be right.",
+  "选择一个城市,让天气变得好.",
+  "車両から都市を選んで天気を調整する",
+  "Seleccione una ciudad de los vehículos y permita el tiempo.",
+  "Choisissez une ville parmi les véhicules et laissez le temps.",
+  "Wählen Sie eine Stadt aus den Fahrzeugen und lassen Sie sich durch die Wetterbedingungen bewegen.",
+  "차량 중 도시를 선택하고 날씨를 조절해 주세요"
+ ],
+ "Arşiv açılamadı": [
+  "The archive could not be opened",
+  "无法打开档案",
+  "ファイルを開くことができなかった",
+  "No se puede abrir el archivo",
+  "Pas d'ouverture de l' archive",
+  "Das Archiv konnte nicht eröffnet werden",
+  "파일 보관소를 열 수 없습니다"
+ ],
+ "Arşiv açıldı": [
+  "The archive is open",
+  "存档已打开",
+  "アライブがオープン",
+  "Archivos abiertos",
+  "L' archive est ouverte",
+  "Das Archiv ist eröffnet",
+  "파일 보관소가 열렸습니다"
+ ],
+ "Arşiv kilitli": [
+  "The archive is locked",
+  "档案已锁定",
+  "ファイルロック",
+  "Archivos con llave",
+  "L' archive est verrouillée",
+  "Das Archiv ist verschlossen",
+  "파일은 잠겨있다"
+ ],
+ "Arşiv silinemedi": [
+  "Could not delete the file",
+  "文件档案无法删除",
+  "ファイルが削除できませんでした",
+  "No se puede borrar el archivo",
+  "L' archive ne peut pas être supprimée",
+  "Das Archiv konnte nicht gelöscht werden",
+  "파일 파장이 불가능"
+ ],
+ "Arşiv silinsin mi?": [
+  "Should the archive be deleted?",
+  "应该删除档案吗?",
+  "ファイルを削除する?",
+  "¿Deleccionar el archivo?",
+  "Le dossier doit être supprimé ?",
+  "Soll das Archiv gelöscht werden?",
+  "이 기록물을 삭제해야 할까요?"
+ ],
+ "Arşivi aç": [
+  "Unlock archive",
+  "解锁存档",
+  "履歴を解除",
+  "Desbloquear",
+  "Déverrouiller",
+  "Entsperren",
+  "잠금 해제"
+ ],
+ "Ayar ara": [
+  "Search settings",
+  "搜索设置",
+  "設定を検索",
+  "Buscar ajustes",
+  "Rechercher",
+  "Einstellungen suchen",
+  "설정 검색"
+ ],
+ "Ayarla": [
+  "Set it",
+  "设置",
+  "設定する",
+  "Configurar",
+  "Définir",
+  "Setzen",
+  "설정"
+ ],
+ "Ayarlar": [
+  "Settings",
+  "设置",
+  "設定",
+  "Ajustes",
+  "Réglages",
+  "Einstellungen",
+  "설정"
+ ],
+ "Ayarları aç": [
+  "Open settings",
+  "打开设置",
+  "設定を開く",
+  "Abrir ajustes",
+  "Ouvrir les réglages",
+  "Einstellungen öffnen",
+  "설정 열기"
+ ],
+ "Aygıt bu ayarı desteklemiyor": [
+  "The device does not support this setting",
+  "设备不支持此设置",
+  "デバイスではこの設定がサポートされていません",
+  "El dispositivo no admite este ajuste",
+  "L'appareil ne prend pas en charge cette définition",
+  "Das Gerät unterstützt diese Einstellung nicht",
+  "장치에서 이 설정을 지원하지 않습니다"
+ ],
+ "Aygıt taraması başlatılamadı.": [
+  "The device scan failed to start.",
+  "设备扫描无法启动.",
+  "デバイスのスキャンが起動できませんでした",
+  "No se ha iniciado el escaneo del dispositivo.",
+  "La numérisation du dispositif n'a pas été activée.",
+  "Das Gerät konnte nicht gescannt werden.",
+  "장치 스캔이 시작되지 않았습니다."
+ ],
+ "Aygıtlar ve toplantılar": [
+  "Devices and meetings",
+  "设备和会议",
+  "デバイスと会議",
+  "Dispositivos y reuniones",
+  "Les appareils et les réunions",
+  "Geräte und Versammlungen",
+  "장치 및 회의"
+ ],
+ "Aygıtları değiştir": [
+  "Change the devices",
+  "换设备",
+  "デバイスを変更する",
+  "Cambiar los dispositivos",
+  "Modifier les appareils",
+  "Geräte ändern",
+  "기기를 변경"
+ ],
+ "Ayna": [
+  "Mirror",
+  "镜子",
+  "ミラー",
+  "Espejo",
+  "Miroir",
+  "Spiegel",
+  "거울"
+ ],
+ "Ayna modu canlı önizleme için kamerayı kullanır. Kayıt yapılmaz.": [
+  "Mirror uses the camera for a live preview. Nothing is recorded.",
+  "镜子模式使用摄像头实时预览，不会录制。",
+  "ミラーはカメラでライブプレビューを表示します。録画はしません。",
+  "El espejo usa la cámara para una vista previa en vivo. No se graba nada.",
+  "Le miroir utilise la caméra pour un aperçu en direct. Rien n’est enregistré.",
+  "Der Spiegel nutzt die Kamera für die Live-Vorschau. Es wird nichts aufgezeichnet.",
+  "거울 모드는 카메라로 실시간 미리보기를 표시하며 녹화하지 않습니다."
+ ],
+ "Ayna modunda yerel önizleme gösterir.": [
+  "It's showing local preview in mirror mode.",
+  "在镜头模式下,它会显示本地预览.",
+  "鏡モードでは,現地表示をします.",
+  "En modo espejo, muestra la vista local.",
+  "Il affiche l'aperçu local en mode miroir.",
+  "Es zeigt die lokale Vorschau im Spiegelmodus an.",
+  "거울 모드에서는 현지 미리보기를 보여줍니다."
+ ],
+ "Aç": [
+  "Open",
+  "打开",
+  "開く",
+  "Abrir",
+  "Ouvrir",
+  "Öffnen",
+  "열기"
+ ],
+ "Aç / kapat    ·    ⌘1–9  Kopyala": [
+  "Open / close · 1 9 Copy",
+  "打开/关闭 · 1 9复制",
+  "開く/閉める · 1 9 コピー",
+  "Desbloquear / cerrar · 1 9",
+  "Ouvrez / fermez · 1 9",
+  "Öffnen / Schalten · 1 9 Kopieren",
+  "열 / 닫기 · 1 9 복사"
+ ],
+ "Açık": [
+  "On",
+  "开启",
+  "オン",
+  "Activado",
+  "Activé",
+  "Ein",
+  "켬"
+ ],
+ "Açık gece": [
+  "Open night",
+  "开放的夜间",
+  "夜は空いている",
+  "Noche abierta",
+  "La nuit ouverte",
+  "In der Nacht",
+  "야간"
+ ],
+ "Açık oynatıcılar ve desteklenen tarayıcının etkin sekmesindeki video sorgulanır. macOS her uygulama için izin isteyebilir.": [
+  "Open players and the active tab of the supported browser are in question. macOS may ask for permission for any application.",
+  "支持浏览器的启动下方将会对开放播放器和视频进行质疑. macOS可能会要求任何应用程序的许可.",
+  "オープンソースプレーヤーとサポートされているブラウザの有効タブにあるビデオが疑問に思われます. macOSは各アプリケーションに対して許可を要求できます.",
+  "Los reproductores abiertos y el video en la tabla de activación del navegador soportado son cuestionados. macOS puede solicitar permisos para cualquier aplicación.",
+  "Les vidéos des affichages ouverts et de la feuille d'activation du navigateur pris en charge sont interrogées. macOS peut demander l'autorisation pour chaque application.",
+  "Die Video-Frage in den aktiven Tabs des offenen Players und unterstützten Browsers wird angezeigt. macOS kann für jede Anwendung eine Berechtigung verlangen.",
+  "오픈 플레이어와 지원되는 브라우저의 활성화 탭에서 비디오가 질문됩니다. macOS는 모든 응용 프로그램에 대한 권한을 요청할 수 있습니다."
+ ],
+ "Ağ bağlantıları": [
+  "Network connections",
+  "网络连接",
+  "ネットワーク接続",
+  "Conexiones de red",
+  "Connexions réseau",
+  "Netzwerkverbindungen",
+  "네트워크 연결"
+ ],
+ "Aşağı": [
+  "Down",
+  "下",
+  "下",
+  "Abajo",
+  "Bas",
+  "Unten",
+  "아래"
+ ],
+ "Bakır": [
+  "Copper",
+  "铜",
+  "銅",
+  "El cobre",
+  "Le cuivre",
+  "Kupfer",
+  "구리"
+ ],
+ "Bal": [
+  "Honey",
+  "蜂蜜",
+  "ハニー",
+  "Miel",
+  "Miel",
+  "Honig",
+  "꿀"
+ ],
+ "Bazı dosyalar alınamadı. Raftaki dosyaları kontrol et.": [
+  "Some of the files were unresolved.",
+  "检查货架上的文件.",
+  "ファイルは取れなかったんだ 棚のファイルをチェック",
+  "Algunos archivos no fueron recuperados.",
+  "Certains dossiers ne sont pas récupérés.",
+  "Einige Dateien sind nicht abrufbar.",
+  "일부 파일은 검색되지 않았어"
+ ],
+ "Bazı klavyeler kısa basışta macOS Eject olayı göndermez. Giriş İzleme izniyle Ada yalnızca Eject denetimini dinler. Yazdığın tuşlar okunmaz ve kaydedilmez.": [
+  "Some keyboards don't send macOS Eject in short presses. With Access Monitor, Ada only listens to the Eject control.",
+  "有些键盘不会在短键中发送 macOS Eject 事件. 在访问监测权限下,Ada只能听到Eject 控制.",
+  "鍵盤によっては macOS Eject を短縮して送信しません. アドメインの監視許可により Ada は Eject のチェックのみを聴きます.入力したボタンは読み取れず,保存されません.",
+  "Algunos teclados no envían el evento macOS Eject con un apretón corto. Con acceso de control, Ada sólo escucha la contratación Eject. Los botones que escribe no se leen ni se registran.",
+  "Certains claviers ne renvoient pas macOS Eject en cliquant sur un bouton. Avec la permission de suivi d'accès, Ada écoute uniquement le contrôle Eject. Les touches que vous tapez ne sont ni lisibles ni enregistrées.",
+  "Einige Tastaturen senden den macOS Eject-Event nicht mit einem kurzen Klick. Bei Access Monitoring hört Ada nur die Eject-Kontrolle an. Die Tasten, die Sie eingeben, werden nicht gelesen und gespeichert.",
+  "일부 키보드는 macOS Eject을 단추로 전송하지 않습니다. 접속자격 권한으로 Ada는 Eject을만 듣습니다. 입력한 버튼은 읽거나 저장되지 않습니다."
+ ],
+ "Bağlantı": [
+  "Connection",
+  "连接",
+  "リンク",
+  "Enlace",
+  "Le lien",
+  "Verbindung",
+  "연결"
+ ],
+ "Bağlantı ve pil takibini başlatmak için Bluetooth’u aç.": [
+  "Turn on Bluetooth to start the connection and battery tracking.",
+  "启动Bluetooth 来连接和追踪电池.",
+  "接続とバッテリー追跡を起動するには Bluetooth を開きます.",
+  "Encienda el Bluetooth para iniciar la conexión y el seguimiento de las baterías.",
+  "Allumez Bluetooth pour démarrer le suivi de la connexion et de la batterie.",
+  "Schalten Sie Bluetooth ein, um die Verbindung und den Akku zu aktivieren.",
+  "연결 및 배터리 추적을 시작하려면 Bluetooth를 켜십시오."
+ ],
+ "Bağlantıyı aç": [
+  "Open the link",
+  "打开链接",
+  "リンクを開く",
+  "Abre el enlace",
+  "Ouvrez le lien",
+  "Öffnen Sie den Link",
+  "연결을 열"
+ ],
+ "Bağlantıyı kes": [
+  "Cut the connection",
+  "切断连接",
+  "接続を断つ",
+  "Desactivar el enlace",
+  "Couper le lien",
+  "Schalten Sie die Verbindung ab",
+  "연결을 끊기"
+ ],
+ "Bağlı değil": [
+  "Not connected",
+  "没有连接",
+  "接続されていない",
+  "No está conectado",
+  "Pas connecté",
+  "Nicht angeschlossen",
+  "연결되지 않았습니다"
+ ],
+ "Bağlı değil · Ana ekran kullanılıyor": [
+  "Not connected · Main screen used",
+  "连接不到 · 主屏幕使用",
+  "接続されていない · メインスクリーンを使用",
+  "No está conectado · Se utiliza la pantalla principal",
+  "Pas connecté · L' écran d'accueil est utilisé",
+  "Nicht verbunden · Hauptbildschirm verwendet",
+  "연결되지 않은 · 주 화면이 사용중"
+ ],
+ "Bağlı · Pil durumu": [
+  "Connected · Battery status",
+  "连接 ·电池状态",
+  "接続された · バッテリーの状態",
+  "Conectado · estado de batería",
+  "Connecte · état de la batterie",
+  "Akku-Stand",
+  "연결 · 배터리 상태"
+ ],
+ "Başka bir tuş seç.": [
+  "Choose another key.",
+  "选择另一个键.",
+  "別の鍵を選んでください.",
+  "Elige otro teclado.",
+  "Choisissez un autre bouton.",
+  "Wähle einen anderen Taste.",
+  "다른 버튼을 선택하세요."
+ ],
+ "Başka bir uygulamaya sürükle": [
+  "Drag to another app",
+  "拖到另一个应用程序",
+  "別のアプリにドラッグする",
+  "Arrastrar a otra aplicación",
+  "Tirez à une autre application",
+  "Ziehen Sie auf eine andere Anwendung",
+  "다른 응용 프로그램에 끌"
+ ],
+ "Başlat": [
+  "Start",
+  "开始",
+  "開始",
+  "Iniciar",
+  "Démarrer",
+  "Starten",
+  "시작"
+ ],
+ "Belgeler": [
+  "Documents",
+  "文件",
+  "文書",
+  "Documentación",
+  "Documents",
+  "Dokumente",
+  "문서"
+ ],
+ "Beyaz": [
+  "White",
+  "白色",
+  "白い",
+  "En blanco",
+  "Le blanc",
+  "Weiß",
+  "흰색"
+ ],
+ "Bir pencere artık taşınamıyor.": [
+  "A window can't move anymore.",
+  "一个窗户不能再移动了.",
+  "窓は動けない",
+  "Una ventana ya no se puede mover.",
+  "Une fenêtre ne peut plus bouger.",
+  "Ein Fenster ist nicht mehr beweglich.",
+  "창문이 더 이상 움직일 수 없습니다."
+ ],
+ "Bir pencere kapandı veya yanıt vermiyor.": [
+  "A window is closed or she's not responding.",
+  "一个窗户关闭,或者没有回复.",
+  "窓が閉まったか,答えていない.",
+  "Una ventana se ha cerrado o no responde.",
+  "Une fenêtre est fermée ou elle ne répond pas.",
+  "Ein Fenster ist geschlossen oder er antwortet nicht.",
+  "창이 닫혔거나 응답하지 않았습니다."
+ ],
+ "Birden fazla dosya veya klasör ekleyebilirsin.": [
+  "You can add more than one file or folder.",
+  "你可以添加多个文件或文件 .",
+  "複数のファイルやフォルダを追加できます",
+  "Puedes añadir más de un archivo o una carpeta.",
+  "Vous pouvez ajouter plusieurs fichiers ou dossiers.",
+  "Sie können mehrere Dateien oder Ordner hinzufügen.",
+  "여러 파일이나 폴더를 추가할 수 있습니다."
+ ],
+ "Birikimleri temizle": [
+  "Clear buildup",
+  "清除堆积",
+  "積もった雪などを除去",
+  "Limpiar acumulación",
+  "Effacer les dépôts",
+  "Ablagerungen entfernen",
+  "쌓인 효과 지우기"
+ ],
+ "Bitti": [
+  "Done",
+  "完成",
+  "完了",
+  "Listo",
+  "Terminé",
+  "Fertig",
+  "완료"
+ ],
+ "Biçimli metin": [
+  "Formated text",
+  "格式的文本",
+  "形式のテキスト",
+  "Texto de formato",
+  "Le texte en format",
+  "Formatgestaltete Text",
+  "형식 텍스트"
+ ],
+ "Bluetooth bağlantısı izlensin mi?": [
+  "Do you want to monitor the Bluetooth connection?",
+  "能否监视蓝牙连接?",
+  "ブルーツ接続を監視する?",
+  "¿Se puede ver el Bluetooth?",
+  "Je veux que tu surveilles la connexion Bluetooth ?",
+  "Soll ich die Bluetooth-Verbindung überwachen?",
+  "블루투스 연결을 추적해야 할까요?"
+ ],
+ "Bluetooth erişimi açılsın mı?": [
+  "Can I get the Bluetooth on?",
+  "让我启动蓝牙接入?",
+  "ブルーツ接続を オンにしておくか?",
+  "¿Puedo activar el acceso Bluetooth?",
+  "Je peux vous donner un accès Bluetooth ?",
+  "Soll ich Bluetooth-Zugang aktivieren?",
+  "블루투스 접속이 가능해?"
+ ],
+ "Bluetooth kapalı veya erişim yok": [
+  "Bluetooth off or unavailable",
+  "蓝牙已关闭或不可用",
+  "Bluetooth がオフまたは使用不可",
+  "Bluetooth desactivado o no disponible",
+  "Bluetooth désactivé ou inaccessible",
+  "Bluetooth aus oder nicht verfügbar",
+  "Bluetooth가 꺼져 있거나 사용 불가"
+ ],
+ "Bluetooth · Kulaklık durumunu izle": [
+  "Bluetooth · Monitor the hearing",
+  "蓝牙 · 监视耳机状态",
+  "Bluetooth · 聴覚状態を監視する",
+  "Bluetooth · Vea el estado de los auriculares",
+  "Bluetooth · Voir l' état de l' écouteur",
+  "Bluetooth · Hören Sie auf die Kopfhörer",
+  "블루투스 · 청각 상태를 확인"
+ ],
+ "Boş": [
+  "Empty",
+  "空闲",
+  "空き",
+  "Libre",
+  "Libre",
+  "Frei",
+  "비어 있음"
+ ],
+ "Boş bölge": [
+  "The area is empty",
+  "没有区块",
+  "区画が空",
+  "Zona libre",
+  "Zone vide",
+  "Leergebiet",
+  "빈 영역"
+ ],
+ "Boşluk": [
+  "The empty space",
+  "空白",
+  "空白",
+  "El espacio libre",
+  "Le vide",
+  "Leere",
+  "빈 공간"
+ ],
+ "Bu ad kullanılıyor.": [
+  "That's the name.",
+  "这是一个名字.",
+  "この名前を使っています",
+  "Es un nombre que se usa.",
+  "C'est le nom utilisé.",
+  "Das ist der Name.",
+  "이 이름이 사용되고 있습니다."
+ ],
+ "Bu düzen için yeterli pencere yok.": [
+  "There's not enough window for this arrangement.",
+  "没有足够的窗户来进行这个排列.",
+  "窓は十分ない",
+  "No hay suficientes ventanas para esta disposición.",
+  "Il n'y a pas assez de fenêtres pour cette disposition.",
+  "Es gibt nicht genug Fenster für diese Anordnung.",
+  "이 구조에 충분한 창이 없습니다."
+ ],
+ "Bu ekranda alan çok dar.": [
+  "The space on this screen is very narrow.",
+  "这部屏幕的空间非常狭窄.",
+  "この画面には狭い空間があります",
+  "El espacio en esta pantalla es muy estrecho.",
+  "L'espace sur cet écran est très étroit.",
+  "Auf diesem Bildschirm ist die Fläche sehr eng.",
+  "이 화면에는 공간이 좁습니다."
+ ],
+ "Bu ekranda taşınabilir pencere yok.": [
+  "There's no portable window on this screen.",
+  "这部屏幕没有可移动窗户.",
+  "この画面には 携帯可能な窓がない.",
+  "No hay ventanas móviles en esta pantalla.",
+  "Il n'y a pas de fenêtre portable sur cet écran.",
+  "Es gibt kein tragbares Fenster auf diesem Bildschirm.",
+  "이 화면에는 휴대용 창이 없습니다."
+ ],
+ "Bu ekrandan ayrılınca kamera kapanır. Görüntü kaydedilmez.": [
+  "When you leave this screen, the camera closes.",
+  "当我们离开这个屏幕时,相机关闭.",
+  "この画面から離れる時 カメラが閉まります 映像は記録されません",
+  "Cuando se sale de esta pantalla, la cámara se cierra.",
+  "Quand elle s'éloigne de cet écran, la caméra se ferme.",
+  "Wenn sie diesen Bildschirm verlassen, schließt sich die Kamera.",
+  "이 화면을 떠나면 카메라가 닫혀서 영상이 녹화되지 않습니다."
+ ],
+ "Bu kısayol kullanılamıyor. Başka bir birleşim seç.": [
+  "This shortcut is not available.",
+  "没有任何快捷方式,选择其他方法.",
+  "この短路は利用できません. 別の組み合わせを選択してください.",
+  "No se puede usar este atajo.",
+  "Ce raccourci est inconcevable.",
+  "Diese Abkürzung ist nicht möglich.",
+  "이 단축은 불가능해 다른 조합을 선택하세요."
+ ],
+ "Bu pano biçimi okunamadı": [
+  "This panel format could not be read",
+  "这个板格式无法读取",
+  "このパネル形は読み取れませんでした",
+  "No se puede leer el formato del panel",
+  "Le format du panneau ne peut pas être lu",
+  "Diese Schirmform kann nicht gelesen werden",
+  "이 패널 형식을 읽을 수 없습니다"
+ ],
+ "Bu sürümde tek tek simgeler okunmaz.": [
+  "This version doesn't read any of the icons.",
+  "这种版本不会读到任何符号.",
+  "このバージョンでは,文字が読めない.",
+  "No se le puede leer un símbolo en esta versión.",
+  "Il n'y a pas de caractères lisibles dans cette version.",
+  "In dieser Version werden keine einzelnen Symbole gelesen.",
+  "이 버전에서는 모든 아이콘이 읽히지 않습니다."
+ ],
+ "Bu turda uyanık tut": [
+  "Keep awake this session",
+  "本次保持唤醒",
+  "このセッション中はスリープしない",
+  "Mantener activo esta sesión",
+  "Rester actif pour cette session",
+  "In dieser Sitzung wach halten",
+  "이번 세션 동안 잠자기 방지"
+ ],
+ "Bu tuşlar “": [
+  "These keys are",
+  "这些键",
+  "キーが",
+  "Estos teclados",
+  "Ces boutons",
+  "Diese Tasten",
+  "이 버튼은"
+ ],
+ "Bulanıklık": [
+  "The blur",
+  "度",
+  "模糊性",
+  "No está claro",
+  "Le flou",
+  "Unklarheit",
+  "모호함"
+ ],
+ "Bulut": [
+  "The cloud",
+  "云",
+  "クラウド",
+  "Nube",
+  "Le nuage",
+  "Die Wolke",
+  "클라우드"
+ ],
+ "Bulutlu": [
+  "In the cloud",
+  "云中的",
+  "クラウド",
+  "En la nube",
+  "Dans le cloud",
+  "In der Cloud",
+  "클라우드"
+ ],
+ "Buraya bırak": [
+  "Leave it here.",
+  "放在这里",
+  "ここに置いて",
+  "Deja aquí",
+  "Laissez-le ici",
+  "Hinterlassen Sie es.",
+  "여기 놓아주"
+ ],
+ "Buz": [
+  "Ice",
+  "冰蓝",
+  "アイス",
+  "Hielo",
+  "Glace",
+  "Eis",
+  "얼음"
+ ],
+ "Buz ve kırağı": [
+  "Ice and cracks",
+  "冰和",
+  "氷と裂け目",
+  "Hielo y grieta",
+  "La glace et la craie",
+  "Eis und Krake",
+  "얼음과"
+ ],
+ "Bölge": [
+  "Region",
+  "区域",
+  "地域",
+  "Región",
+  "Région",
+  "Region",
+  "지역"
+ ],
+ "Bölgeler": [
+  "Regions",
+  "地区",
+  "地域",
+  "Regiones",
+  "Les régions",
+  "Bereiche",
+  "지역"
+ ],
+ "Bırakmaya hazır": [
+  "Ready to let go",
+  "准备放弃",
+  "放っておく準備ができている",
+  "Está listo para dejarlo",
+  "Prêt à partir",
+  "Bereit zu lassen",
+  "내버려두기 위해 준비되어"
+ ],
+ "Cam kontrastını otomatik ayarla": [
+  "Set the glass contrast automatically",
+  "设置玻璃对比自动",
+  "自動でガラスのコントラストを設定",
+  "Configuración automática de contraste de vidrio",
+  "Configurer automatiquement le contraste de verre",
+  "Der Kontrast des Glases wird automatisch eingestellt",
+  "자동으로 유리 반사를 설정"
+ ],
+ "Canlı önizleme": [
+  "Live preview",
+  "视频预览",
+  "リアルタイムで表示",
+  "Previsión en vivo",
+  "Prévisualisation en direct",
+  "Live-Vorsicht",
+  "실시간 미리보기"
+ ],
+ "Daha sonra": [
+  "Later",
+  "稍后",
+  "後で",
+  "Más tarde",
+  "Plus tard",
+  "Später",
+  "나중에"
+ ],
+ "Daha yeni bir kararlı sürüm bulunamadı.": [
+  "There's been no definitive version yet.",
+  "没有新的确定的版本.",
+  "決まったバージョンはまだ見つかりませんでした",
+  "No se ha encontrado una versión definitiva.",
+  "Il n'y a pas eu de version définitive.",
+  "Eine neue, festgelegte Version ist noch nicht gefunden.",
+  "아직 확정판은 없습니다."
+ ],
+ "Dakika": [
+  "Minutes",
+  "分钟",
+  "分",
+  "Minutos",
+  "Minutes",
+  "Minuten",
+  "분"
+ ],
+ "Damla": [
+  "Drop it",
+  "滴滴",
+  "滴を",
+  "Una gota",
+  "Une goutte",
+  "Ein Tropfen",
+  "그늘"
+ ],
+ "Devam": [
+  "Keep going",
+  "继续",
+  "継続",
+  "Continuar",
+  "Poursuite",
+  "Weiter",
+  "계속"
+ ],
+ "Devam et": [
+  "Continue",
+  "继续",
+  "続ける",
+  "Continuar",
+  "Continuer",
+  "Weiter",
+  "계속"
+ ],
+ "Devre dışı bırak": [
+  "Turn it off",
+  "放出圈子",
+  "循環を外す",
+  "Desactivar el circuito",
+  "Déconnecter",
+  "Schalten Sie die Kreise aus",
+  "회로를 제외"
+ ],
+ "Değişiklik Ada yeniden açıldığında uygulanır. Sabit katman desteklenmiyorsa standart pencere kullanılır.": [
+  "The change is applied when the Island reopens, and if the solid layer is not supported, a standard window is used.",
+  "如果不支持固态,则使用标准窗口.",
+  "変更は,アイランドを再開すると適用されます.固体層がサポートされていない場合は標準の窓を使用します.",
+  "El cambio se aplica cuando la isla vuelve a abrirse.",
+  "La modification s'applique lorsque l'île est réouverte.",
+  "Die Änderung wird angewendet, wenn die Insel wieder aufgetan ist. Wenn das Festplatten nicht unterstützt wird, wird ein Standardfenster verwendet.",
+  "이 변경은 섬이 다시 열리면 적용됩니다. 고정 층을 지원하지 않으면 표준 창을 사용합니다."
+ ],
+ "Değiştirmek için kısayola tıkla ve yeni tuşlara bas. Esc ile vazgeç.": [
+  "Click the shortcut to change and press the new buttons.",
+  "为了更换,请按下简略键,然后按新键.",
+  "変更するには,短縮をクリックし 新しいボタンを押します.",
+  "Haga clic en el acrónimo para cambiar y presione los nuevos botones.",
+  "Cliquez sur le code pour changer et appuyez sur les nouveaux boutons.",
+  "Klicken Sie auf die Kurzschlüssel, um zu wechseln und drücken Sie die neuen Tasten.",
+  "변경하기 위해 단축을 클릭하고 새로운 버튼을 누르세요."
+ ],
+ "Dil": [
+  "Language",
+  "语言",
+  "言語",
+  "Idioma",
+  "Langue",
+  "Sprache",
+  "언어"
+ ],
+ "Diğer masaüstlerinden eriş": [
+  "Access from other desktops",
+  "其他桌面访问",
+  "他のデスクトップからアクセス",
+  "Acceso desde otros escritorios",
+  "Accès depuis d' autres bureaux",
+  "Zugriff von anderen Schreibtischen",
+  "다른 데스크톱에서 액세스"
+ ],
+ "Dolu": [
+  "Hail",
+  "冰雹",
+  "ひょう",
+  "Granizo",
+  "Grêle",
+  "Hagel",
+  "우박"
+ ],
+ "Dolu bölge": [
+  "Full area",
+  "填充区域",
+  "満員区",
+  "Zona llena",
+  "Zone remplie",
+  "Füllte Zone",
+  "전체 영역"
+ ],
+ "Dolu ve fırtına": [
+  "Full and stormy",
+  "风暴和 风",
+  "嵐と混雑",
+  "Lleno y tormenta",
+  "La tempête et la tourmente",
+  "Voller und stürmischer",
+  "폭풍과 풍차"
+ ],
+ "Donan yağmur": [
+  "It's raining",
+  "雨",
+  "雨が降った",
+  "La lluvia de la marina",
+  "Il pleut de pluie",
+  "Schneeregen",
+  "강수"
+ ],
+ "Dosya": [
+  "File",
+  "文件",
+  "ファイル",
+  "Archivo",
+  "Fichier",
+  "Datei",
+  "파일"
+ ],
+ "Dosya bulunamadı": [
+  "File not found",
+  "文件未找到",
+  "ファイルが見つかりませんでした",
+  "No se encuentra el archivo",
+  "Fichier non trouvé",
+  "Die Datei wurde nicht gefunden",
+  "파일은 찾을 수 없습니다"
+ ],
+ "Dosya bulunamadı.": [
+  "The file was not found.",
+  "文件未能找到.",
+  "ファイルが見つかりませんでした",
+  "No se ha encontrado el archivo.",
+  "Le dossier n'a pas été trouvé.",
+  "Die Datei wurde nicht gefunden.",
+  "파일이 발견되지 않았습니다."
+ ],
+ "Dosya bulunamadı. Rafı kontrol et.": [
+  "The file was not found.",
+  "文件未能找到,查看架子.",
+  "ファイルが見つかりませんでした 棚をチェック",
+  "No se ha encontrado el archivo.",
+  "Le dossier n'a pas été trouvé.",
+  "Die Datei wurde nicht gefunden.",
+  "파일은 찾을 수 없어 래프에 체크해봐"
+ ],
+ "Dosya rafı": [
+  "File shelf",
+  "文件架",
+  "ファイル棚",
+  "Estante",
+  "Étagère",
+  "Dateiablage",
+  "파일 선반"
+ ],
+ "Dosya seç veya buraya sürükle": [
+  "Select the file or drag it here",
+  "选择文件或拖到此处",
+  "ファイルを選択するか,ここにドラッグする",
+  "Seleccione el archivo o arrastre aquí",
+  "Sélectionnez le fichier ou glisser- déposer ici",
+  "Wählen Sie eine Datei aus oder ziehen Sie sie hierher",
+  "파일을 선택하거나 여기에 끌"
+ ],
+ "Dosya türü desteklenmiyor.": [
+  "File type not supported.",
+  "文件类型不支持.",
+  "ファイルタイプがサポートされていません.",
+  "No se admite el tipo de archivo.",
+  "Le type de fichier n'est pas pris en charge.",
+  "Die Dateitype ist nicht unterstützt.",
+  "파일 타입은 지원되지 않습니다."
+ ],
+ "Dosya veya bağlantı alınamadı": [
+  "Could not find the file or connection",
+  "无法获取文件或连接",
+  "ファイルまたは接続が取得できませんでした",
+  "No se puede obtener el archivo o la conexión",
+  "Fichier ou connexion non récupéré",
+  "Die Datei oder Verbindung nicht gelöst",
+  "파일 또는 연결이 열리지 못함"
+ ],
+ "Dosya veya klasör seç. AirDrop için raftaki paylaşım düğmesini kullan.": [
+  "Select a file or folder. Use the share button on the shelf for AirDrop.",
+  "选择文件或文件 .",
+  "ファイルやフォルダを選択して,架空の共有ボタンを AirDrop に使用します.",
+  "Seleccione el archivo o carpeta. Utilice el botón de compartir en la estantería para AirDrop.",
+  "Choisissez un fichier ou un dossier. Utilisez le bouton de partage sur l'étagère pour AirDrop.",
+  "Wählen Sie eine Datei oder einen Ordner aus.",
+  "파일이나 폴더를 선택하고, 상자에서 공유 버튼을 사용하여 AirDrop를 클릭하세요."
+ ],
+ "Dosyadan OCR": [
+  "OCR from the file",
+  "从文件中 OCR",
+  "ファイルからOCR",
+  "OCR desde el archivo",
+  "OCR à partir du fichier",
+  "OCR von der Datei",
+  "파일에서 OCR"
+ ],
+ "Dosyalar": [
+  "Files",
+  "文件",
+  "ファイル",
+  "Archivos",
+  "Fichiers",
+  "Dateien",
+  "파일"
+ ],
+ "Dosyayı bir alana sürükle": [
+  "Drag the file to a field",
+  "将文件拖到一个区域",
+  "ファイルを領域にドラッグする",
+  "Arrastrar el archivo a un área",
+  "Tirez le fichier dans un champ",
+  "Fass die Datei in einen Bereich",
+  "파일을 한 영역으로 끌"
+ ],
+ "Dosyayı nereye bırakmak istersin?": [
+  "Where would you like to leave the file?",
+  "你想把文件放到哪里?",
+  "ファイルをどこに置いておく?",
+  "¿Dónde quieres dejar el archivo?",
+  "Où voulez-vous laisser le dossier ?",
+  "Wo wollen Sie die Akte aufbewahren?",
+  "파일을 어디에 놓고 싶은가?"
+ ],
+ "Doğrudan desteklenmeyen oynatıcıyı kontrol etmek için Erişilebilirlik izni gerekir.": [
+  "Access permission is required to directly control the unsupported player.",
+  "需要访问权限来直接控制未支持的播放器.",
+  "直接サポートされていないプレーヤーをチェックするには アクセス許可が必要です",
+  "Se requiere un permiso de accesibilidad para controlar el jugador que no es directamente compatible.",
+  "Pour contrôler un lecteur non directement pris en charge, vous devez avoir une autorisation d'accès.",
+  "Um einen nicht direkt unterstützten Player zu kontrollieren, benötigen Sie eine Zugänglichkeitserlaubnis.",
+  "직접 지원되지 않는 플레이어를 제어하려면 접근 권한이 필요합니다."
+ ],
+ "Duraklat": [
+  "Pause",
+  "暂停",
+  "一時停止",
+  "Pausar",
+  "Pause",
+  "Pause",
+  "일시 정지"
+ ],
+ "Durdur ve kaydet": [
+  "Stop and save",
+  "停止并保存",
+  "停止して保存",
+  "Detener y guardar",
+  "Arrêter et enregistrer",
+  "Stoppen und sichern",
+  "중지 및 저장"
+ ],
+ "Dört pencere gerekli.": [
+  "We need four windows.",
+  "我们需要四个窗户.",
+  "4つの窓が必要",
+  "Necesitamos cuatro ventanas.",
+  "Il faut quatre fenêtres.",
+  "Vier Fenster sind nötig.",
+  "네 개의 창문이 필요합니다."
+ ],
+ "Düzen": [
+  "Layout",
+  "布局",
+  "レイアウト",
+  "Diseño",
+  "Disposition",
+  "Anordnung",
+  "레이아웃"
+ ],
+ "Düzen adı": [
+  "Name of the order",
+  "序列名称",
+  "ファイル名",
+  "Nombre de orden",
+  "Nom du programme",
+  "Name der Schlüssel",
+  "파일 이름"
+ ],
+ "Düzen kaydedildi.": [
+  "Order is on.",
+  "已经记录了.",
+  "順番が記録されています",
+  "Se ha registrado el orden.",
+  "L'ordre est enregistré.",
+  "Die Ordnung ist aufgezeichnet.",
+  "순서가 기록됐습니다."
+ ],
+ "Düzen seç, ardından pencere başlıklarını bölgelere sürükle. Esc ile iptal et.": [
+  "Choose a layout, then drag window title bars into zones. Esc exits.",
+  "选择布局，然后将窗口标题栏拖到区域中。按 Esc 退出。",
+  "配置を選び、タイトルバーを各領域にドラッグします。Esc で終了。",
+  "Elige un diseño y arrastra las barras de título a las zonas. Esc para salir.",
+  "Choisissez une disposition et faites glisser les barres de titre dans les zones. Échap pour quitter.",
+  "Anordnung wählen und Titelleisten in Bereiche ziehen. Esc beendet die Platzierung.",
+  "배치를 선택하고 제목 표시줄을 영역으로 드래그하세요. Esc로 종료합니다."
+ ],
+ "Düzen uygulandı.": [
+  "Order was enforced.",
+  "已经有序.",
+  "秩序が整った",
+  "Se ha hecho el orden.",
+  "L'ordre a été appliqué.",
+  "Es ist Ordnung.",
+  "정리가 이루어졌습니다."
+ ],
+ "Düzene bir ad ver.": [
+  "Give me a name for the order.",
+  "给这个系统一个名字.",
+  "名前をつけてください",
+  "Dame un nombre a la orden.",
+  "Donnez-moi un nom.",
+  "Gib dir einen Namen für die Ordnung.",
+  "명칭을 붙여주세요"
+ ],
+ "Düzeni değiştir": [
+  "Change layout",
+  "更改布局",
+  "配置を変更",
+  "Cambiar diseño",
+  "Changer de disposition",
+  "Anordnung ändern",
+  "배치 변경"
+ ],
+ "Düzenler": [
+  "Layouts",
+  "布局",
+  "レイアウト",
+  "Diseños",
+  "Dispositions",
+  "Anordnungen",
+  "레이아웃"
+ ],
+ "Düşük": [
+  "Low",
+  "低",
+  "低値",
+  "Bajo",
+  "Faible",
+  "Niedrig",
+  "낮습니다"
+ ],
+ "Efekti seç ve sağ üstten aç.": [
+  "Choose the effect and open it from the top right.",
+  "选择效果,从右上开.",
+  "効果を選んで右から開いて",
+  "Elige el efecto y abre desde la derecha.",
+  "Choisissez l'effet et ouvrez à droite.",
+  "Wählen Sie den Effekt und öffnen Sie nach oben rechts.",
+  "효과를 선택하고 오른쪽에서 열라."
+ ],
+ "Eflatun": [
+  "Lilac",
+  "淡紫色",
+  "ライラック",
+  "Lila",
+  "Lilas",
+  "Flieder",
+  "연보라"
+ ],
+ "Eject bulundu ancak aygıta erişilemedi.": [
+  "Eject was found but not accessed on the device.",
+  "发现了 Eject,但无法访问.",
+  "Ejectが発見されましたが デバイスにアクセスできませんでした",
+  "Eject fue encontrado, pero no se pudo acceder al dispositivo.",
+  "L'éject a été retrouvé mais il n'a pas été accessible sur le dispositif.",
+  "Eject wurde gefunden, aber nicht auf dem Gerät.",
+  "Eject은 발견됐지만 기기에서 접근할 수 없었습니다."
+ ],
+ "Eject dinleyicisi etkin": [
+  "Eject listener activated",
+  "启动了 Eject 听器",
+  "Eject 聴き器が有効",
+  "Eject se ha activado",
+  "Eject est activé",
+  "Eject-Listen aktiviert",
+  "Eject 청중을 활성화"
+ ],
+ "Eject için Giriş İzleme’yi aç": [
+  "Open the Access Monitor for Eject",
+  "打开Eject 的输入监测",
+  "Eject の入力監視を開く",
+  "Abre el seguimiento de entrada para Eject",
+  "Ouvrez le suivi d'entrée pour Eject",
+  "Öffnen Sie die Eject-Einträgschancen",
+  "Eject에 입력 추적을 열"
+ ],
+ "Eject olayını yakalamak için Erişilebilirlik gerekir. Normal yazı tuşları bu dinleyiciye girmez.": [
+  "It takes accessibility to capture the eject case, but normal type keys don't fit into this listener.",
+  "为了捕捉Eject,需要可访问性.",
+  "エジェクテスの事件を捕まえると アクセスが必要で 普通の文字が このオーディエンスに 入らない",
+  "Necesita accessibilidad para capturar el caso de Eject, pero los teclados normales no entran en este audidor.",
+  "Pour capturer l'éjection, il faut une connexion accessible.",
+  "Ein Eject-Fall erfordert Zugänglichkeit, normaler Schreibtasten sind nicht in diesen Hörer.",
+  "Eject 현상을 잡기 위해서는 접근성이 필요합니다. 일반적인 글꼴 버튼은 이 청중에 들어갈 수 없습니다."
+ ],
+ "Eject pasif dinleme modunda": [
+  "Eject is in passive listening mode",
+  "排放式在被动听模式下",
+  "Eject はパシブ聴きモードで",
+  "Eject en modo de escucha pasiva",
+  "Eject en mode écoutation passive",
+  "Eject im passiv-hörenden Modus",
+  "Eject은 비동기 청취 모드에서"
+ ],
+ "Eject sinyali alındı": [
+  "Eject signal received",
+  "收到了 Eject信号",
+  "Eject信号が受信されました",
+  "Se ha recibido el mensaje Eject",
+  "Le signal Eject a été reçu",
+  "Eject-Signal entnommen",
+  "Eject 신호가 수신되었습니다"
+ ],
+ "Eject tuşu Ada’yı gizlesin mi?": [
+  "Should the Eject key hide the Ada?",
+  "除键可以隐藏一个?",
+  "エイジェクタブが Ada 隠すか?",
+  "¿El teclado Eject debe ocultar a Ada?",
+  "Le bouton d'éjection doit-il cacher l'Ade ?",
+  "Soll der Eject-Taste die Ada verbergen?",
+  "Eject 버튼이 Ada 을 숨길 수 있을까요?"
+ ],
+ "Eject yalnızca Ada’yı gösterip gizlemek için kullanılabilir.": [
+  "Eject can only be used to show and hide Ada .",
+  "只有将 Ada 显示和隐藏,而 Eject 则可用于隐藏.",
+  "Ejectは Ada を表示して隠すためのみ使用できます.",
+  "Eject sólo puede ser utilizado para mostrar y ocultar Ada .",
+  "Eject ne peut être utilisé que pour afficher et cacher Ada .",
+  "Eject kann nur verwendet werden, um Ada zu zeigen und zu verbergen.",
+  "Eject은 Ada 을 표시하고 숨기기 위해만 사용된다."
+ ],
+ "Ekle": [
+  "Add",
+  "添加",
+  "追加",
+  "Añadir",
+  "Ajouter",
+  "Hinzufügen",
+  "추가"
+ ],
+ "Ekran": [
+  "Display",
+  "显示器",
+  "ディスプレイ",
+  "Pantalla",
+  "Écran",
+  "Bildschirm",
+  "디스플레이"
+ ],
+ "Ekran Kaydı": [
+  "Record screen",
+  "录屏",
+  "画面収録",
+  "Grabar",
+  "Enregistrer",
+  "Aufnahme",
+  "화면 기록"
+ ],
+ "Ekran Kaydı iznini Tercihler → Gizlilik’ten denetle": [
+  "Control the screen recording permissions from Privacy Preferences",
+  "屏幕录像权限 首选 → 隐私 查看",
+  "画面記録の権限を選択する → プライバシー管理",
+  "Control de las preferencias → Privacidad",
+  "Contrôler les préférences de l' enregistrement d' écran → Confidentialité",
+  "Schirmregistrierungsberechtigungen → Überprüfen Sie die Privatsphäre",
+  "스크린 레코드 권한 선택 → 개인 정보 보호"
+ ],
+ "Ekran görüntüsü": [
+  "Screenshot",
+  "截屏",
+  "スクショ",
+  "Captura",
+  "Capture",
+  "Bildschirmfoto",
+  "화면 캡처"
+ ],
+ "Ekran görüntüsü al": [
+  "Take a screenshot",
+  "截图",
+  "画面を撮る",
+  "Tome una pantalla",
+  "Prenez une capture d'écran",
+  "Bildschirmbild",
+  "화면 사진을 찍"
+ ],
+ "Ekran kaydı": [
+  "Record screen",
+  "录屏",
+  "画面収録",
+  "Grabar",
+  "Enregistrer",
+  "Aufnahme",
+  "화면 기록"
+ ],
+ "Ekran kaydı için Ada’yı yeniden aç": [
+  "Reopen the Ada for screen recording",
+  "重新打开截图的文件",
+  "画面記録のために Ada を再開する",
+  "Reabri el Ada para grabar la pantalla",
+  "Réouvrir le menu Ada pour enregistrer l'écran",
+  "Öffnen Sie die Ada erneut für die Bildschirmfassung",
+  "화면 녹화용 Ada 을 다시 열"
+ ],
+ "Ekran ve sistem sesi kaydı": [
+  "Screen & System Audio Recording",
+  "屏幕与系统录音",
+  "画面とシステムオーディオの収録",
+  "Grabación de pantalla y audio del sistema",
+  "Enregistrement de l’écran et de l’audio système",
+  "Bildschirm- und Systemaudioaufnahme",
+  "화면 및 시스템 오디오 녹음"
+ ],
+ "Eksik": [
+  "Missing",
+  "未授权",
+  "未許可",
+  "Sin permiso",
+  "Non accordé",
+  "Fehlt",
+  "미허용"
+ ],
+ "En az 1 dakika seç": [
+  "Choose at least 1 minute",
+  "选择至少1分钟",
+  "1分以上を選択する",
+  "Seleccione al menos un minuto",
+  "Sélectionnez au moins 1 minute",
+  "Wählen Sie mindestens 1 Minute aus",
+  "최소 1분 선택"
+ ],
+ "En fazla dört kısayol": [
+  "Maximum four shortcuts",
+  "最多有四个快捷径",
+  "最大4つの短路",
+  "Cuatro atajos más",
+  "Quatre raccourcis au maximum",
+  "Höchstens vier Abkürzungen",
+  "최대 4개의 단축"
+ ],
+ "Erişilebilirlik": [
+  "Accessibility",
+  "辅助功能",
+  "アクセシビリティ",
+  "Accesibilidad",
+  "Accessibilité",
+  "Bedienungshilfen",
+  "손쉬운 사용"
+ ],
+ "Erişilebilirlik ayarlarını aç": [
+  "Open the accessibility settings",
+  "打开可访问性设置",
+  "アクセス設定を開く",
+  "Descargar los ajustes de accesibilidad",
+  "Ouvrez les paramètres d' accès",
+  "Öffnen Sie die Zugänglichkeitseinstellungen",
+  "접근성 설정을 열"
+ ],
+ "Erişilebilirlik açık": [
+  "Access is open",
+  "开放可访问",
+  "アクセス可能性公開",
+  "Accesible abierto",
+  "L' accès est ouvert",
+  "Bereitstellung offen",
+  "접근 가능 여부는 열려 있습니다"
+ ],
+ "Erişilebilirlik izni gerekiyor": [
+  "Access is required",
+  "需要访问权限",
+  "アクセス許可が必要",
+  "Se requiere un permiso de acceso",
+  "Il faut une autorisation d'accès",
+  "Ein Zugriff auf die Daten ist erforderlich",
+  "접근 권한이 필요합니다"
+ ],
+ "Erişilebilirlik izni ver": [
+  "Give me access permissions",
+  "允许访问",
+  "アクセス許可を指定する",
+  "Permite el acceso",
+  "Donner une autorisation d'accès",
+  "Bereitstellung von Zugänglichkeit",
+  "접근 권한을 부여"
+ ],
+ "Esc · Kapat": [
+  "Esc · Shut down",
+  "关闭",
+  "Esc を閉じる",
+  "Esc · Apagar",
+  "Esc · Fermer",
+  "Esc · Schließen",
+  "Esc · 종료"
+ ],
+ "Eski kayıtlar silinir. Onay için tekrar tıkla.": [
+  "The old records will be deleted.",
+  "旧记录会被删除,再点击查看.",
+  "古い記録は消されます. 再クリックして承認します.",
+  "Los registros antiguos se borran.",
+  "Les anciens enregistrements sont supprimés.",
+  "Die alten Aufzeichnungen werden gelöscht.",
+  "이전 기록이 삭제됩니다. 다시 클릭하여 승인합니다."
+ ],
+ "Etkin": [
+  "Active",
+  "已启用",
+  "有効",
+  "Activo",
+  "Actif",
+  "Aktiv",
+  "활성"
+ ],
+ "Etkinleştir": [
+  "Enable",
+  "启用",
+  "有効にする",
+  "Activar",
+  "Activer",
+  "Aktivieren",
+  "활성화"
+ ],
+ "Eğlence modu": [
+  "Fun mode",
+  "趣味模式",
+  "お楽しみモード",
+  "Modo divertido",
+  "Mode ludique",
+  "Spaßmodus",
+  "재미 모드"
+ ],
+ "Eşleşen kayıt yok": [
+  "No matching record",
+  "没有相匹配的记录",
+  "一致する記録はありません",
+  "No hay registro que coincida",
+  "Aucune fiche de correspondance",
+  "Keine gleichzeitige Aufzeichnung",
+  "일치하는 기록이 없습니다"
+ ],
+ "Eşleşmiş kulaklıkların bağlantısı izlenir. Doğrudan sürümde pil bilgisi için cihaz özellikleri ve yerel Bluetooth raporu okunur.": [
+  "The connected headphones are monitored, and the device specifications and local Bluetooth report read for live version battery information.",
+  "直接读取电池信息,设备特性和本地蓝牙报告.",
+  "接続を監視し,直接バージョンでバッテリー情報を入手し,デバイスの仕様とローカルBluetoothレポートを読み取ります",
+  "Se puede ver la conexión de los auriculares compatibles, se puede leer el informe local Bluetooth y las características del dispositivo para obtener información sobre la batería en versión directa.",
+  "La connexion des écouteurs connectés est suivie, la version en direct lit les caractéristiques du périphérique et le rapport Bluetooth local pour l'information sur la batterie.",
+  "Die Verbindung der zugeschlossenen Kopfhörer wird verfolgt, die Geräte-Spezifikationen und den lokalen Bluetooth-Bericht für Batterieinformationen in Live-Version gelesen werden.",
+  "연결된 헤드폰의 연결을 추적하고, 배터리 정보를 실시간으로 확인하기 위해 장치 특성과 로컬 블루투스 보고서를 읽습니다."
+ ],
+ "Fiziksel Eject bağlı": [
+  "Eject connected",
+  "已连接推出键",
+  "取り出しキー接続済み",
+  "Expulsión conectada",
+  "Touche Éjection connectée",
+  "Auswurftaste verbunden",
+  "추출 키 연결됨"
+ ],
+ "Fiziksel Eject bulunamadı. Sistem olayları bekleniyor.": [
+  "No physical ejects, system events are expected.",
+  "物理的 体未能被发现,系统事件正在发生.",
+  "物理的エジェクテは見つかりませんでした.",
+  "No se ha encontrado el ejecto físico, y estamos esperando eventos del sistema.",
+  "L'Eject physique n'a pas été retrouvé, des événements du système sont attendus.",
+  "Das physische Eject wurde nicht gefunden.",
+  "물리적인 Eject은 발견되지 않았습니다. 시스템 사건들이 기다리고 있습니다."
+ ],
+ "Fiziksel Eject sinyali alındı": [
+  "Physical Eject signal received",
+  "接收了物理 Eject信号",
+  "物理 Eject の信号が受信されました",
+  "Se ha recibido el mensaje Eject físico",
+  "Le signal physique Eject a été reçu",
+  "Das Signal von Physical Eject wurde eingeholt",
+  "물리 Eject 신호가 수신되었습니다"
+ ],
+ "Fiziksel Eject tuşu dinlensin mi?": [
+  "Do you want to hear the physical Eject key?",
+  "物理 Eject 键是可以听吗?",
+  "物理的エジェクテの鍵を鳴らして?",
+  "¿Se debe escuchar el teclado Eject físico?",
+  "Je veux que tu écoutes le bouton Eject physique ?",
+  "Soll ich den physischen Eject-Taste hören?",
+  "물리 Eject 버튼을 누르면 되겠나?"
+ ],
+ "Fiziksel Eject tuşunu algılar. Yazdıklarını kaydetmez.": [
+  "It senses the physical Eject key, it doesn't record what you write.",
+  "物理的Eject键会感觉到,不会记录输入.",
+  "物理的なエジェクテントは 鍵を押すので 書き込みを記録しません",
+  "El ejecto físico detecta el teclado y no registra lo que escribe.",
+  "Il détecte le bouton Eject physique, il n'enregistre pas ce qu'il écrit.",
+  "Die physische Eject-Taste wird nicht gespeichert.",
+  "물리적인 Eject는 입력된 것을 기록하지 않습니다."
+ ],
+ "Fiziksel dinleyici etkin": [
+  "Physical listener activated",
+  "物理听器启动",
+  "物理聴き器が有効",
+  "Escucha física activa",
+  "Écoute physique activée",
+  "Ein physischer Hörer aktiviert",
+  "물리적 청취가 활성화"
+ ],
+ "Fiziksel tuş": [
+  "The physical key",
+  "物理键",
+  "物理鍵",
+  "Talla física",
+  "Tape physique",
+  "Physische Taste",
+  "물리적 버튼"
+ ],
+ "Fırtına": [
+  "The storm",
+  "风暴",
+  "嵐",
+  "La tormenta",
+  "La tempête",
+  "Der Sturm",
+  "폭풍"
+ ],
+ "Fıstık yeşili": [
+  "Peanut green",
+  "子绿色",
+  "ピーナッツ緑",
+  "El verde de las nueces",
+  "Le noix vert",
+  "Nussgrün",
+  "땅콩 녹색"
+ ],
+ "Genel": [
+  "General",
+  "通用",
+  "一般",
+  "General",
+  "Général",
+  "Allgemein",
+  "일반"
+ ],
+ "Geri": [
+  "Back",
+  "返回",
+  "戻る",
+  "Atrás",
+  "Retour",
+  "Zurück",
+  "뒤로"
+ ],
+ "Geçişlerde ekrana sabitle": [
+  "Fix the screen in transitions",
+  "在转移中固定在屏幕上",
+  "画面に固定する",
+  "Fija en pantalla en los pasos",
+  "Fixer à l'écran en transition",
+  "Befestigen Sie die Schaltfläche auf dem Bildschirm",
+  "이동 중 화면에 고정"
+ ],
+ "Geçmiş bellekte kalır ve çıkışta silinir.": [
+  "The past stays in the memory and is erased at the output.",
+  "过去会留在记忆中,然后在输出时被删除.",
+  "過去は記憶に残り 出口で消されます",
+  "El pasado se queda en la memoria y se elimina a la salida.",
+  "Le passé reste dans la mémoire et est effacé à l'extérieur.",
+  "Die Vergangenheit bleibt im Speicher und wird bei der Ausgabe gelöscht.",
+  "과거는 메모리에 남아 있고 출력에서 삭제됩니다."
+ ],
+ "Giriş": [
+  "The entry",
+  "输入",
+  "入力",
+  "Ingreso",
+  "Entrée",
+  "Eingang",
+  "입력"
+ ],
+ "Giriş Öğeleri’nde onayla": [
+  "Confirm in the input items",
+  "在输入项中确认",
+  "入力項で確認する",
+  "Confirmar en los elementos de entrada",
+  "Confirmer dans les éléments d'entrée",
+  "Gestätigen Sie in den Eintragungs-Elemente",
+  "입력 항목에서 확인"
+ ],
+ "Giriş öğesi değiştirilemedi. Ada’yı Uygulamalar klasöründen açmayı dene.": [
+  "The input cannot be changed. Try opening Ada from the Applications folder.",
+  "输入无法更改.",
+  "入力要素を変更できませんでした. アプリケーションのフォルダから Ada を開くことができます.",
+  "No se puede cambiar el elemento de entrada. Trata de abrir Ada en la carpeta de aplicaciones.",
+  "L'entrée n'a pas pu être modifiée. Essayez d'ouvrir Ada dans le dossier Applications.",
+  "Das Eintragselement konnte nicht geändert werden. Versuchen Sie, die Adware aus dem Applikations-Ordner zu öffnen.",
+  "입력 항목이 변경되지 않았습니다. 응용 프로그램 폴더에서 Ada 을 열으려 합니다."
+ ],
+ "Giriş öğesi değiştirilemedi. Kullanıcılar ve Gruplar ayarlarını kontrol et.": [
+  "The input cannot be changed.",
+  "输入无法更改.",
+  "入力変更できませんでした. ユーザーとグループ設定を確認してください.",
+  "No se puede cambiar el elemento de entrada.",
+  "L'entrée n'a pas pu être modifiée.",
+  "Das Eintragselement ist nicht geändert.",
+  "로그인 변경이 불가능해 사용자 및 그룹 설정을 확인하세요"
+ ],
+ "Giriş İzleme": [
+  "Input Monitoring",
+  "输入监控",
+  "入力監視",
+  "Monitorización de entrada",
+  "Surveillance de l’entrée",
+  "Eingabeüberwachung",
+  "입력 모니터링"
+ ],
+ "Giriş İzleme bu kopyaya açık değil.": [
+  "Access tracking is not open to this copy.",
+  "进入监测不适用于此副本.",
+  "検閲はこのコピーに開かれていません",
+  "El seguimiento de entrada no está abierto a esta copia.",
+  "La surveillance d'entrée n'est pas ouverte à cette copie.",
+  "Die Eintrittsüberwachung ist nicht für diese Kopie offen.",
+  "이 복사본은 출입 추적에 열리지 않습니다."
+ ],
+ "Giriş İzleme · Yalnızca fiziksel Eject sinyali. Erişilebilirlik · Pencereleri taşıma, eğlence modunda Dock ve masaüstü simgelerinin konumu ile tam ekran durumu, Eject ve sistem medya tuşları. Ekran Kaydı · Alan seçerek görüntü alma ve yerel OCR.": [
+  "Access Viewing · Physical Eject signal only. Accessibility · Windows portability, Dock and desktop icon location in entertainment mode with full screen status, Eject and system media buttons. Screen recording · Area selection to image and local OCR.",
+  "进入监视 · 仅实体Eject信号.可访问性 · 移动窗户,娱乐模式中的Dock和桌面标志的位置,全屏状态,Eject和系统媒体键.",
+  "入力監視 · 物理的な Eject信号のみ. アクセス可能性 · 窓移動,娯楽モードで Dock とデスクトップアイコンの位置とフルスクリーン状態,Eject とシステムメディアボタンを含む.",
+  "Entrada de control · Sólo señal Eject física. Accesividad · Portar ventanas, ubicación de los iconos de Dock y escritorio en modo entretenimiento, estado de pantalla completa con el estado de la pantalla, botones Eject y sistema de medios.",
+  "Accès à la fenêtre · Mode d'accès à l'écran complet avec le mode de transport des fenêtres, position du Dock et des icônes de bureau en mode divertissement, état de l'écran Eject et les touches multimédias système.",
+  "Eintrittsüberwachung · nur physisches Eject-Signal. Zugänglichkeit · Fensterbewegung, Dock und Desktop-Imagens in Entertainment-Modus mit Vollbildschirmstatus, Eject- und Systemmediastöten. Bildschirmregister · Bereichswahl und lokale OCR.",
+  "입력 시청 · 물리적 Eject 신호만. 접근성 · 창 이동, 엔터테인먼트 모드에서 Dock 및 데스크톱 아이콘의 위치와 함께 전체 화면 상태, Eject 및 시스템 미디어 버튼. 스크린 기록 · 영역을 선택하여 이미지를 가져오며 로컬 OCR"
+ ],
+ "GitHub yayınına erişilemedi veya kurucu açılamadı. Mevcut sürüm korunuyor.": [
+  "GitHub release is not accessible or the installer is unlocked.",
+  "无法访问GitHub版本或打开创始人.",
+  "GitHubの公開やインストーラーが開かれていない. 現在のバージョンは保存されている.",
+  "No se puede acceder a la publicación de GitHub o abrir el instalador.",
+  "La version GitHub n'a pas été trouvée ou l'installateur ne peut être ouvert.",
+  "GitHub-Version ist nicht verfügbar oder der Installer ist nicht eröffnet.",
+  "GitHub에 접속할 수 없거나 설치가 열 수 없습니다. 현재 버전은 보호되어 있습니다."
+ ],
+ "GitHub’a son sürüm için bir istek gönderilir. GitHub IP adresini görür. Pano, not ve cihaz bilgilerin eklenmez. İndirme ayrıca onaylanır.": [
+  "A request is sent to GitHub for the latest version. GitHub sees the IP address. No dashboard, notes and device information are added. The download is also confirmed.",
+  "发送一个最新版本的请求给 GitHub. GitHub 会看到IP地址. 不添加屏幕,笔记本和设备信息. 下载也得到了确认.",
+  "GitHubに最後のバージョンのリクエストが送信されます. GitHubはIPアドレスを見ます. パネル,メモやデバイス情報は追加されません. ダウンロードも確認されます.",
+  "Se envía una solicitud a GitHub para la última versión. GitHub ve la dirección IP. No se añade el panel, notas y información del dispositivo.",
+  "Une demande est envoyée à GitHub pour la dernière version. GitHub voit l'adresse IP. Aucune panneau, note ou information de périphérique n'est ajoutée. Le téléchargement est également confirmé.",
+  "GitHub wird eine Anfrage für die letzte Version gesendet. GitHub sieht die IP-Adresse. Es werden keine Schaltfläche, Notizen und Gerätinformationen hinzugefügt. Der Download wird auch bestätigt.",
+  "GitHub에 최신 버전의 요청이 제공됩니다. GitHub는 IP 주소를 볼 수 있습니다. Pano, 메모 및 장치 정보가 추가되지 않습니다. 다운로드도 승인됩니다."
+ ],
+ "GitHub’dan doğrulanmış kurucu indirilecek. Kurucu açılınca Ada kapanacak. Kurulumu son adımda sen başlatırsın.": [
+  "A verified installer will be downloaded from GitHub. Ada quits when it opens. You choose when to install.",
+  "将从 GitHub 下载已验证的安装程序。打开后 Ada 会退出，由你决定是否安装。",
+  "GitHub から検証済みのインストーラをダウンロードします。開くと Ada が終了します。インストールは手動で開始します。",
+  "Se descargará el instalador verificado desde GitHub. Ada se cerrará al abrirlo. Tú decides cuándo instalar.",
+  "L’installateur vérifié sera téléchargé depuis GitHub. Ada se fermera à son ouverture. Vous lancez l’installation.",
+  "Der geprüfte Installer wird von GitHub geladen. Beim Öffnen wird Ada beendet. Du startest die Installation selbst.",
+  "GitHub에서 검증된 설치 프로그램을 다운로드합니다. 열면 Ada가 종료되며 설치는 직접 시작합니다."
+ ],
+ "Gizle": [
+  "Hide",
+  "隐藏",
+  "隠す",
+  "Ocultar",
+  "Masquer",
+  "Ausblenden",
+  "가리기"
+ ],
+ "Gizle / göster": [
+  "Hide / show",
+  "隐藏/显示",
+  "隠す /表示する",
+  "Escondir / mostrar",
+  "Afficher ou cacher",
+  "Verbergen / zeigen",
+  "숨기거나 표시"
+ ],
+ "Gizli": [
+  "Hidden",
+  "隐藏",
+  "隠された",
+  "Se oculta",
+  "En cachette",
+  "Verborgt",
+  "숨겨진"
+ ],
+ "Gizlilik": [
+  "Privacy",
+  "隐私",
+  "プライバシー",
+  "Privacidad",
+  "Confidentialité",
+  "Datenschutz",
+  "개인정보 보호"
+ ],
+ "Gizliyken ince ışık çizgisi bırak": [
+  "Leave a thin light line when hidden",
+  "隐藏时放一个细光线",
+  "隠されたときに細い光線を離す",
+  "Deja una línea de luz fina cuando está oculta",
+  "Laissez une ligne fine de lumière pendant qu'elle est cachée",
+  "Verlassen Sie eine dünne Lichtlinie, wenn sie verborgen ist",
+  "은폐 상태에서 얇은 빛선을 남겨두"
+ ],
+ "Gri": [
+  "Grey",
+  "灰色",
+  "灰色",
+  "Griero",
+  "Le gris",
+  "Grau",
+  "회색"
+ ],
+ "Gök gürültülü": [
+  "The thunder",
+  "雷声",
+  "雷鳴",
+  "El trueno",
+  "Le tonnerre",
+  "Dürre",
+  "천둥이"
+ ],
+ "Gök mavisi": [
+  "Blue sky",
+  "蓝色的天空",
+  "天空の青",
+  "Azul de cielo",
+  "Le bleu du ciel",
+  "Blau",
+  "하늘 푸른색"
+ ],
+ "Görsel": [
+  "Image",
+  "图片",
+  "画像",
+  "Imagen",
+  "Image",
+  "Bild",
+  "이미지"
+ ],
+ "Görsel aç": [
+  "Open the window",
+  "视觉开放",
+  "視覚化",
+  "Descargar el visualización",
+  "Vue de fond",
+  "Sichtbarkeit",
+  "시각적으로 열"
+ ],
+ "Görsel kopyalandı": [
+  "Visual copy is made",
+  "视觉复制",
+  "視覚的なコピー",
+  "Se copió visual",
+  "Une copie visuelle",
+  "Visuelle Kopie",
+  "시각적 복사"
+ ],
+ "Görüntü açılamadı": [
+  "The image could not be opened",
+  "无法打开图像",
+  "画像を開けられなかった",
+  "No se puede abrir la imagen",
+  "L'image n' a pas été ouverte",
+  "Bild nicht öffnen",
+  "이미지가 열리지 못"
+ ],
+ "Görünüm": [
+  "Appearance",
+  "外观",
+  "外観",
+  "Apariencia",
+  "Apparence",
+  "Erscheinungsbild",
+  "모양"
+ ],
+ "Görünüm, kısayollar, konum ve gizlilik": [
+  "Appearance, shortcuts, position and privacy",
+  "外观、快捷键、位置和隐私",
+  "外観、ショートカット、位置、プライバシー",
+  "Apariencia, atajos, posición y privacidad",
+  "Apparence, raccourcis, position et confidentialité",
+  "Erscheinungsbild, Kurzbefehle, Position und Datenschutz",
+  "모양, 단축키, 위치 및 개인정보 보호"
+ ],
+ "Görünür": [
+  "Visible",
+  "可见",
+  "表示中",
+  "Visible",
+  "Visible",
+  "Sichtbar",
+  "표시됨"
+ ],
+ "Gül": [
+  "Rose",
+  "玫瑰",
+  "ローズ",
+  "Rosa",
+  "Rose",
+  "Rose",
+  "장미"
+ ],
+ "Gümüş": [
+  "Silver",
+  "银子",
+  "銀",
+  "El dinero",
+  "L'argent",
+  "Silber",
+  "은"
+ ],
+ "Güncel hava": [
+  "Current weather",
+  "现在的天气",
+  "現在の気象",
+  "El tiempo actual",
+  "La météo actuelle",
+  "Aktuelle Wetter",
+  "현재 날씨"
+ ],
+ "Güncel veri yok. Bir şehir ya da hazır efekt seç.": [
+  "No up-to-date data, so choose a city or ready effect.",
+  "没有最新数据,选择一个城市或现场效果.",
+  "都市や現役エフェクトを選んでください",
+  "No hay datos actuales, elige una ciudad o un efecto listo.",
+  "Pas de données actuelles, choisissez une ville ou un effet prêt.",
+  "Keine aktuellen Daten, wählen Sie eine Stadt oder einen fertiggestellten Effekt.",
+  "현재 자료가 없습니다. 도시나 준비된 효과를 선택하세요."
+ ],
+ "Güncelleme doğrulanamadı": [
+  "Could not confirm the update",
+  "更新未能验证",
+  "更新が確認できませんでした",
+  "No se ha podido verificar la actualización",
+  "Pas de confirmation de mise à jour",
+  "Aktualisierung nicht bestätigt",
+  "업데이트 확인되지 않았습니다"
+ ],
+ "Güncelleme tamamlanamadı": [
+  "The update was not completed",
+  "更新未能完成",
+  "更新が完了できませんでした",
+  "No se completó la actualización",
+  "Pas de mise à jour complète",
+  "Das Update ist nicht abgeschlossen",
+  "업데이트 완료되지 않았습니다"
+ ],
+ "Güncellemeler denetleniyor…": [
+  "We're checking the updates...",
+  "更新正在进行检查.",
+  "更新が確認されています...",
+  "Las actualizaciones están siendo revisadas...",
+  "Les mises à jour sont vérifiées...",
+  "Die Aktualisierungen werden überprüft.",
+  "업데이트를 확인하고 있습니다."
+ ],
+ "Güncellemeler · Menüden onay verdiğinde GitHub son sürümü bildirir. İndirme ayrıca onaylanır. GitHub IP adresini görür.": [
+  "Updates · When you confirm from the menu, GitHub will report the latest version. Download is also confirmed. GitHub sees your IP address.",
+  "当你通过菜单确认时, GitHub会通知最新版本. 下载也会被批准.",
+  "更新情報 · GitHubは,メニューから確認すると最新バージョンを報告します.ダウンロードも承認されます. GitHubはIPアドレスを見る.",
+  "Actualizaciones · Cuando se confirma desde el menú, GitHub notifica la última versión. También se confirma la descarga.",
+  "Mise à jour · Lorsque vous approuvez le menu, GitHub indique la dernière version. Le téléchargement est également confirmé. GitHub voit l'adresse IP.",
+  "Aktualisierungen · Wenn Sie von der Menü-Bestätigung ausgehen, gibt GitHub die letzte Version bekannt. Der Download wird ebenfalls bestätigt. GitHub sieht Ihre IP-Adresse.",
+  "업데이트 · GitHub은 메뉴에서 확인을 하면 최신 버전의 정보를 알려줍니다. 다운로드도 확인됩니다. GitHub는 IP 주소를 볼 수 있습니다."
+ ],
+ "Güncellemeleri denetle…": [
+  "Check for updates…",
+  "检查更新…",
+  "アップデートを確認…",
+  "Buscar actualizaciones…",
+  "Rechercher des mises à jour…",
+  "Nach Updates suchen…",
+  "업데이트 확인…"
+ ],
+ "Güneş": [
+  "The sun",
+  "太阳",
+  "太陽",
+  "El sol",
+  "Le soleil",
+  "Die Sonne",
+  "태양"
+ ],
+ "Güneşli": [
+  "Sunny",
+  "太阳能",
+  "太陽光",
+  "Sol con energía",
+  "Solitaire",
+  "Sonnenlicht",
+  "태양열"
+ ],
+ "HEX büyüteci": [
+  "HEX enlarger",
+  "扩展器",
+  "HEX拡張子",
+  "El amplificador HEX",
+  "L'amplificateur HEX",
+  "HEX-Vergrößerer",
+  "HEX 증폭기"
+ ],
+ "HEX büyüteci · Seçim sırasında tek ekran karesi": [
+  "HEX magnifier · Single screen square during selection",
+  "选择时的单个屏幕方块",
+  "HEX拡張子 · 選択時にスクリーン面積",
+  "HEX amplificador · Cuadrado de pantalla en la selección",
+  "HEX amplificateur · Un seul carré d'écran lors de la sélection",
+  "HEX-Vergrößerer · Einziges Bildschirmquadrat beim Auswählen",
+  "HEX 증폭 · 선택 중 단일 화면 제곱"
+ ],
+ "Hafif": [
+  "Light",
+  "弱",
+  "弱",
+  "Leve",
+  "Faible",
+  "Leicht",
+  "약함"
+ ],
+ "Hap": [
+  "Pill",
+  "胶囊",
+  "カプセル",
+  "Cápsula",
+  "Pilule",
+  "Kapsel",
+  "캡슐"
+ ],
+ "Hava": [
+  "Weather",
+  "天气",
+  "天気",
+  "Tiempo",
+  "Météo",
+  "Wetter",
+  "날씨"
+ ],
+ "Hava durumu": [
+  "Weather",
+  "天气",
+  "天気",
+  "Tiempo",
+  "Météo",
+  "Wetter",
+  "날씨"
+ ],
+ "Hava durumu kapalı": [
+  "Weather is off",
+  "气候关闭",
+  "天気は閉鎖",
+  "El tiempo está cerrado",
+  "La météo est fermée",
+  "Das Wetter ist abgeschaltet.",
+  "날씨가 닫혀"
+ ],
+ "Hava durumunu kapat ·": [
+  "Turn off the weather",
+  "关闭天气状态",
+  "気候をオフにする",
+  "Desactivar el tiempo",
+  "Fermez le temps",
+  "Schalten Sie die Wetterlage aus",
+  "기상 상태를 종료"
+ ],
+ "Hava kartı": [
+  "Weather card",
+  "气象卡",
+  "気候カード",
+  "Mapa del tiempo",
+  "Carte météo",
+  "Die Wetterkarte",
+  "날씨 카드"
+ ],
+ "Hava ve karakterler": [
+  "Weather and characters",
+  "气候和字符",
+  "天気とキャラクター",
+  "El clima y los personajes",
+  "La météo et les personnages",
+  "Wetter und Charaktere",
+  "날씨와 캐릭터"
+ ],
+ "Havuz dolu": [
+  "The pool is full.",
+  "池子充满",
+  "プールが満員",
+  "La piscina está llena",
+  "La piscine est pleine",
+  "Der Pool ist voll.",
+  "수영장이 가득"
+ ],
+ "Henüz sinyal yok": [
+  "No signals yet",
+  "没有信号",
+  "まだ信号がない",
+  "No hay señal todavía",
+  "Pas encore de signal",
+  "Noch kein Signal",
+  "아직 신호가 없습니다"
+ ],
+ "Hizalama": [
+  "Alignment",
+  "调整",
+  "調整",
+  "Alineación",
+  "L' alignement",
+  "Richten Sie",
+  "정렬"
+ ],
+ "Hızlı işlemler": [
+  "Quick actions",
+  "快速操作",
+  "クイック操作",
+  "Acciones rápidas",
+  "Actions rapides",
+  "Schnellaktionen",
+  "빠른 작업"
+ ],
+ "Hızlı işlemlere en fazla dört kısayol ekle": [
+  "Add up to four shortcuts to the quick operations",
+  "增加最多四个快速操作的捷径",
+  "速行に最大4つのショートカットを追加",
+  "Añadir un máximo de cuatro atajos a las operaciones rápidas",
+  "Ajouter au plus quatre raccourcis aux opérations rapides",
+  "Höchstens vier Schnittstellen für schnelle Abläufe",
+  "빠른 동작에 최대 4개의 단축키를 추가"
+ ],
+ "Kabul et ve devam et": [
+  "Accept and go on",
+  "接受并继续",
+  "受け入れ,そして続け",
+  "Acepta y sigue adelante",
+  "Accepte et continue",
+  "Gehen Sie weiter",
+  "받아들이고 계속하라"
+ ],
+ "Kabul etmek isteğe bağlı izinleri açmaz.": [
+  "Acceptance does not open up voluntary leave.",
+  "接受并不能让人获得自愿许可.",
+  "受け入れは 任意の許可を開示しない",
+  "El aceptar no abre permisos voluntarios.",
+  "L'acceptation ne donne pas de permis volontaires.",
+  "Ein Annahme eröffnet keine freiwilligen Genehmigungen.",
+  "인정은 자발적인 허가를 제공하지 않습니다."
+ ],
+ "Kahverengi": [
+  "Brown",
+  "棕色",
+  "茶色",
+  "Es marrón",
+  "Le brun",
+  "Braun",
+  "갈색"
+ ],
+ "Kaldır": [
+  "Remove",
+  "移除",
+  "削除",
+  "Quitar",
+  "Retirer",
+  "Entfernen",
+  "제거"
+ ],
+ "Kamera": [
+  "The camera",
+  "摄像头",
+  "カメラ",
+  "La cámara",
+  "La caméra",
+  "Kamera",
+  "카메라"
+ ],
+ "Kamera bekleniyor…": [
+  "The camera is expected...",
+  "预计摄像头...",
+  "カメラが待っています",
+  "La cámara está esperando...",
+  "La caméra est attendue...",
+  "Die Kamera wird erwartet...",
+  "카메라가 기다리고 있습니다."
+ ],
+ "Kamera izni gerekli": [
+  "Camera permission is required",
+  "需要摄像机许可",
+  "カメラ許可が必要",
+  "Se requiere permiso de cámara",
+  "Permis de caméra requis",
+  "Kamera-Erlaubnis erforderlich",
+  "카메라 허가 필요"
+ ],
+ "Kamera kullanılamıyor": [
+  "Camera not working",
+  "无法使用相机",
+  "カメラが起動できていない",
+  "No se puede usar la cámara",
+  "L'appareil photo est désactivé",
+  "Kamera nicht aktiviert",
+  "카메라가 작동하지 않습니다"
+ ],
+ "Kamera · Ayna açıkken canlı görüntü. Takvim · Önümüzdeki 24 saatteki toplantı bağlantıları. AirDrop ve bağlantılar yalnızca sen başlatınca açılır.": [
+  "Camera · Live view when the mirror is open. Calendar · Meeting links for the next 24 hours. AirDrop and connections will only be opened when you start.",
+  "镜子开放时,视频直播. 日程 ·接下来的24小时会议连接.",
+  "カメラ · 鏡が開いている時の映像. 日程 · 次の24時間間の会議のリンク. AirDropと接続はあなたが起動するとのみ開きます.",
+  "La cámara · Visión en vivo mientras el espejo está abierto. Calendario · Enlaces de reunión durante las próximas 24 horas. AirDrop y los enlaces solo se abren cuando usted lo inicia.",
+  "La caméra · L'écran en direct. Calendrier · Connexions de réunion dans les 24 prochaines heures. AirDrop et connexions ne s'ouvrent que lorsque vous le démarrez.",
+  "Kamera · Live-Image beim Mirror. Kalender · Meeting-Verbindungen in den nächsten 24 Stunden. AirDrop und Verbindungen werden nur dann eröffnet, wenn Sie sie starten.",
+  "카메라 · 거울을 켜고 있는 생중계. 일정은 · 다음 24시간 동안 회의 연결. AirDrop 및 연결은 당신이 시작하면만 열립니다."
+ ],
+ "Kapalı": [
+  "Off",
+  "关闭",
+  "オフ",
+  "Desactivado",
+  "Désactivé",
+  "Aus",
+  "끔"
+ ],
+ "Kapat": [
+  "Close",
+  "关闭",
+  "閉じる",
+  "Cerrar",
+  "Fermer",
+  "Schließen",
+  "닫기"
+ ],
+ "Kar": [
+  "Snow",
+  "雪",
+  "雪",
+  "Nieve",
+  "Neige",
+  "Schnee",
+  "눈"
+ ],
+ "Karakter boyutu": [
+  "Character size",
+  "字符的尺寸",
+  "キャラクターサイズ",
+  "Tamaño de caracteres",
+  "Taille de caractères",
+  "Charaktergröße",
+  "문자 크기는"
+ ],
+ "Karakter ve kar küreme": [
+  "Character and snowball",
+  "字符和雪球",
+  "キャラクターと雪球",
+  "Caracteres y esfera de nieve",
+  "Caractéristiques et sphère neige",
+  "Charakter und Schneekurve",
+  "캐릭터와 눈구름"
+ ],
+ "Karakteri göster": [
+  "Show the character",
+  "显示字符",
+  "キャラクター表示",
+  "Muestre el carácter",
+  "Afficher le caractère",
+  "Zeichen zeigen",
+  "문자를 표시"
+ ],
+ "Karakteri sürükle. Kar yağarken Control tuşuna basarak imlece kartopu fırlat. Canlı eşitleme için Güncel hava’yı seç.": [
+  "Drag the character, press Control when it's snowing and throw the potato on the button.",
+  "拖动字符,在雪的时候按控制键下 ,然后打 .",
+  "キャラクターをドラッグして 雪の降り時に Controlボタンを押して カートプを押し直す",
+  "Arraste el carácter, pulse la botella Control en la nieve y seleccione el tiempo actual para hacer una ecuación.",
+  "Tirez le caractère, appuyez sur la touche Control pendant la neige et lancez la pomme de terre.",
+  "Ziehen Sie den Charakter, drücken Sie die Kartoffel mit dem Control-Taste im Schnee und wählen Sie das aktuelle Wetter für Live-Equivalenz.",
+  "문자를 끌고 눈가울 때 Control 버튼을 누르면 기 시작해 실시간으로 평행하기 위해"
+ ],
+ "Kardan adamı ve etkileşimleri sıfırla": [
+  "Snowman and his interactions",
+  "雪人和他们的互动",
+  "雪男と相互作用をゼロにします",
+  "El hombre de la nieve y sus interacciones",
+  "Neige homme et les interactions à zéro",
+  "Schnee-Mann und seine Interaktionen",
+  "스노프맨과 상호작용을 제로"
+ ],
+ "Kare yazılamadı": [
+  "Could not write square",
+  "字段未能输入",
+  "スクエア書き込みが失敗",
+  "No se puede escribir en cuadrados",
+  "Pas de couverture",
+  "Nicht in Quadrat geschrieben",
+  "크기가 입력되지 않았습니다"
+ ],
+ "Karlı": [
+  "Snowed",
+  "雪",
+  "雪の",
+  "El hielo",
+  "Il y a de la neige",
+  "Schnee",
+  "눈"
+ ],
+ "Kategori bulunamadı": [
+  "Category not found",
+  "找不到类别",
+  "カテゴリーが見つかりませんでした",
+  "No se ha encontrado la categoría",
+  "Pas de catégorie",
+  "Kategorie nicht gefunden",
+  "카테고리가 찾을 수 없습니다"
+ ],
+ "Katman beklemede": [
+  "The layer is waiting",
+  "层在等待",
+  "層が待っています",
+  "La capa está esperando",
+  "La couche attend",
+  "Die Schicht wartet",
+  "계층이 기다리고 있습니다"
+ ],
+ "Katman doğrulanamadı (E3)": [
+  "The layer was not verified (E3)",
+  "无法验证的层 (E3)",
+  "層確認できませんでした (E3)",
+  "No se ha verificado la capa (E3)",
+  "L' étage n' a pas été vérifié (E3)",
+  "Das Ebenen nicht bestätigt (E3)",
+  "계층 확인이 불가능 (E3)"
+ ],
+ "Katman oluşturulamadı (E2)": [
+  "Could not create layer (E2)",
+  "无法创建层 (E2)",
+  "層作成できませんでした (E2)",
+  "No se puede crear la capa (E2)",
+  "Impossible de créer la couche (E2)",
+  "Lagen nicht erstellt (E2)",
+  "계층을 만들 수 없습니다 (E2)"
+ ],
+ "Kaydedildi": [
+  "Saved",
+  "已被记录",
+  "記録された",
+  "Se ha registrado",
+  "enregistré",
+  "Es ist gespeichert",
+  "기록되었습니다"
+ ],
+ "Kaydedilecek pencere yok.": [
+  "There's no window to record.",
+  "没有一个记录的窗口.",
+  "記録する窓はない",
+  "No hay ventana para registrar.",
+  "Il n'y a pas de fenêtre à enregistrer.",
+  "Es gibt kein Registrierungsfenster.",
+  "기록할 창이 없어"
+ ],
+ "Kaydı başlat": [
+  "Start recording",
+  "开始录制",
+  "収録を開始",
+  "Iniciar grabación",
+  "Lancer l’enregistrement",
+  "Aufnahme starten",
+  "기록 시작"
+ ],
+ "Kayıt kaydedilemedi.": [
+  "The recording failed.",
+  "录音无法记录.",
+  "記録ができなかった",
+  "No se puede grabar.",
+  "L'enregistrement n'a pas été enregistré.",
+  "Die Aufnahme ist nicht möglich.",
+  "녹음도 되지 않았습니다."
+ ],
+ "Kayıt yazılamadı": [
+  "Could not write the record",
+  "记录未能输入",
+  "記録が書き込まれませんでした",
+  "No se puede escribir el registro",
+  "L' enregistrement n' a pas été écrit",
+  "Die Aufzeichnung nicht eingeschrieben",
+  "기록이 작성되지 않았습니다"
+ ],
+ "Kenar ışığı": [
+  "Edge light",
+  "边缘灯",
+  "端光",
+  "Luz del borde",
+  "L'éclairage de bord",
+  "Randlicht",
+  "가장자리 빛"
+ ],
+ "Kendi oluşturduğun .sh, .applescript veya .scpt dosyasını seç.": [
+  "Select the.sh,.applescript or.scpt file you created.",
+  "选择您自己创建的.sh,.applescript或.scpt文件.",
+  "作成した.sh,.applescript,または.scptを選択してください.",
+  "Seleccione el archivo.sh,.applescript o.scpt que usted mismo haya creado.",
+  "Choisissez le fichier.sh,.applescript ou.scpt que vous avez créé.",
+  "Wählen Sie die.sh,.applescript oder.scpt-Datei aus, die Sie selbst erstellt haben.",
+  "직접 만든.sh,.applescript 또는.scpt 파일을 선택하세요."
+ ],
+ "Kilidi aç": [
+  "Open the lock",
+  "打开锁",
+  "鍵を開く",
+  "Desbloquear",
+  "Ouvrez le verrou",
+  "Schloss öffnen",
+  "잠금을 열"
+ ],
+ "Kilitli": [
+  "Locked",
+  "锁定",
+  "鍵を閉じた",
+  "Con llave",
+  "Fermé",
+  "Verriegelt",
+  "잠금"
+ ],
+ "Klasörü hazırla": [
+  "Prepare the folder",
+  "编制文件",
+  "フォルダを準備する",
+  "Preparar el carpeta",
+  "Préparez le dossier",
+  "Bereiten Sie das Ordner vor",
+  "폴더를 준비"
+ ],
+ "Klavye kısayolları": [
+  "Keyboard shortcuts",
+  "键盘缩写",
+  "キーボードのショートカット",
+  "Acortajes de teclado",
+  "Les raccourcis de clavier",
+  "Schlüsselfertigkeiten",
+  "키보드 단축"
+ ],
+ "Kodlar": [
+  "The codes",
+  "代码",
+  "コード",
+  "Códigos",
+  "Les codes",
+  "Die Codes",
+  "코드"
+ ],
+ "Komut dosyası ekle…": [
+  "Add the command file...",
+  "加入命令文件.",
+  "コマンドファイルを追加する...",
+  "Añadir el archivo de comandos...",
+  "Ajoutez le fichier de commande...",
+  "Fügen Sie die Befehlsdatei...",
+  "명령 파일을 추가합니다."
+ ],
+ "Komut hata döndürdü.": [
+  "Command has made a mistake.",
+  "命令转换了错误.",
+  "司令官は誤った.",
+  "El comando ha cometido un error.",
+  "Le commandement a fait une erreur.",
+  "Der Kommando hat einen Fehler gemacht.",
+  "명령은 오류를 일으켰습니다."
+ ],
+ "Komut çalıştırılsın mı?": [
+  "Run the command?",
+  "命令执行吗?",
+  "命令を動かすか?",
+  "¿Activa el comando?",
+  "Vous voulez un commandement ?",
+  "Wird das Kommando ausgeführt?",
+  "명령이 실행되길?"
+ ],
+ "Kontrol için izin ver": [
+  "Allow for control",
+  "允许查看",
+  "チェックを許可する",
+  "Permitir el control",
+  "Permettre le contrôle",
+  "Berechtigen Sie die Kontrolle",
+  "확인을 허용"
+ ],
+ "Konum": [
+  "Position",
+  "位置",
+  "位置",
+  "Posición",
+  "Position",
+  "Position",
+  "위치"
+ ],
+ "Kopyala": [
+  "Copy",
+  "复制",
+  "コピー",
+  "Copiar",
+  "Copier",
+  "Kopieren",
+  "복사"
+ ],
+ "Kopyalanamadı": [
+  "Could not be copied",
+  "无法复制",
+  "コピーできませんでした",
+  "No se puede copiar",
+  "Pas de copie",
+  "Nicht kopiert",
+  "복사할 수 없습니다"
+ ],
+ "Kopyalandı": [
+  "Copyed",
+  "复制",
+  "複製された",
+  "Se copió",
+  "Copié",
+  "Kopieert",
+  "복사"
+ ],
+ "Koyu": [
+  "It’s dark.",
+  "黑暗",
+  "暗黒",
+  "Es oscuro",
+  "Le noir",
+  "Schwarz",
+  "어두운"
+ ],
+ "Koyu gri": [
+  "It’s dark gray.",
+  "黑色灰色",
+  "暗い灰色",
+  "Gris oscuro",
+  "Grain foncé",
+  "Dunkler Grau",
+  "어두운 회색"
+ ],
+ "Kulaklık": [
+  "Headphones",
+  "耳机",
+  "ヘッドフォン",
+  "Auriculares",
+  "Écouteurs",
+  "Kopfhörer",
+  "헤드폰"
+ ],
+ "Kulaklık bağlantısı ve pil seviyeleri için eşleşmiş cihazlar okunur. Gizlilik bölümünden kapatabilirsin.": [
+  "The earrings and battery levels are read, so you can turn them off in the privacy section.",
+  "耳机连接和电池水平的设备可以读取.",
+  "耳元接続とバッテリーレベルを 読み取れる",
+  "Se le pueden leer los dispositivos para el conexión de las auriculares y los niveles de baterías.",
+  "Les appareils pour les connexions et les niveaux de batterie sont lus.",
+  "Die Anschlüsse und die Batterien können sich aus dem Datenschutzbereich ablesen.",
+  "이더리움 연결과 배터리 레벨에 대한 부합 장치들을 읽을 수 있습니다."
+ ],
+ "Kulaklık bağlantısını ve pil düzeyini takip eder.": [
+  "It tracks the earphone connection and battery level.",
+  "监测耳机连接和电池水平.",
+  "耳の接続と電池レベルを監視します",
+  "Sigue el nivel de la batería y el conexión del auricular.",
+  "Il suit la connexion de l'oreille et le niveau de la batterie.",
+  "Das ist die Kopplung und das Batterieniveau.",
+  "이리 연결과 배터리 수준을 추적합니다."
+ ],
+ "Kulaklık bağlı değil": [
+  "No headphones connected",
+  "未连接耳机",
+  "ヘッドフォン未接続",
+  "Sin auriculares",
+  "Aucun écouteur connecté",
+  "Keine Kopfhörer verbunden",
+  "헤드폰 연결 안 됨"
+ ],
+ "Kulaklığını bağla ve Ada’ya Bluetooth erişimi ver.": [
+  "Connect your earpiece and give Ada ya Bluetooth access.",
+  "连接耳机,并将蓝牙连接到Ada .",
+  "耳機を接続して Ada yaにBluetoothのアクセスを提供します",
+  "Enlace el auricular y conecta Bluetooth a Ada ya.",
+  "Connectez votre écouteur et connectez Ada ya au Bluetooth.",
+  "Schließen Sie Ihr Gehör an und geben Sie Ada ya Bluetooth-Zugang.",
+  "귀속을 연결하고 Bluetooth에 접속하도록 합니다."
+ ],
+ "Kulaklığını bağla. Bağlıysa macOS Gizlilik ve Güvenlik → Bluetooth iznini kontrol et.": [
+  "Connect your earphones. Check if macOS Privacy and Security → Bluetooth is connected.",
+  "连接耳机.如果是连接的,请检查 macOS隐私和安全 →蓝牙权限.",
+  "耳機を接続します. macOSのプライバシーとセキュリティ → Bluetooth アクセスを確認してください.",
+  "Enlace el auricular. Si está en macOS, verifique su permiso de privacidad y seguridad → Bluetooth.",
+  "Connectez votre écouteur. Si macOS Privacy and Security est connecté, vérifiez vos autorisations Bluetooth.",
+  "Schließen Sie das Ohrgerät an. Wenn macOS Privacy and Security → Bluetooth-Zulassung angeschlossen ist, überprüfen Sie.",
+  "귀걸이를 연결하고 macOS 개인 정보 보호 → 블루투스 권한을 확인하세요."
+ ],
+ "Kurulum sözleşmesini oku": [
+  "Read the installation agreement",
+  "阅读安装协议",
+  "設定契約を読み取る",
+  "Lea el contrato de instalación",
+  "Lire le contrat d'installation",
+  "Lesen Sie den Einbauvertrag",
+  "설치 계약서를 읽어"
+ ],
+ "Kutu": [
+  "Case",
+  "充电盒",
+  "ケース",
+  "Estuche",
+  "Boîtier",
+  "Case",
+  "케이스"
+ ],
+ "Köşe": [
+  "The corner",
+  "角落",
+  "角",
+  "Esquina",
+  "Le coin",
+  "Ecke",
+  "각"
+ ],
+ "Küçült": [
+  "Shortened",
+  "缩小",
+  "縮小",
+  "Reducido",
+  "Réduit",
+  "Verkleinert",
+  "축소"
+ ],
+ "Küçült · Esc": [
+  "Reduced · Esc",
+  "缩小的 · Esc",
+  "縮小した · Esc",
+  "Reducido · Esc",
+  "Rétrécissement du code",
+  "Verkleinert · Esc",
+  "축소된 · Esc"
+ ],
+ "Kırağı": [
+  "Frost",
+  "霜",
+  "霜",
+  "Escarcha",
+  "Givre",
+  "Reif",
+  "서리"
+ ],
+ "Kırmızı": [
+  "Red",
+  "红色",
+  "赤色",
+  "Rojo",
+  "Le rouge",
+  "Rot",
+  "빨간색"
+ ],
+ "Kısa arayüz sesleri": [
+  "Interface sounds",
+  "界面音效",
+  "操作音",
+  "Sonidos de interfaz",
+  "Sons d’interface",
+  "Bedientöne",
+  "인터페이스 사운드"
+ ],
+ "Kısayol": [
+  "A shortcut",
+  "快捷方式",
+  "短路",
+  "Acortación",
+  "Résumé",
+  "Kurzweg",
+  "단축"
+ ],
+ "Kısayol bulunamadı. Kısayollar uygulamasında oluşturup yenile.": [
+  "No shortcuts, so create and update them in the shortcuts app.",
+  "没有找到简略,请在简略应用程序中创建并更新.",
+  "略式が見つかりませんでした 略式アプリで作成して更新します",
+  "No se encuentra el abreviado. Crea y actualiza en la aplicación de abreviados.",
+  "Pas de raccourci, créez-le et mettez-le à jour dans l'application.",
+  "Eine Abkürzung ist nicht vorhanden. Erstellen und aktualisieren Sie sie in der Abkürzungs-App.",
+  "단축은 찾을 수 없습니다. 단축 응용 프로그램에서 생성하고 업데이트하십시오."
+ ],
+ "Kısayol çalıştırılsın mı?": [
+  "Can you get a shortcut?",
+  "快捷方式可以吗?",
+  "短路を動かすか?",
+  "¿Se puede hacer un corto?",
+  "On peut faire fonctionner un raccourci ?",
+  "Soll ich die Abkürzung starten?",
+  "단축이 필요해?"
+ ],
+ "Kısayollar": [
+  "Shortcuts",
+  "快捷键",
+  "ショートカット",
+  "Atajos",
+  "Raccourcis",
+  "Kurzbefehle",
+  "단축키"
+ ],
+ "Kısayollar doğrudan dağıtım sürümünde kullanılabilir.": [
+  "Abbreviations can be used in the direct distribution version.",
+  "简称可以在直接发行版本中使用.",
+  "簡略字は直接配信版で使用できます",
+  "Los abreviaturas se pueden utilizar en la versión de distribución directa.",
+  "Les abréviations peuvent être utilisées dans la version de distribution directe.",
+  "Kurzschriften können in der Direct-Distributed Version verwendet werden.",
+  "단어가 직접 배포판에서 사용할 수 있습니다."
+ ],
+ "Kısıtlı": [
+  "Restricted",
+  "受限",
+  "制限あり",
+  "Restringido",
+  "Restreint",
+  "Eingeschränkt",
+  "제한됨"
+ ],
+ "Lavanta": [
+  "Lavender",
+  "薰衣草",
+  "ラベンダー",
+  "Lavanda",
+  "Lavande",
+  "Lavendel",
+  "라벤더"
+ ],
+ "Londra": [
+  "London",
+  "伦敦",
+  "ロンドン",
+  "Londres",
+  "Londres",
+  "London",
+  "런던"
+ ],
+ "Manyetik hareket": [
+  "Magnetic movement",
+  "磁动作",
+  "磁気運動",
+  "Movimiento magnético",
+  "Mouvement magnétique",
+  "Magnetische Bewegung",
+  "자기 운동"
+ ],
+ "Masaüstü": [
+  "Desktop",
+  "桌面",
+  "デスクトップ",
+  "Escritorio",
+  "Bureau",
+  "Schreibtisch",
+  "데스크탑"
+ ],
+ "Masaüstünden ayrılma doğrulanamadı (E4)": [
+  "Not verified to leave the desktop (E4)",
+  "无法确认离开桌面 (E4)",
+  "テーブルからの離れる確証が無かった (E4)",
+  "No se ha podido confirmar la salida del escritorio (E4)",
+  "Pas de confirmation de déconnexion (E4)",
+  "Verzicht auf den Desktop nicht bestätigt (E4)",
+  "데스크톱에서 탈퇴 확인되지 않았습니다 (E4)"
+ ],
+ "Masaüstünü düzenle": [
+  "Edit the desktop",
+  "编辑桌面",
+  "テーブルを編集する",
+  "Modificar el escritorio",
+  "Modifier le bureau",
+  "Bearbeiten Sie Ihren Schreibtisch",
+  "데스크톱을 편집"
+ ],
+ "Mavi": [
+  "Blue",
+  "蓝色",
+  "青い",
+  "Azul",
+  "Le bleu",
+  "Blau",
+  "파란색"
+ ],
+ "Medya": [
+  "Media",
+  "媒体",
+  "メディア",
+  "Multimedia",
+  "Médias",
+  "Medien",
+  "미디어"
+ ],
+ "Medya durumunu yenile": [
+  "Updating the media status",
+  "更新媒体状态",
+  "メディア状態を更新する",
+  "Actualizar el estado de los medios",
+  "Récupérer l'état des médias",
+  "Aktualisieren Sie den Medienstatus",
+  "미디어 상태를 변경"
+ ],
+ "Medya kontrolünü açar. macOS açık oynatıcı ve tarayıcılar için ayrı ayrı onay isteyebilir.": [
+  "It opens the media controller. macOS can ask for separate validation for open play and browsers.",
+  "启动媒体控制, macOS可能会要求单独的开放播放器和浏览器验证.",
+  "MacOSはオープンソースプレーヤーとブラウザの 確認を別々に要求できます",
+  "Puede activar el control de medios. macOS puede solicitar una aprobación separada para los jugadores abiertos y los navegadores.",
+  "Il ouvre le contrôle des médias. macOS peut demander une confirmation séparée pour les joueurs et navigateurs en mode libre.",
+  "Es schaltet die Medienkontrolle ein. MacOS kann für offene Spieler und Browser separate Genehmigungen verlangen.",
+  "매체 컨트롤을 열고 macOS는 오픈 플레이와 브라우저에 대한 별도의 확인을 요청할 수 있습니다."
+ ],
+ "Menü yüzeyi": [
+  "The menu surface",
+  "菜单表面",
+  "メニューの表面",
+  "Superficie del menú",
+  "Surfaces de menu",
+  "Die Menüoberfläche",
+  "메뉴 표면"
+ ],
+ "Menü çubuğundan tekrar gösterebilirsin.": [
+  "You can show it again from the menu bar.",
+  "你可以从菜单里重新显示.",
+  "メニューバーから再表示できます",
+  "Puedes volver a mostrarlo desde la barra de menú.",
+  "Vous pouvez le répéter à partir de la barre de menu.",
+  "Sie können es wiederholen, aus dem Menü.",
+  "메뉴 바에서 다시 표시할 수 있습니다."
+ ],
+ "Menüler": [
+  "The menus",
+  "菜单",
+  "メニュー",
+  "Menús",
+  "Les menus",
+  "Menüs",
+  "메뉴"
+ ],
+ "Metin": [
+  "Text",
+  "文本",
+  "テキスト",
+  "Texto",
+  "Texte",
+  "Text",
+  "텍스트"
+ ],
+ "Metin kopyalandı": [
+  "The text has been copied",
+  "复制文本",
+  "テキストがコピーされました",
+  "Se copió el texto",
+  "Le texte a été copié",
+  "Text kopiert",
+  "텍스트를 복사"
+ ],
+ "Metin okunuyor…": [
+  "The text is being read...",
+  "文字正在读...",
+  "テキストが読まれている...",
+  "El texto está siendo leído...",
+  "Le texte est lu...",
+  "Der Text wird gelesen...",
+  "문장이 읽혀지고..."
+ ],
+ "Metin yakala": [
+  "Capture text",
+  "提取文字",
+  "文字を抽出",
+  "Extraer texto",
+  "Extraire le texte",
+  "Text erfassen",
+  "텍스트 추출"
+ ],
+ "Metin yakalama, ekran görüntüsü, renk büyüteci ve isteğe bağlı video kaydı.": [
+  "Text capture, screenshot, color enhancer and optional video recording.",
+  "文字捕获,屏幕图像,颜色放大器和可选视频录音.",
+  "文字キャプチャ スクリーン画像 カラー拡張子 ビデオ録音",
+  "Captura de texto, pantalla, amplificador de color y grabación de vídeo opcional.",
+  "Capture de texte, capture d'écran, amplificateur couleur et enregistrement vidéo optionnel.",
+  "Text-Aufnahme, Bildschirmbild, Farbvergrößerung und optionales Video.",
+  "텍스트 캡처, 화면 촬영, 컬러 증폭기 및 선택적인 비디오 녹화"
+ ],
+ "Metni al": [
+  "Get the text",
+  "取文本",
+  "テキストを入力",
+  "Obtenga el texto",
+  "Prenez le texte",
+  "Schreiben Sie den Text",
+  "텍스트를 가져오"
+ ],
+ "Metni kopyala": [
+  "Copy the text",
+  "复制文本",
+  "テキストをコピーする",
+  "Copia el texto",
+  "Copiez le texte",
+  "Kopieren Sie den Text",
+  "텍스트를 복사"
+ ],
+ "Mikrofon": [
+  "Microphone",
+  "麦克风",
+  "マイクロフォン",
+  "Micrófono",
+  "Microphone",
+  "Mikrofon",
+  "마이크"
+ ],
+ "Mikrofon erişimi kapalı.": [
+  "The microphone access is off.",
+  "电话接入已关闭.",
+  "マイクが切れている.",
+  "El acceso al micrófono está apagado.",
+  "Le micro est coupé.",
+  "Der Mikrofon ist abgeschaltet.",
+  "마이크 접속이 차단됐습니다."
+ ],
+ "Mikrofonu seçtiğinde sesin yerel ekran kaydına eklenir.": [
+  "Selecting the microphone adds your voice to the local screen recording.",
+  "选用麦克风后，声音将加入本地录屏。",
+  "マイクを選ぶと、端末に保存する画面収録に音声が追加されます。",
+  "Si eliges el micrófono, tu voz se añade a la grabación local.",
+  "Si vous sélectionnez le micro, votre voix est ajoutée à l’enregistrement local.",
+  "Bei ausgewähltem Mikrofon wird deine Stimme lokal mit aufgezeichnet.",
+  "마이크를 선택하면 로컬 화면 기록에 음성이 추가됩니다."
+ ],
+ "Mola zamanı": [
+  "It’s time to rest.",
+  "休息时间",
+  "休憩時間",
+  "Es hora de la pausa",
+  "Il est temps de faire une pause",
+  "Zeit für die Pause",
+  "휴식시간"
+ ],
+ "Mor": [
+  "Purple",
+  "紫色",
+  "紫色",
+  "El morado",
+  "Le pourpre",
+  "Flachssig",
+  "보라색"
+ ],
+ "Müzik": [
+  "Music",
+  "音乐",
+  "音楽",
+  "La música",
+  "La musique",
+  "Musik",
+  "음악"
+ ],
+ "Nane": [
+  "Mint",
+  "薄荷绿",
+  "ミント",
+  "Menta",
+  "Menthe",
+  "Minze",
+  "민트"
+ ],
+ "OCR, alan görüntüsü ve isteğe bağlı video kaydı. Ada’ya izin ver. ChatGPT için çıkan istek ayrıdır.": [
+  "OCR, field image and optional video recording.",
+  "允许进行. ChatGPT 的请求是不同的.",
+  "OCR,フィールド画像,任意のビデオ記録 選択してください. ChatGPTへの要求は別です.",
+  "OCR, imagen de campo y grabación de vídeo opcional. Permita la Ada . La solicitud para ChatGPT es diferente.",
+  "OCR, image de champ et vidéo en option.",
+  "OCR, Feldbild und optional Videoaufnahme.",
+  "OCR, 필드 이미지 및 선택적 비디오 녹음."
+ ],
+ "Odak": [
+  "Focus",
+  "专注",
+  "集中",
+  "Enfoque",
+  "Concentration",
+  "Fokus",
+  "집중"
+ ],
+ "Odak tamamlandı": [
+  "The focus is complete",
+  "集中完成",
+  "集中完了",
+  "El enfoque está completo",
+  "Le centre est terminé",
+  "Konzentrieren Sie sich",
+  "집중이 완료"
+ ],
+ "Okuma": [
+  "Read it",
+  "阅读",
+  "読み取れ",
+  "Leer",
+  "Pour lire",
+  "Lesen",
+  "읽기"
+ ],
+ "Okunabilir metin yok": [
+  "No readable text",
+  "没有可读的文本",
+  "読めるテキストはありません",
+  "No hay texto legible",
+  "Pas de texte lisible",
+  "Keine Lesetext",
+  "읽을 수 있는 텍스트가 없습니다"
+ ],
+ "Okunabilir takvim yok": [
+  "No readable calendar",
+  "没有可读日历",
+  "読みやすいカレンダーはない",
+  "No hay calendario legible",
+  "Pas de calendrier lisible",
+  "Keine Lesbarkeit",
+  "읽을 수 있는 달력 없습니다"
+ ],
+ "Open-Meteo · Seçilen şehir için 30 dakikada bir güncellenir. Kapalı seçimi bağlantıyı durdurur.": [
+  "Open-Meteo · Updates every 30 minutes for the selected city.",
+  "开放-Meteo · 在选择的城市中,每30分钟更新一次.",
+  "Open-Meteo · 選択した都市では30分ごとに更新されます. 閉じるオプションは接続を停止します.",
+  "Open-Meteo · Se actualiza cada 30 minutos para la ciudad seleccionada. La opción cerrada detiene la conexión.",
+  "Open-Meteo · La ville sélectionnée est mise à jour toutes les 30 minutes.",
+  "Open-Meteo · Für die ausgewählte Stadt wird das Update in 30 Minuten angezeigt.",
+  "Open-Meteo · 선택된 도시에서는 30분마다 업데이트됩니다. 닫힌 옵션은 연결을 중지합니다."
+ ],
+ "Orta": [
+  "Center",
+  "中",
+  "中央",
+  "Centro",
+  "Centre",
+  "Mitte",
+  "가운데"
+ ],
+ "Orta ⅓": [
+  "Center ⅓",
+  "中 ⅓",
+  "中央 ⅓",
+  "Centro ⅓",
+  "Centre ⅓",
+  "Mitte ⅓",
+  "가운데 ⅓"
+ ],
+ "Otomasyon izni ver": [
+  "Give me the auto license.",
+  "允许自动化",
+  "自動化許可を",
+  "Permite la automatización",
+  "Donnez-moi une autorisation d'automatisation",
+  "Automatisieren",
+  "자동화 허가"
+ ],
+ "Otomasyon iznini kontrol et": [
+  "Check the auto permission",
+  "检查自动化权限",
+  "自動化許可を確認",
+  "Verifique el permiso de automatización",
+  "Vérifiez les autorisations d'automatisation",
+  "Überprüfen Sie die Automatisierungsberechtigung",
+  "자동화 권한을 확인"
+ ],
+ "Otomasyon tercihi": [
+  "Automated preference",
+  "选择自动化",
+  "自動化選択",
+  "Preferencia de automatización",
+  "Le choix de l' automatisation",
+  "Die Option für Automatisierung",
+  "자동화 선택"
+ ],
+ "Otomasyon · Üzerine gelince medya bilgisi ve kontrolü": [
+  "Automation · Media information and control",
+  "自动化 · 媒体信息和控制",
+  "自動化 ・ メディア情報と制御",
+  "Automatización · Información y control de medios",
+  "Automatisation · Informations et contrôle des médias",
+  "Automatisierung · Medieninformationen und -kontrolle",
+  "자동화 · 미디어 정보 및 제어"
+ ],
+ "Otomasyonlar": [
+  "Automations",
+  "自动化",
+  "オートメーション",
+  "Automatizaciones",
+  "Automatisations",
+  "Automationen",
+  "자동화"
+ ],
+ "Otomatik": [
+  "Automatic",
+  "自动",
+  "自動",
+  "Automático",
+  "Automatique",
+  "Automatisch",
+  "자동"
+ ],
+ "Otomatik kar küreme": [
+  "Automated snow globe",
+  "自动降雪球",
+  "自動雪球",
+  "Esfera de nieve automática",
+  "Une boule de neige automatique",
+  "Automatische Schneekurve",
+  "자동 눈구름"
+ ],
+ "Oturum": [
+  "The session",
+  "会议",
+  "座席",
+  "Sesión",
+  "La séance",
+  "Das Sitzungsthema",
+  "세션"
+ ],
+ "Oturum açıldığında Ada’yı başlat": [
+  "Open Ada at login",
+  "登录时打开 Ada",
+  "ログイン時に Ada を開く",
+  "Abrir Ada al iniciar sesión",
+  "Ouvrir Ada à la connexion",
+  "Ada bei Anmeldung öffnen",
+  "로그인 시 Ada 열기"
+ ],
+ "Oturum açıldığında başlat": [
+  "Open at login",
+  "登录时打开",
+  "ログイン時に開く",
+  "Abrir al iniciar sesión",
+  "Ouvrir à la connexion",
+  "Bei Anmeldung öffnen",
+  "로그인 시 열기"
+ ],
+ "Oturum açıldığında başlat · Onayla…": [
+  "Start when the session is opened · With permission...",
+  "启动会议时 · 通过...",
+  "セッションが開いたとき起動する · 承認で...",
+  "Inicie cuando se abre la sesión · Con el...",
+  "Démarrer une session avec l'autorisation...",
+  "Starten Sie mit der Einleitung des Sitzungs · Genehmigung...",
+  "회의를 열면 시작하세요 · 승인..."
+ ],
+ "Oynat": [
+  "Playing",
+  "播放",
+  "演奏する",
+  "Reproduce",
+  "Jouer",
+  "Wiedergabe",
+  "재생"
+ ],
+ "Oynatmaya hazır": [
+  "Ready to play",
+  "准备好玩",
+  "プレイする準備ができ",
+  "Está listo para jugar",
+  "Prêt à jouer",
+  "Bereit zum Spielen",
+  "재생 준비"
+ ],
+ "Oynatıcı değiştir": [
+  "Change the player",
+  "改变播放器",
+  "プレーヤーを変更",
+  "Cambiar el reproductor",
+  "Modifier le lecteur",
+  "Wiederholer wechseln",
+  "플레이어 변경"
+ ],
+ "Oynatıcıya erişilemedi": [
+  "Player not accessible",
+  "无法访问播放器",
+  "プレイヤーにアクセスできませんでした",
+  "No se puede acceder al reproductor",
+  "Pas d'accès au lecteur",
+  "Der Player wurde nicht erreichbar",
+  "플레이어에 액세스 할 수 없습니다"
+ ],
+ "Oynatıcıya geç": [
+  "Go to the player",
+  "转到播放器",
+  "プレイヤーに移動",
+  "Pasar al reproductor",
+  "Passer à la console",
+  "Umschalten",
+  "플레이어로 이동"
+ ],
+ "Oynatılıyor": [
+  "Playing",
+  "播放",
+  "プレイされる",
+  "Se está reproduciendo",
+  "Joué",
+  "Es wird gespielt",
+  "재생 중"
+ ],
+ "PDF belgesi": [
+  "PDF document",
+  "文件的 PDF",
+  "PDF文書",
+  "Documento PDF",
+  "Document PDF",
+  "PDF-Dokument",
+  "PDF 문서"
+ ],
+ "Paneli kapat": [
+  "Close the panel",
+  "关闭面板",
+  "パネルを閉じる",
+  "Cierre el panel",
+  "Fermer le panneau",
+  "Schließen der Paneel",
+  "패널을 닫기"
+ ],
+ "Paneli kapat (Esc)": [
+  "Close the panel (Esc)",
+  "关闭窗口 (Esc)",
+  "パネルを閉じる (Esc)",
+  "Cierre el panel (Esc)",
+  "Fermer le panneau (Esc)",
+  "Schließen des Paneels (Esc)",
+  "패널을 닫 (Esc)"
+ ],
+ "Pano": [
+  "Clipboard",
+  "剪贴板",
+  "クリップボード",
+  "Portapapeles",
+  "Presse-papiers",
+  "Zwischenablage",
+  "클립보드"
+ ],
+ "Pano aktif": [
+  "Clipboard",
+  "剪贴板",
+  "クリップボード",
+  "Portapapeles",
+  "Presse-papiers",
+  "Zwischenablage",
+  "클립보드"
+ ],
+ "Pano açıkken ⌘1–9 ile kopyala. Esc ile menüyü kapat.": [
+  "Copy with 1 9 when the panel is open.",
+  "按 1 9复制,然后用 Esc 关闭菜单.",
+  "画面が開いている時, 1 9でコピーします.",
+  "Copie con 1 9 cuando el panel esté abierto.",
+  "Copiez avec 1 9 quand le panneau est ouvert.",
+  "Kopie mit 1 9 beim Schalter.",
+  "1 9로 복사해서"
+ ],
+ "Pano boş": [
+  "Clipboard empty",
+  "剪贴板为空",
+  "クリップボードは空です",
+  "Portapapeles vacío",
+  "Presse-papiers vide",
+  "Zwischenablage leer",
+  "클립보드 비어 있음"
+ ],
+ "Pano erişimini macOS ayarlarından kontrol et": [
+  "Check the panel access from macOS settings",
+  "从 macOS 设置中检查窗口访问",
+  "macOS設定からパネルアクセスを確認",
+  "Verifique el acceso al panel desde los ajustes de macOS",
+  "Vérifiez l'accès au panneau à partir des paramètres macOS",
+  "Überprüfen Sie die Paneeraufnahme von MacOS-Einstellungen",
+  "macOS 설정에서 패널 액세스 권한을 확인"
+ ],
+ "Pano etkinleştirilsin mi?": [
+  "Should I turn on the panel?",
+  "需要启动显示板吗?",
+  "パネルを有効にするか?",
+  "¿Activar el panel?",
+  "Le panneau doit- il être activé ?",
+  "Soll das Schild aktiviert werden?",
+  "패널을 활성화해야 할까요?"
+ ],
+ "Pano geçmişi": [
+  "Clipboard history",
+  "剪贴板历史",
+  "クリップボード履歴",
+  "Historial del portapapeles",
+  "Historique du presse-papiers",
+  "Zwischenablageverlauf",
+  "클립보드 기록"
+ ],
+ "Pano geçmişi ve sabitler": [
+  "History and pins",
+  "历史与置顶",
+  "履歴とピン留め",
+  "Historial y fijados",
+  "Historique et épingles",
+  "Verlauf und Pins",
+  "기록 및 고정 항목"
+ ],
+ "Pano geçmişinde görsel yok": [
+  "No visual in the panel history",
+  "屏幕历史图表没有视觉",
+  "パネルの履歴に表示されない",
+  "No hay visualización en el historial del panel",
+  "Pas de visualisation dans le historique du panneau",
+  "Keine Bildschirmvergangenheit",
+  "패널의 역사에서 시각적 것이 없습니다"
+ ],
+ "Pano geçmişine eklendi": [
+  "Added to the dashboard history",
+  "加入到窗口历史记录中",
+  "パネルの履歴に追加",
+  "Se ha añadido al historial del panel",
+  "Ajout dans le répertoire du panneau",
+  "Hinzugefügt in die Paneel-Historie",
+  "패널의 역사에 추가"
+ ],
+ "Pano kapalı": [
+  "The panel is closed",
+  "屏幕板关闭",
+  "パネルが閉じた",
+  "El panel está cerrado",
+  "Panneau fermé",
+  "Schaltfläche geschlossen",
+  "패널 종료"
+ ],
+ "Pano kapasitesi": [
+  "Clipboard capacity",
+  "剪贴板容量",
+  "履歴の件数",
+  "Capacidad",
+  "Capacité",
+  "Kapazität",
+  "클립보드 용량"
+ ],
+ "Pano takibini aç": [
+  "Open the panel attachment",
+  "打开板插件",
+  "パネルをクリックする",
+  "Desbloquear el panel",
+  "Ouvrez le panneau",
+  "Öffnen Sie die Schildschirmverbindung",
+  "패널 부착을 열"
+ ],
+ "Pano takibini kapat": [
+  "Close the panel attachment",
+  "关闭板插件",
+  "ボードフォローを閉じる",
+  "Desactivar el panel",
+  "Fermer le panneau",
+  "Schalten Sie die Kennzeichen ein",
+  "패널 부착을 닫기"
+ ],
+ "Pano · Bellek": [
+  "In memory",
+  "仅内存",
+  "メモリのみ",
+  "En memoria",
+  "En mémoire",
+  "Im Speicher",
+  "메모리"
+ ],
+ "Pano · Pano’yu etkinleştirdiğinde son kopyaları tutar. Anahtar Zinciri · Yerel şifreleme anahtarını korur. Renk seçici · Sistem damlalığı seçilen rengi iletir. HEX büyüteci tek kareyi seçim bitene kadar bellekte tutar.": [
+  "When you activate the Pane, it keeps the last copies. Keychain protects the Local Encryption key. Color selector sends the selected color. The HEX magnifier keeps the single square in memory until the selection is complete.",
+  "板在启动时会保存最后的拷贝.键链·本地加密钥.颜色选项器 ·系统滴传输所选择的颜色.HEX扩展器将单个平方存储到选项结束之前.",
+  "パネルを有効にしたとき,最後のコピーが保持されます.キーチェンジ · ローカル暗号化キーを保存します. カラー選択機 · システムドロップは選択した色を送信します. HEX拡張子は,1つのスクエアをメモリに保存します.",
+  "El panel guarda las últimas copias cuando se activa el panel. La cadena de claves · Guarde la clave de cifrado local. Selector de colores · Descripción del sistema transmite el color seleccionado.",
+  "Le panneau conserve les dernières copies lorsque vous activerez le panneau. Chaîne de clés · Maintient la clé de chiffrement local. Sélecteur de couleur · Driple système transmet la couleur sélectionnée. L'amplificateur HEX conserve une seule carré en mémoire jusqu'à l'expiration du choix.",
+  "Wenn Sie das Pane · Pane aktivieren, hält es die letzten Kopien. Schlüsselkette · Lokalverschlüsselungsschlüssel. Farbschalter · Systemdroppe übermittelt den gewählten Farbschluss. Der HEX-Vergrößerer hält das einzelne Quadrat im Speicher bis zur Auswahl.",
+  "Pano·Pan 을 활성화하면 마지막 복사본을 유지합니다. 키 체인 · 로컬 암호 키를 보호합니다. 색상 선택자 · 시스템 드롭은 선택한 색상을 전송합니다. HEX 증폭기는 하나의 광장을 선택이 끝날 때까지 메모리에 보관합니다."
+ ],
+ "Pano · Şifreli": [
+  "Encrypted",
+  "已加密",
+  "暗号化",
+  "Cifrado",
+  "Chiffré",
+  "Verschlüsselt",
+  "암호화됨"
+ ],
+ "Panoda ara": [
+  "Search clipboard",
+  "搜索剪贴板",
+  "履歴を検索",
+  "Buscar en portapapeles",
+  "Rechercher",
+  "Durchsuchen",
+  "클립보드 검색"
+ ],
+ "Panoyu aç / kapat": [
+  "Open / close the dashboard",
+  "打开/关闭窗口",
+  "パネルを開く / 閉じる",
+  "Desbloquear / cerrar el panel",
+  "Ouvrez / fermez le panneau",
+  "Öffnen / Schließen",
+  "패널을 열 / 닫기"
+ ],
+ "Parçalı bulut": [
+  "The fragmented cloud",
+  "零碎云",
+  "部分的な雲",
+  "Nube de fragmentos",
+  "Nuage partiel",
+  "Stückhafte Cloud",
+  "부분 클라우드"
+ ],
+ "Parçalı bulutlu": [
+  "Partly clouded",
+  "部分云",
+  "部分的なクラウド",
+  "En la nube",
+  "Particulièrement nuageux",
+  "Teil- und Cloud",
+  "부분적으로 클라우드"
+ ],
+ "Pasif dinleme etkin": [
+  "Passive listening is enabled",
+  "关闭听力启用",
+  "消極式聴き込み",
+  "Escucha pasiva activada",
+  "Écoute passive activée",
+  "Passiv-Listen aktiviert",
+  "비동기 청취가 활성화"
+ ],
+ "Paylaş ve sakla": [
+  "Share and save",
+  "分享和保存",
+  "共有して保存する",
+  "Compartir y guardar",
+  "Partager et stocker",
+  "Teilen und speichern",
+  "공유하고 저장"
+ ],
+ "Paylaşım tamamlanamadı": [
+  "Sharing failed",
+  "无法完成共享",
+  "共有が完了できませんでした",
+  "No se ha completado el intercambio",
+  "Pas de partage",
+  "Der Teil nicht abgeschlossen",
+  "공유 완료되지 않았습니다"
+ ],
+ "Pembe": [
+  "Pink",
+  "色",
+  "ピンク",
+  "Rojo",
+  "Le rose",
+  "Rot",
+  "노란색"
+ ],
+ "Pencere": [
+  "The window",
+  "窗户",
+  "窓",
+  "Ventana",
+  "La fenêtre",
+  "Fenster",
+  "창"
+ ],
+ "Pencere bu bölgeye sığmıyor.": [
+  "Window does not fit. Check its minimum size.",
+  "窗口无法放入此区域。请检查最小尺寸。",
+  "ウインドウが収まりません。最小サイズを確認してください。",
+  "La ventana no cabe. Comprueba el tamaño mínimo.",
+  "La fenêtre ne tient pas. Vérifiez sa taille minimale.",
+  "Fenster passt nicht. Mindestgröße prüfen.",
+  "윈도우가 맞지 않습니다. 최소 크기를 확인하세요."
+ ],
+ "Pencere bulunamadı.": [
+  "The window was not found.",
+  "没有找到窗户.",
+  "窓が見つかりませんでした.",
+  "No se ha encontrado la ventana.",
+  "La fenêtre n'a pas été trouvée.",
+  "Das Fenster wurde nicht gefunden.",
+  "창문을 찾을 수 없었습니다."
+ ],
+ "Pencere erişimi açık.": [
+  "The window access is open.",
+  "窗口开放.",
+  "窓が開いている.",
+  "El acceso a la ventana está abierto.",
+  "La fenêtre est ouverte.",
+  "Der Fensterzugriff ist offen.",
+  "창문 열립니다."
+ ],
+ "Pencere içeriği her zaman korunur.": [
+  "The contents of the window are always preserved.",
+  "窗口的内容始终保持.",
+  "窓の内容は常に守られています",
+  "El contenido de la ventana siempre se conserva.",
+  "Le contenu de la fenêtre est toujours conservé.",
+  "Die Fensterinhalte werden immer bewahrt.",
+  "창문 내용은 항상 보호됩니다."
+ ],
+ "Pencere kapandı.": [
+  "The window's closed.",
+  "窗户关闭了.",
+  "窓が閉ざされた.",
+  "La ventana está cerrada.",
+  "La fenêtre est fermée.",
+  "Das Fenster ist geschlossen.",
+  "창문이 닫혔어"
+ ],
+ "Pencere sayısı": [
+  "Window count",
+  "窗口数量",
+  "ウインドウ数",
+  "N.º de ventanas",
+  "Nombre de fenêtres",
+  "Fensteranzahl",
+  "윈도우 수"
+ ],
+ "Pencere sayısı değişti. Düzeni yeniden aç.": [
+  "The window number has changed.",
+  "窗口号码已经改变,重新打开.",
+  "窓番号が変更された. 再開する.",
+  "El número de ventanas ha cambiado.",
+  "Le numéro de la fenêtre a changé.",
+  "Die Fensternummer ist geändert.",
+  "창 번호가 변경됐습니다. 다시 열세요."
+ ],
+ "Pencere yerleşimi": [
+  "Window layout",
+  "窗口布局",
+  "ウインドウ配置",
+  "Distribución de ventanas",
+  "Disposition des fenêtres",
+  "Fensteranordnung",
+  "윈도우 배치"
+ ],
+ "Pencereler": [
+  "Windows",
+  "窗口",
+  "ウインドウ",
+  "Ventanas",
+  "Fenêtres",
+  "Fenster",
+  "윈도우"
+ ],
+ "Pencereleri bölgelere sürükleyin.": [
+  "Drag the windows to the zones.",
+  "拖着窗户到区域.",
+  "窓を区画に引いて",
+  "Arrasten las ventanas en los confines.",
+  "Tirez les fenêtres dans les zones.",
+  "Ziehen Sie die Fenster in die Gegenden.",
+  "창문을 어 주위로 끌고 가세요"
+ ],
+ "Pencereleri yerleştirir. Dock ve masaüstü simgelerinin konumunu okur.": [
+  "It's setting up the windows, reading the location of the dock and desktop icons.",
+  "它将窗户安装,读取码头和桌面标志的位置.",
+  "窓を設置し ドックとデスクトップの位置を読み取ります",
+  "Coloca las ventanas, lee la ubicación de los iconos del dock y el escritorio.",
+  "Il place les fenêtres, il lit la position du dock et des icônes de bureau.",
+  "Es stellt die Fenster ein, liest den Standort der Dock- und Desktop-Icon.",
+  "창을 설치하고 도크와 데스크톱 아이콘의 위치를 읽어줍니다."
+ ],
+ "Pencereyi Ada’ya sürükleyerek yerleştir": [
+  "Drag the window to Ada",
+  "拖到 Ada 插入窗口",
+  "窓を Ada にドラッグして配置する",
+  "Colocar la ventana arrastando hacia Ada",
+  "Installez la fenêtre en glissant dans l' Adia",
+  "Das Fenster auf Ada zu ziehen",
+  "창을 Ada 으로 끌고 설치"
+ ],
+ "Pil": [
+  "Battery",
+  "电池",
+  "バッテリー",
+  "Batería",
+  "Batterie",
+  "Akku",
+  "배터리"
+ ],
+ "Pil bilgisi okunuyor…": [
+  "The battery information is read...",
+  "电池信息正在读取...",
+  "バッテリー情報が読まれている...",
+  "Se lee la información de la batería...",
+  "Les données de la batterie sont lues...",
+  "Die Akku-Informationen werden gelesen.",
+  "배터리 정보도 읽습니다."
+ ],
+ "Pil bilgisi yok": [
+  "No battery information",
+  "没有电池信息",
+  "バッテリー情報がない",
+  "No hay información de batería",
+  "Aucune information sur la batterie",
+  "Keine Akkuinformationen",
+  "배터리 정보가 없습니다"
+ ],
+ "Pil bilgisini yenile": [
+  "Update the battery information",
+  "更新电池信息",
+  "バッテリー情報を更新する",
+  "Actualizar la información de batería",
+  "Remplacer les informations de batterie",
+  "Aktualisieren Sie die Batterieinformationen",
+  "배터리 정보를 업데이트"
+ ],
+ "Pil durumu": [
+  "Battery condition",
+  "电池状态",
+  "バッテリーの状態",
+  "El estado de la batería",
+  "La batterie en état",
+  "Akku-Stand",
+  "배터리 상태"
+ ],
+ "Pil okunuyor…": [
+  "The battery is reading...",
+  "电池正在读取...",
+  "電池が読め...",
+  "La batería se está leyendo...",
+  "La batterie est en train de se lire...",
+  "Der Akku wird gelesen.",
+  "배터리가 켜져 있어요"
+ ],
+ "Plak ve kaset arasında geç": [
+  "Switch between the record and tape",
+  "切换盘和录音带",
+  "テープとレコードを切り替える",
+  "Pasar entre el disco y la cinta",
+  "Passez entre la plaque et le disque",
+  "Schalten Sie zwischen Platten und Tape",
+  "음반과 녹음 사이에 이동"
+ ],
+ "Plak veya kaset": [
+  "Tape or tape",
+  "盘子或录音带",
+  "プレートやテープ",
+  "Disco o cinta",
+  "Plaque ou bandeau",
+  "Platten oder Tape",
+  "음반이나 녹음"
+ ],
+ "Raf": [
+  "Raffle",
+  "架子",
+  "棚",
+  "Raff y el",
+  "Le raffle",
+  "Auf der Schaufel",
+  "래프"
+ ],
+ "Raf boş": [
+  "The shelf is empty",
+  "货架空",
+  "棚は空",
+  "El estante está vacío",
+  "Le raft est vide",
+  "Das Regal ist leer",
+  "래프가 비어있어요"
+ ],
+ "Rafa ekle": [
+  "Add Rafa",
+  "加入 Rafa",
+  "ラファを追加",
+  "Añadir Rafa",
+  "Ajouter Rafa",
+  "Rafa hinzufügen",
+  "라파를 추가"
+ ],
+ "Rafa eklendi": [
+  "Rafa added",
+  "添加了Rafa",
+  "ラファを追加",
+  "Rafa se ha añadido",
+  "Rafa a été ajouté",
+  "Rafa wurde hinzugefügt",
+  "Rafa 추가"
+ ],
+ "Rafta tut": [
+  "Keep the shelf",
+  "拿着架子",
+  "棚を押す",
+  "Mantenga el estante",
+  "Gardez le rafet",
+  "Halten Sie das Regal",
+  "래프에 보관"
+ ],
+ "Raftan kaldır": [
+  "Remove from shelf",
+  "从文件架移除",
+  "棚から削除",
+  "Quitar del estante",
+  "Retirer de l’étagère",
+  "Aus Ablage entfernen",
+  "선반에서 제거"
+ ],
+ "Reddedildi": [
+  "Denied",
+  "已拒绝",
+  "拒否",
+  "Denegado",
+  "Refusé",
+  "Abgelehnt",
+  "거부됨"
+ ],
+ "Rengi seç": [
+  "Choose a color",
+  "选择颜色",
+  "色の選択",
+  "Seleccione el color",
+  "Sélectionnez une couleur",
+  "Wählen Sie die Farbe",
+  "색을 선택"
+ ],
+ "Renk": [
+  "Color",
+  "颜色",
+  "色の色",
+  "El color",
+  "Couleur",
+  "Farbe",
+  "색상"
+ ],
+ "Renk kodlarını göster": [
+  "Show the color codes",
+  "显示颜色代码",
+  "カラーコードを表示",
+  "Muestre los códigos de color",
+  "Afficher les codes couleurs",
+  "Farbcodes angezeigt",
+  "색상 코드를 표시"
+ ],
+ "Renk seç ve HEX kopyala": [
+  "Select a color and copy HEX",
+  "选择颜色并复制HEX",
+  "色の選択とHEXをコピー",
+  "Seleccione el color y copie HEX",
+  "Sélectionnez la couleur et copiez HEX",
+  "Wählen Sie eine Farbe und kopieren Sie HEX",
+  "색을 선택하고 HEX를 복사"
+ ],
+ "Renk seçici": [
+  "Color picker",
+  "取色器",
+  "カラーピッカー",
+  "Selector de color",
+  "Sélecteur de couleur",
+  "Farbwähler",
+  "색상 선택기"
+ ],
+ "Renk ve şekil": [
+  "Color and shape",
+  "颜色和形状",
+  "色の形",
+  "El color y la forma",
+  "Couleur et forme",
+  "Farbe und Form",
+  "색상과 모양"
+ ],
+ "Renk çemberi": [
+  "Color wheel",
+  "色轮",
+  "カラーホイール",
+  "Rueda de color",
+  "Cercle chromatique",
+  "Farbrad",
+  "색상환"
+ ],
+ "Rüzgâr": [
+  "Wind",
+  "风",
+  "風",
+  "Viento",
+  "Vent",
+  "Wind",
+  "바람"
+ ],
+ "Rüzgâr ve fizik ↗": [
+  "Wind and physics",
+  "风力和物理",
+  "風と物理",
+  "Viento y física",
+  "Le vent et la physique",
+  "Wind und Physik",
+  "바람과 물리"
+ ],
+ "Saat": [
+  "Hours",
+  "小时",
+  "時間",
+  "Horas",
+  "Heures",
+  "Stunden",
+  "시간"
+ ],
+ "Saat ve tarih": [
+  "Time and date",
+  "时间和日期",
+  "時間と日付",
+  "Hora y fecha",
+  "Heure et date",
+  "Zeit und Datum",
+  "시간과 날짜"
+ ],
+ "Sabit katman bağlı · 0 masaüstü": [
+  "Fixed layer connected · 0 desktop",
+  "固态层连接 · 0桌面",
+  "固有層が接続されている · 0 のデスクトップ",
+  "La capa fija está conectada · 0 escritorio",
+  "L' étage fixe est connecté · 0 bureau",
+  "Festplatte ist verbunden · 0 Desktop",
+  "고정된 계층이 연결되어 있습니다 · 0 개의 책상"
+ ],
+ "Sabitle": [
+  "Pin",
+  "置顶",
+  "固定",
+  "Fijar",
+  "Épingler",
+  "Anheften",
+  "고정"
+ ],
+ "Sabitlemeyi kaldır": [
+  "Unpin",
+  "取消置顶",
+  "固定解除",
+  "Desfijar",
+  "Détacher",
+  "Lösen",
+  "고정 해제"
+ ],
+ "Sabitlenenler": [
+  "Fixed",
+  "固定的",
+  "固まったもの",
+  "Lo que está fijado",
+  "Les fixes",
+  "Feststellungen",
+  "고정된"
+ ],
+ "Sabitler dahil 30 dakikadan eski geçmiş hemen silinir. Ada kapalıysa süre kontrolü sonraki açılışta yapılır.": [
+  "If the island is closed, time control will be done on the next opening.",
+  "如果岛上停下来,时间检查会在下一次开放时进行.",
+  "固定を含む30分以上の過去はすぐに消されます. 島が閉ざされた場合,次の開幕で時間チェックが行われます.",
+  "El pasado de 30 minutos, incluyendo los constantes, se borra inmediatamente.",
+  "Les fichiers, y compris les constants, sont supprimés immédiatement.",
+  "Wenn die Insel still ist, wird die Zeitkontrolle beim nächsten Öffnen durchgeführt.",
+  "고정된 것을 포함해서 30분 이상 된 과거는 즉시 삭제됩니다."
+ ],
+ "Sabitleri azalt": [
+  "Reducing the constants",
+  "缩小固体",
+  "固体を縮小する",
+  "Reducir las constantes",
+  "Réduire les constants",
+  "Verringern Sie die Festungen",
+  "고정된 부분을 줄이는"
+ ],
+ "Sarı": [
+  "Yellow",
+  "黄色",
+  "黄色",
+  "Amarillo",
+  "Jaune",
+  "Gelb",
+  "노란색"
+ ],
+ "Sağ": [
+  "Right",
+  "右",
+  "右",
+  "Der.",
+  "Droite",
+  "Rechts",
+  "오른쪽"
+ ],
+ "Sağ ½": [
+  "Right ½",
+  "右 ½",
+  "右 ½",
+  "Der. ½",
+  "Droite ½",
+  "Rechts ½",
+  "오른쪽 ½"
+ ],
+ "Sağ ⅓": [
+  "Right ⅓",
+  "右 ⅓",
+  "右 ⅓",
+  "Der. ⅓",
+  "Droite ⅓",
+  "Rechts ⅓",
+  "오른쪽 ⅓"
+ ],
+ "Sağ ⅔": [
+  "Right ⅔",
+  "右 ⅔",
+  "右 ⅔",
+  "Der. ⅔",
+  "Droite ⅔",
+  "Rechts ⅔",
+  "오른쪽 ⅔"
+ ],
+ "Ses": [
+  "Sound",
+  "声音",
+  "サウンド",
+  "Sonido",
+  "Son",
+  "Ton",
+  "사운드"
+ ],
+ "Ses ve mikrofon": [
+  "Audio & mic",
+  "音频与麦克风",
+  "音声とマイク",
+  "Audio y micro",
+  "Audio et micro",
+  "Ton und Mikrofon",
+  "오디오 및 마이크"
+ ],
+ "Ses çıkışı": [
+  "Audio output",
+  "音频输出",
+  "オーディオ出力",
+  "Salida de audio",
+  "Sortie audio",
+  "Audioausgabe",
+  "오디오 출력"
+ ],
+ "Seviye ayarı aygıttan yapılır.": [
+  "Adjust on the device.",
+  "在设备上调整。",
+  "デバイス側で調整します。",
+  "Ajusta en el dispositivo.",
+  "Réglez sur l’appareil.",
+  "Am Gerät einstellen.",
+  "기기에서 조절하세요."
+ ],
+ "Seçtiğin şehrin sabit koordinatları şimdi, Ada açıldığında ve 30 dakikada bir api.open-meteo.com adresine HTTPS ile gönderilir. Sunucu IP adresini görür. GPS, pano ve notlar gönderilmez. Şehir seçimini Kapalı yaparak durdurabilirsin.": [
+  "The fixed coordinates of the city you've selected are now sent to an api.open-meteo.com address in HTTPS after 30 minutes when the island is opened, and the server will see the IP address. GPS, dashboard and notes won't be sent. You can stop the city selection by shutting down.",
+  "现在,当你选择的城市定位坐标打开岛时,它将通过HTTPS送到 api.open-meteo.com 30 分钟后.服务器会看到IP地址. GPS,电脑板和笔记符都不会被发送.",
+  "選択した都市の定位座標は,島を開くと HTTPSで api.open-meteo.comに 30分間で送信されます.サーバーがIPアドレスを見ます. GPSやパネル,メモは送信されません.",
+  "Las coordenadas fijas de la ciudad que has seleccionado ahora se envían a api.open-meteo.com en 30 minutos cuando se abre Island, y el servidor ve su dirección IP, no se envían GPS, paneles ni notas, puedes detener la opción de ciudad cerrando.",
+  "Les coordonnées fixes de la ville que vous avez sélectionnée sont maintenant envoyées à api.open-meteo.com en 30 minutes, lorsque l'île est ouverte. Le serveur voit l'adresse IP. GPS, panneaux et notes ne sont pas envoyés. Vous pouvez arrêter le choix de la ville en désactivant.",
+  "Die festen Koordinaten der Stadt, die Sie gewählt haben, werden jetzt HTTPS an eine api.open-meteo.com über 30 Minuten gesendet, wenn Sie die Insel öffnen. Der Server sieht Ihre IP Adresse. GPS, Panels und Notizen werden nicht gesendet. Sie können die Stadtoption durch Schalten abstellen.",
+  "이제 여러분이 선택한 도시의 고정 좌표는 열을 열고 30분 후에 HTTPS로 api.open-meteo.com에 전송됩니다. 서버는 IP를 볼 수 있습니다. GPS, 게시판 및 메모가 전송되지 않습니다. 도시 선택은 닫아도 중지할 수 있습니다."
+ ],
+ "Sil": [
+  "Delete",
+  "删除",
+  "削除",
+  "Eliminar",
+  "Supprimer",
+  "Löschen",
+  "삭제"
+ ],
+ "Silinsin mi?": [
+  "Can you erase it?",
+  "删除吗?",
+  "消すか?",
+  "¿Se lo borrará?",
+  "Vous pouvez le supprimer ?",
+  "Wird das gelöscht?",
+  "지워버릴까요?"
+ ],
+ "Simge durumuna küçült": [
+  "Reduced to icon status",
+  "缩小到标志状态",
+  "シンボル状態に縮小",
+  "Reducir a un icono",
+  "Réduire à l' état de la balise",
+  "In den Symbolzustand reduziert",
+  "아이콘 상태로 줄여서"
+ ],
+ "Simge konumları için erişim kapalı.": [
+  "Access to the icon locations is off.",
+  "标志位置已被关闭.",
+  "標識位置へのアクセスが停止されています",
+  "No se puede acceder a las ubicaciones de los iconos.",
+  "L'accès aux emplacements de la balise est fermé.",
+  "Zugriff auf die Standorte der Symbole ist abgesperrt.",
+  "아이콘 위치 접속이 종료되었습니다."
+ ],
+ "Simge taraması etkin değil": [
+  "The icon scan is not enabled",
+  "标签扫描无法启动",
+  "標識スキャンが有効でない",
+  "No se ha activado el escaneo de icono",
+  "Le scanner d' icônes est désactivé",
+  "Symbol-Scan ist nicht aktiviert",
+  "아이콘 스캔이 활성화되지 않았습니다"
+ ],
+ "Sis": [
+  "Mist",
+  "雾",
+  "霧",
+  "Es la niebla",
+  "Le brouillard",
+  "Nebel",
+  "안개가"
+ ],
+ "Sisli": [
+  "It’s foggy",
+  "雾",
+  "霧が",
+  "Es muy brumoso",
+  "La brume",
+  "Nebel",
+  "안개가"
+ ],
+ "Sistem": [
+  "System",
+  "系统",
+  "システム",
+  "Sistema",
+  "Système",
+  "System",
+  "시스템"
+ ],
+ "Sistem Ayarları": [
+  "System Settings",
+  "系统设置",
+  "システム設定",
+  "Ajustes del Sistema",
+  "Réglages Système",
+  "Systemeinstellungen",
+  "시스템 설정"
+ ],
+ "Sistem Ayarları › Gizlilik ve Güvenlik › Takvimler": [
+  "System settings › Privacy and security › Calendar",
+  "系统设置 › 隐私与安全 › 日程",
+  "システム設定 › プライバシーとセキュリティ › カレンダー",
+  "Configuración del sistema › Privacidad y seguridad › Calendarios",
+  "Paramètres du système › Confidentialité et sécurité › Calendrier",
+  "Systemanpassungen › Datenschutz und Sicherheit › Kalender",
+  "시스템 설정 › 비밀 및 보안 › 일정은"
+ ],
+ "Sistem Ayarları → Gizlilik ve Güvenlik → Bluetooth bölümünden Ada’yı aç.": [
+  "Open the Ada from the system settings → Privacy and Security → Bluetooth section.",
+  "在系统设置 →隐私和安全 →蓝牙部分打开 Ada .",
+  "システム設定 →プライバシーとセキュリティ → Bluetoothから Ada を開きます.",
+  "Encienda Ada desde la sección Configuraciones del sistema → Privacidad y Seguridad → Bluetooth.",
+  "Ouvrez l'accès à la section Paramètres du système → Confidentialité et sécurité → Bluetooth.",
+  "Öffnen Sie die Adress in der Rubrik Systeminstellungen → Datenschutz → Bluetooth.",
+  "시스템 설정 → 개인 정보 보호 → 블루투스 섹션에서 Ada 을 열십시오."
+ ],
+ "Sistem Ayarları → Gizlilik ve Güvenlik → Erişilebilirlik bölümünde Ada’yı aç.": [
+  "Open the Add in the System Settings → Privacy and Security → Accessibility section.",
+  "在系统设置 →隐私和安全 →可访问性部分中打开 Ada .",
+  "システム設定 →プライバシーとセキュリティ → アクセス可能部分で Ada を開きます.",
+  "En la sección Configuraciones del sistema → Privacidad y seguridad → Accesividad, abre Ada .",
+  "Ouvrez l'Aide dans la section Paramètres système → Confidentialité et sécurité → Accès.",
+  "Öffnen Sie die Adresse in der Abteilung Systeminstellungen → Sicherheit und Privatsphäre → Zugänglichkeit.",
+  "시스템 설정 → 개인 정보 보호 → 접근성 섹션에서 Ada 을 열십시오."
+ ],
+ "Sistem desteği bulunamadı (E1)": [
+  "System support not found (E1)",
+  "系统支持未能找到 (E1)",
+  "システムサポートが見つかりませんでした (E1)",
+  "No se encuentra el soporte del sistema (E1)",
+  "Pas de support système (E1)",
+  "Systemunterstützung nicht gefunden (E1)",
+  "시스템 지원이 찾아내지 못했다 (E1)"
+ ],
+ "Sistem dili": [
+  "System language",
+  "系统语言",
+  "システム言語",
+  "Idioma del sistema",
+  "Langue du système",
+  "Systemsprache",
+  "시스템 언어"
+ ],
+ "Sistem dili kullanılıyor": [
+  "Using the system language",
+  "使用系统语言",
+  "システム言語を使用",
+  "Se utiliza el lenguaje del sistema",
+  "Langue du système utilisée",
+  "Systemsprache verwendet",
+  "시스템 언어를 사용"
+ ],
+ "Sistem medya tuşu gönderilsin mi?": [
+  "Should I send the system media button?",
+  "系统媒体按 是否可以发送?",
+  "システムメディアボタンを送信する?",
+  "¿Se debe enviar el botón de medios del sistema?",
+  "Je dois envoyer le bouton système ?",
+  "Soll ich den Systemmediaknopf verschicken?",
+  "시스템 미디어 버튼을 보내면 되겠나?"
+ ],
+ "Sistem medyasını oynat veya duraklat": [
+  "Move or stop the system media",
+  "移动或停止系统媒体",
+  "システムメディアを移動または停止する",
+  "Desactivar o desplazar los medios del sistema",
+  "déplacer ou arrêter les supports système",
+  "Systemmedien verschieben oder abstellen",
+  "시스템 매체를 이동하거나 중지"
+ ],
+ "Sistem oynatıcısı": [
+  "System player",
+  "系统播放器",
+  "システムプレーヤー",
+  "Ejecutor del sistema",
+  "Le joueur système",
+  "System-Player",
+  "시스템 플레이어는"
+ ],
+ "Sistem sesi": [
+  "System sound",
+  "系统声音",
+  "システム音声",
+  "Sonido del sistema",
+  "Son du système",
+  "Systemgeräusche",
+  "시스템 소리"
+ ],
+ "Siyah": [
+  "Black",
+  "黑色",
+  "黒",
+  "En negro",
+  "Noir",
+  "Schwarz",
+  "검은색"
+ ],
+ "Sol": [
+  "Left",
+  "左",
+  "左",
+  "Izq.",
+  "Gauche",
+  "Links",
+  "왼쪽"
+ ],
+ "Sol ½": [
+  "Left ½",
+  "左 ½",
+  "左 ½",
+  "Izq. ½",
+  "Gauche ½",
+  "Links ½",
+  "왼쪽 ½"
+ ],
+ "Sol ⅓": [
+  "Left ⅓",
+  "左 ⅓",
+  "左 ⅓",
+  "Izq. ⅓",
+  "Gauche ⅓",
+  "Links ⅓",
+  "왼쪽 ⅓"
+ ],
+ "Sol ⅔": [
+  "Left ⅔",
+  "左 ⅔",
+  "左 ⅔",
+  "Izq. ⅔",
+  "Gauche ⅔",
+  "Links ⅔",
+  "왼쪽 ⅔"
+ ],
+ "Sola veya sağa rüzgâr": [
+  "Wind to the left or right",
+  "风向左或右",
+  "左風か右風",
+  "Viento a izquierda o derecha",
+  "Le vent à gauche ou à droite",
+  "Links oder rechts wind",
+  "좌우풍"
+ ],
+ "Son": [
+  "Recent",
+  "最近",
+  "最近",
+  "Recientes",
+  "Récents",
+  "Zuletzt",
+  "최근"
+ ],
+ "Son 5 kopya": [
+  "Last 5 clips",
+  "最近 5 条",
+  "直近の5件",
+  "Últimas 5 copias",
+  "5 dernières copies",
+  "Letzte 5 Kopien",
+  "최근 복사 5개"
+ ],
+ "Son okunan değerler · Yenilemek için kutunun kapağını aç.": [
+  "Last read values · Open the box to refresh.",
+  "读到的最后值 · 打开框盖,更新.",
+  "読み終わった値 ·更新するには,箱の蓋を開く.",
+  "Últimos valores leídos · Abre la portada de la caja para actualizar.",
+  "Les dernières valeurs lues · Ouvrez le capot pour la réviser.",
+  "Letzte Lesenwerte · Öffnen Sie die Box, um sie zu aktualisieren.",
+  "마지막으로 읽은 값 · 상자를 열고 새로워보세요."
+ ],
+ "Son pano görseli": [
+  "Last clipboard image",
+  "最近复制的图片",
+  "最後にコピーした画像",
+  "Última imagen copiada",
+  "Dernière image copiée",
+  "Zuletzt kopiertes Bild",
+  "최근 복사한 이미지"
+ ],
+ "Son renkler": [
+  "The last colors",
+  "最后的颜色",
+  "最後の色",
+  "Los últimos colores",
+  "Les dernières couleurs",
+  "Die letzten Farben",
+  "마지막 색상"
+ ],
+ "Son çizgiyi geri al": [
+  "Take the last line back",
+  "取消最后一行",
+  "最後の行を取り戻す",
+  "Retira la última línea",
+  "Retirez la dernière ligne",
+  "Zurücknehmen",
+  "마지막 줄을 되돌려"
+ ],
+ "Sonbahar": [
+  "Autumn",
+  "秋季",
+  "秋",
+  "El otoño",
+  "L'automne",
+  "Herbst",
+  "가을"
+ ],
+ "Sonraki": [
+  "Next up",
+  "下一个",
+  "次の",
+  "Siguiente",
+  "Le suivant",
+  "Nächster",
+  "다음"
+ ],
+ "Standart pencere": [
+  "The default window",
+  "标准窗口",
+  "標準のウィンドウ",
+  "Ventana estándar",
+  "Ventile par défaut",
+  "Standardfenster",
+  "표준 창"
+ ],
+ "Sözleri kapat": [
+  "Close the words",
+  "关闭字符",
+  "文字を閉じる",
+  "Casi todas las palabras",
+  "Fermez les mots",
+  "Schließen Sie die Wörter",
+  "문자를 닫기"
+ ],
+ "Süre doldu": [
+  "The deadline is up.",
+  "时间已满",
+  "期限が満了",
+  "El plazo ha terminado",
+  "L'heure est écoulée",
+  "Die Frist ist abgelaufen",
+  "만료되었습니다"
+ ],
+ "Sürekli Bluetooth taraması ek güç tüketir. Yakındaki başka bir kutunun yaklaşık değeri görünebilir.": [
+  "The constant Bluetooth scan consumes extra power, so you can see the approximate value of another nearby box.",
+  "持续的蓝牙扫描会耗费更多的电力,",
+  "継続的なBluetoothスキャンは エネルギー消費を余計にします",
+  "El seguimiento de la exploración Bluetooth consume energía adicional, lo que permite ver el valor aproximado de otra caja cercana.",
+  "La numérisation continue de Bluetooth consomme plus d'énergie, ce qui permet de voir la valeur approximative d'une autre boîte à proximité.",
+  "Durch das ständige Bluetooth-Scan wird zusätzliche Energie verbraucht, sodass der ungewöhnliche Wert eines anderen Kästchen in der Nähe angezeigt werden kann.",
+  "계속하는 블루투스 스캐닝은 추가 전력을 소비합니다."
+ ],
+ "Sürükle": [
+  "Drag it in",
+  "拖动",
+  "引く",
+  "Arrastrar",
+  "Tirez le",
+  "Ziehen Sie",
+  "끌고"
+ ],
+ "Sürükleyip bırakın. Esc ile çıkın.": [
+  "Drag and drop, get out with the Esc.",
+  "拖放,然后用 Esc.",
+  "引きずり出して エスクで出せ",
+  "Traigan y dejen, salgan con Esc.",
+  "Arrêtez et sortez avec l'Esc.",
+  "Ziehen Sie sie ab und lassen Sie es mit dem Esc aus.",
+  "이리저리 고, Esc로 나가요"
+ ],
+ "Sıfırla": [
+  "Reset",
+  "重置",
+  "リセット",
+  "Restablecer",
+  "Réinitialiser",
+  "Zurücksetzen",
+  "재설정"
+ ],
+ "Sıradaki toplantı": [
+  "Next meeting",
+  "下一次会议",
+  "次回の会議",
+  "La próxima reunión",
+  "La prochaine réunion",
+  "Das nächste Treffen",
+  "다음 회의"
+ ],
+ "Sıradaki toplantıyı ve katılım bağlantısını gösterir.": [
+  "It shows the next meeting and attendance link.",
+  "接下来会面和参与关系.",
+  "次の会議と参加の関連を表示します",
+  "Indica la conexión entre la próxima reunión y la participación.",
+  "Il indique le lien entre la prochaine réunion et l'adhésion.",
+  "Das zeigt, wie sich das nächste Treffen und die Teilnahme verbinden.",
+  "다음 회의와 참여의 연결을 보여줍니다."
+ ],
+ "Takvim": [
+  "Calendar",
+  "日历",
+  "カレンダー",
+  "Calendario",
+  "Calendrier",
+  "Kalender",
+  "캘린더"
+ ],
+ "Takvim bağlı değil": [
+  "Calendar not connected",
+  "时间表不连接",
+  "カレンダーが接続されていません",
+  "No está conectado al calendario",
+  "Le calendrier n' est pas connecté",
+  "Kalender nicht angepasst",
+  "달력 연결되지 않습니다"
+ ],
+ "Takvim erişimi kısıtlı": [
+  "Calendar access is limited",
+  "时间表访问量有限",
+  "カレンダーアクセス制限",
+  "Acceso al calendario limitado",
+  "Accès à l' calendrier est restreint",
+  "Kalenderzugriff eingeschränkt",
+  "캘린더에 액세스 할 수 없습니다"
+ ],
+ "Takvim hesabı yok": [
+  "No calendar account",
+  "没有日历账户",
+  "カレンダーアカウントはありません",
+  "No hay cuenta de calendario",
+  "Pas de compte du calendrier",
+  "Keine Kalenderkonto",
+  "캘린더 계정이 없습니다"
+ ],
+ "Takvim izni gerekli": [
+  "Calendar permission is required",
+  "需要日历许可",
+  "カレンダー許可が必要",
+  "Se requiere permiso de calendario",
+  "Autorisation du calendrier nécessaire",
+  "Kalendergenehmigung erforderlich",
+  "캘린더 허가 필요"
+ ],
+ "Takvim izni reddedildi": [
+  "Calendar permission has been denied",
+  "时间表被拒绝",
+  "カレンダー許可が拒否されました",
+  "Se niega la autorización del calendario",
+  "L' autorisation du calendrier a été refusée",
+  "Kalendergenehmigung abgelehnt",
+  "캘린더 권한이 거부되었습니다"
+ ],
+ "Takvim uygulamasında bir takvim ekle.": [
+  "Add a calendar to the calendar app.",
+  "在日历应用程序中添加一个日历.",
+  "カレンダーアプリにカレンダーを追加します",
+  "Añadir un calendario en la aplicación de calendario.",
+  "Ajoutez un calendrier à l'application Calendrier.",
+  "Fügen Sie einen Kalender in die Kalender-App ein.",
+  "캘린더 앱에 달력을 추가하십시오."
+ ],
+ "Takvimi bağla": [
+  "Connect the calendar",
+  "连接日历",
+  "カレンダーを接続する",
+  "Conectar el calendario",
+  "Connectez le calendrier",
+  "Schließen Sie den Kalender an",
+  "달력을 연결"
+ ],
+ "Tam": [
+  "Full",
+  "全屏",
+  "全体",
+  "Completo",
+  "Plein",
+  "Voll",
+  "전체"
+ ],
+ "Tam alan": [
+  "Full field",
+  "完整的场地",
+  "完全なフィールド",
+  "Cuadro completo",
+  "En plein champ",
+  "Vollfällig",
+  "전체 영역"
+ ],
+ "Tam ekran": [
+  "Full screen",
+  "全屏幕",
+  "全画面",
+  "pantalla completa",
+  "Écran complet",
+  "Vollbildschirm",
+  "전체 화면"
+ ],
+ "Tam ekranda duraklatıldı. Masaüstüne döndüğünde devam eder.": [
+  "It's stopped on the full screen, and it keeps going when you turn around.",
+  "在屏幕上停下来,当你转到桌面时继续.",
+  "画面に止まり 戻ると再開します",
+  "Se detiene en pantalla y continúa cuando vuelve al escritorio.",
+  "Il est arrêté à l'écran et continue quand il retourne sur son bureau.",
+  "Es wird auf dem Bildschirm gestoppt, und es geht weiter, wenn man sich an seinem Schreibtisch dreht.",
+  "전면으로 정지되어 있고, 다시 데스크톱에 돌아서 계속됩니다."
+ ],
+ "Tamam": [
+  "Okay , that’s it.",
+  "现在,我们要去.",
+  "わかった",
+  "Está bien.",
+  "Je suis d'accord.",
+  "Ja, das ist gut.",
+  "괜찮아요"
+ ],
+ "Tasarım": [
+  "Design",
+  "设计",
+  "デザイン",
+  "Diseño",
+  "Conception",
+  "Entwurf",
+  "디자인"
+ ],
+ "Tekrar": [
+  "Retry",
+  "重试",
+  "再試行",
+  "Reintentar",
+  "Réessayer",
+  "Erneut",
+  "다시 시도"
+ ],
+ "Temizle": [
+  "Clean it up",
+  "清除",
+  "掃除する",
+  "Limpiar",
+  "Nettoyer",
+  "Reinigen",
+  "청소"
+ ],
+ "Tercihler": [
+  "Settings",
+  "设置",
+  "設定",
+  "Ajustes",
+  "Réglages",
+  "Einstellungen",
+  "설정"
+ ],
+ "Tercihler → Kısayollar": [
+  "Preferences → Abbreviations",
+  "首选 →缩写",
+  "首選 → 略語",
+  "Preferencias → Abreviaturas",
+  "Les préférences → Abréviations",
+  "Vorlieben → Abkürzungen",
+  "선호 → 단축"
+ ],
+ "Tercihlerden şehir seçebilirsin.": [
+  "Choose a city in Settings.",
+  "在设置中选择城市。",
+  "設定で都市を選択してください。",
+  "Elige una ciudad en Ajustes.",
+  "Choisissez une ville dans Réglages.",
+  "Stadt in Einstellungen auswählen.",
+  "설정에서 도시를 선택하세요."
+ ],
+ "Tercihleri aç": [
+  "Open settings",
+  "打开设置",
+  "設定を開く",
+  "Abrir ajustes",
+  "Ouvrir les réglages",
+  "Einstellungen öffnen",
+  "설정 열기"
+ ],
+ "Tercihleri kapat": [
+  "Close the preferences",
+  "关闭选项",
+  "選択を閉じる",
+  "Desactivar las opciones",
+  "Fermer les préférences",
+  "Schalten Sie die Optionen aus",
+  "선택지를 종료"
+ ],
+ "Tercihler…": [
+  "Settings…",
+  "设置…",
+  "設定…",
+  "Ajustes…",
+  "Réglages…",
+  "Einstellungen…",
+  "설정…"
+ ],
+ "Toplantı": [
+  "The meeting",
+  "会议",
+  "会議",
+  "La reunión",
+  "Rencontre",
+  "Die Sitzung",
+  "회의"
+ ],
+ "Toplantı bağlantısı açılsın mı?": [
+  "Can I get the meeting on line?",
+  "让我们打开会议连接?",
+  "会議の連絡を?",
+  "¿Puedo conectar la reunión?",
+  "Je peux vous connecter à la réunion ?",
+  "Soll ich die Verbindung zum Meeting anlegen?",
+  "회의 연결이 필요해요?"
+ ],
+ "Toplantı notu": [
+  "Meeting note",
+  "会议记录",
+  "会議のメモ",
+  "Nota de reunión",
+  "Notes de réunion",
+  "Sitzungsschreiben",
+  "회의 메모"
+ ],
+ "Toplantıya katıl": [
+  "Join the meeting",
+  "加入会议",
+  "会議に参加する",
+  "Asistir a la reunión",
+  "Assistez à la réunion",
+  "Besuchen Sie die Tagung",
+  "회의에 참석"
+ ],
+ "Toplantıya katıl ·": [
+  "Attend the meeting",
+  "加入会议",
+  "会場に参加する",
+  "Asistir a la reunión",
+  "Assister à la réunion",
+  "Besuchen Sie die Tagung",
+  "회의에 참석"
+ ],
+ "Trackpad titreşimi": [
+  "Trackpad vibration",
+  "轨道板振动",
+  "Trackpad振動",
+  "Vibración de la pista",
+  "Vibration du circuit",
+  "Trackpad-Vibration",
+  "트랙패드 진동"
+ ],
+ "Turkuaz": [
+  "Turquoise",
+  "瓜",
+  "タークアズ",
+  "Turcuaz",
+  "Le tourquois",
+  "Turkuaz",
+  "튀르쿠아즈"
+ ],
+ "Turuncu": [
+  "Orange",
+  "色",
+  "オレンジ",
+  "La naranja",
+  "L'orange",
+  "Orange",
+  "오렌지"
+ ],
+ "Tuşlara bas…": [
+  "Press the keys...",
+  "按键,然后...",
+  "鍵を押して...",
+  "Presiones de los botones...",
+  "Appuyez sur les boutons...",
+  "Drücken Sie die Tasten...",
+  "버튼을 누르면..."
+ ],
+ "Tüm izinler isteğe bağlı. Daha sonra Ada → Tercihler → Gizlilik veya Sistem Ayarları → Gizlilik ve Güvenlik’ten değiştirebilirsin.": [
+  "All permissions are optional. You can then change from Island → Preferences → Privacy or System Settings → Privacy and Security .",
+  "所有权限都是可选的. 您可以从岛 → 首选 → 隐私或系统设置 → 隐私和安全 中更改.",
+  "すべての許可はオプションです. その後,島 → 選択 → プライバシーまたはシステム設定 → プライバシーとセキュリティから変更できます.",
+  "Todos los permisos son opcionales. Luego puedes cambiar Island → Preferencias → Privacidad o Configuraciones del Sistema → Privacidad y Seguridad.",
+  "Toutes les autorisations sont facultatives. Vous pouvez ensuite modifier la page de l'île → Preferences → Confidentialité ou Systèmes → Confidentialité et Sécurité .",
+  "Alle Berechtigungen sind optional. Sie können dann von Island → Vorlieben → Privatsphäre oder System-Einstellungen → Privacy and Security ändern.",
+  "모든 권한은 선택적입니다. 당신은 나중에 섬 → 선호도 → 개인 정보 또는 시스템 설정을 변경할 수 있습니다"
+ ],
+ "Tüm yerleşimler": [
+  "All settlements",
+  "所有的位置",
+  "施設すべて",
+  "Todas las ubicaciones",
+  "Toutes les localités",
+  "Alle Orte",
+  "모든 위치"
+ ],
+ "Tümü": [
+  "All",
+  "全部",
+  "すべて",
+  "Todo",
+  "Tout",
+  "Alle",
+  "전체"
+ ],
+ "Tümünü AirDrop ile gönder": [
+  "Send all of them with AirDrop",
+  "使用AirDrop传送全部",
+  "AirDrop で送る",
+  "Envía todo con AirDrop",
+  "Envoyer tout avec AirDrop",
+  "Alle mit AirDrop verschicken",
+  "AirDrop으로 전송"
+ ],
+ "Tümünü sil": [
+  "Clear all",
+  "清空",
+  "すべて削除",
+  "Borrar todo",
+  "Tout effacer",
+  "Alle löschen",
+  "모두 지우기"
+ ],
+ "UTF-8 biçiminde zamanlı LRC seç (en fazla 256 KB).": [
+  "Select the LRC time in UTF-8 format (maximum 256 KB).",
+  "选择时间的 LRC (最大 256 KB) 在 UTF-8 中.",
+  "UTF-8でタイムリー LRC (最大256 KB) を選択します.",
+  "Seleccione el LRC temporal en formato UTF-8 (más de 256 KB).",
+  "Sélectionnez le LRC temporel en format UTF-8 (maximum 256 KB).",
+  "Wählen Sie die zeitliche LRC in UTF-8 (maximal 256 KB).",
+  "UTF-8 형식으로 시간적 LRC를 선택 (최고 256 KB)"
+ ],
+ "Uyanık tut": [
+  "Keep awake",
+  "保持唤醒",
+  "スリープ防止",
+  "No suspender",
+  "Garder éveillé",
+  "Wach halten",
+  "잠자기 방지"
+ ],
+ "Uygula": [
+  "Apply",
+  "应用",
+  "適用",
+  "Aplicar",
+  "Appliquer",
+  "Anwenden",
+  "적용"
+ ],
+ "Uygulama açılınca ilgili aracı öne çıkar": [
+  "Show the related tool when an app opens",
+  "打开应用时显示相关工具",
+  "アプリを開いたときに関連ツールを表示",
+  "Mostrar la herramienta al abrir una app",
+  "Afficher l’outil associé à l’ouverture d’une app",
+  "Beim Öffnen einer App passendes Werkzeug zeigen",
+  "앱을 열 때 관련 도구 표시"
+ ],
+ "Uygulama seçersen bu ekranda yalnızca onun pencereleri görünür. Üstteki sayaçtan duraklat veya bitir. Kayıtlar Belgeler → Ada → Ekran kaydı klasörüne kaydedilir.": [
+  "If you select the application, only its windows will appear on this screen. Stop or finish from the counter above. Records are saved to Documents → Island → Screen Record folder.",
+  "如果选择应用程序,只会显示其窗口. 停下来或从上面的计数器中完成.",
+  "アプリを選択すると,この画面にはそのウィンドウのみが表示されます.上のカウンタから停止または終了します.記録はドキュメント → 島 → 画面記録フォルダに保存されます.",
+  "Si selecciona la aplicación, solo aparecerán sus ventanas en esta pantalla. Detener o terminar con el contador de arriba.",
+  "Si vous choisissez l'application, seule une fenêtre s'affiche sur cet écran. Arrêtez ou terminer le compteur ci-dessus.",
+  "Wenn Sie die Anwendung auswählen, werden nur Fenster angezeigt. Stoppen oder beenden Sie mit dem oberen Zähler.",
+  "응용 프로그램을 선택하면 이 화면에서 그 창만 표시됩니다. 위 카운터에서 중지하거나 종료합니다. 기록은 문서 → 섬 → 화면 기록 폴더에 저장됩니다."
+ ],
+ "Uygulama ·": [
+  "Application",
+  "应用程序",
+  "アプリケーション",
+  "Aplicación",
+  "L' application est",
+  "Anwendung ·",
+  "응용 프로그램"
+ ],
+ "Uygulamalar": [
+  "Apps",
+  "应用",
+  "アプリ",
+  "Apps",
+  "Apps",
+  "Apps",
+  "앱"
+ ],
+ "Uygulanacak dil Ada yeniden açıldığında değişir.": [
+  "Reopen Ada to update all menus and panels.",
+  "重新打开 Ada 以更新所有菜单和面板。",
+  "すべてのメニューとパネルを更新するには Ada を開き直してください。",
+  "Vuelve a abrir Ada para actualizar todos los menús y paneles.",
+  "Rouvrez Ada pour actualiser les menus et panneaux.",
+  "Ada neu öffnen, um alle Menüs und Bereiche zu aktualisieren.",
+  "모든 메뉴와 패널을 업데이트하려면 Ada를 다시 여세요."
+ ],
+ "Uyku engellenemedi.": [
+  "Sleep was not prevented.",
+  "睡眠无法阻止.",
+  "眠りは止められなかった",
+  "No se puede evitar el sueño.",
+  "Il n'a pas pu empêcher le sommeil.",
+  "Schlaf konnte nicht verhindert werden.",
+  "잠이 막히지 않았습니다."
+ ],
+ "Varsayılana dön": [
+  "Back to the original",
+  "回到预期",
+  "想定に戻る",
+  "Vuelve a la imagen",
+  "Retour à l'idée",
+  "Zurück zum Vorstellungsbereich",
+  "예측으로 돌아가"
+ ],
+ "Vazgeç": [
+  "Cancel",
+  "取消",
+  "キャンセル",
+  "Cancelar",
+  "Annuler",
+  "Abbrechen",
+  "취소"
+ ],
+ "Verildi": [
+  "Granted",
+  "已授权",
+  "許可済み",
+  "Concedido",
+  "Accordé",
+  "Erteilt",
+  "허용됨"
+ ],
+ "Verilerini yönet": [
+  "Manage the data",
+  "管理数据",
+  "データを管理する",
+  "Gestionar los datos",
+  "Gérer les données",
+  "Verwalten Sie Ihre Daten",
+  "데이터 관리"
+ ],
+ "Video kaydı macOS 13 gerektirir.": [
+  "Video recording requires macOS 13.",
+  "视频录像需要macOS 13.",
+  "ビデオは macOS 13 に必要だ",
+  "El registro de vídeo requiere macOS 13.",
+  "La vidéo est nécessaire pour macOS 13.",
+  "Die Videoaufnahme erfordert macOS 13.",
+  "비디오 녹음은 macOS 13를 필요로 합니다."
+ ],
+ "Videolar Belgeler → Ada → Ekran kaydı içine yazılır. macOS ilk erişimde onay isteyebilir.": [
+  "Videos are written into the Document → Island → Screen record. macOS may ask for confirmation on first access.",
+  "视频将记录在文件 →岛 →屏幕录像中. macOS可能会在第一次访问时请求验证.",
+  "ビデオはドキュメント →島 →画面記録に書き込みます. macOS は最初のアクセスで確認を要求できます.",
+  "Los vídeos se graban en el archivo de pantalla Documents → Islands → MacOS puede solicitar la confirmación al acceder primero.",
+  "Les vidéos sont enregistrées dans les documents → îles → captures d'écran. macOS peut demander la confirmation lors de son premier accès.",
+  "Videos werden in Dokumenten → Insel → Bildschirmregister eingeschrieben. macOS kann bei ersten Zugriffsberechtigungen eine Überprüfung verlangen.",
+  "비디오는 문서 → 섬 → 화면 기록에 입력됩니다. macOS은 첫 번째 액세스 시 확인을 요청할 수 있습니다."
+ ],
+ "WebP çevir": [
+  "Turn the WebP",
+  "转换WebP",
+  "WebPを変換する",
+  "Conversión de WebP",
+  "Transformer le WebP",
+  "WebP umstellen",
+  "WebP를 변환"
+ ],
+ "Yaklaşan toplantı yok": [
+  "No meeting coming up.",
+  "没有即将到来的会议",
+  "会議は来ない",
+  "No hay una reunión próxima.",
+  "Pas de réunion à venir",
+  "Keine bevorstehende Versammlung.",
+  "회의가 없습니다"
+ ],
+ "Yakındaki kulaklık kutularını izle": [
+  "Look for the nearest headphone boxes",
+  "查看最近的耳机框",
+  "耳機の近隣のチェックボックスを確認する",
+  "Busque las casillas de auriculares más cercanas",
+  "Voir les boîtes de casques à proximité",
+  "Suchen Sie die nächsten Kopfhörer",
+  "가까운 헤드폰을 확인"
+ ],
+ "Yakındaki kutu": [
+  "Next box",
+  "附近的盒子",
+  "隣の箱",
+  "Cuadro más cercano",
+  "Boîte à côté",
+  "Nähere Schachtel",
+  "가까운 상자"
+ ],
+ "Yakındaki kutu  ·  yaklaşık %": [
+  "Nearest box · about %",
+  "附近的框 · 大约%",
+  "近くにあるボックス · 約 %",
+  "Cuadro más cercano · aproximadamente %",
+  "Boîte la plus proche · environ %",
+  "Nächste Box · etwa %",
+  "가장 가까운 상자 · 약 %"
+ ],
+ "Yakındaki kutular dinleniyor · Yaklaşık değer": [
+  "Nearby cases · Estimated level",
+  "附近的充电盒 · 估计电量",
+  "近くのケース · 推定残量",
+  "Estuches cercanos · Estimación",
+  "Boîtiers proches · Estimation",
+  "Nahe Cases · Schätzung",
+  "주변 케이스 · 예상 잔량"
+ ],
+ "Yalnızca bu oynatıcı için otomasyon": [
+  "Automation for this player only",
+  "仅为此播放器进行自动化",
+  "このプレーヤーにのみ自動化",
+  "Automatización sólo para este reproductor",
+  "Automatisation uniquement pour ce lecteur",
+  "Automatisierung nur für diesen Player",
+  "이 플레이어를 위한 자동화"
+ ],
+ "Yalnızca dış çerçeve, simgeler ve Dock": [
+  "External frames, icons and Dock only",
+  "仅限外框,图标和Dock",
+  "枠外,アイコンとドックのみ",
+  "Sólo el marco exterior, los iconos y el Dock",
+  "Seuls les cadres externes, les icônes et le Dock",
+  "Nur Außenrahmen, Symbole und Dock",
+  "외부 프레임, 아이콘 및 도크만"
+ ],
+ "Yalnızca dış çerçeve, simgeler ve Dock. Temizleme aracını Rüzgâr ve fizik panelinden açabilirsin.": [
+  "You can only unlock the outside frame, icons and Dock from the wind and physics panel.",
+  "只能从风力和物理板中打开清洁仪器.",
+  "カーネルの外側とアイコンとドックだけ 開けます",
+  "Sólo puedes abrir el marco exterior, los símbolos y el Dock.",
+  "Vous pouvez seulement déverrouiller le dispositif de nettoyage à partir du panneau d'éolien et de physique.",
+  "Nur die Außenrahmen, Symbole und Dock können Sie das Reinigungsgerät aus dem Wind- und Physik-Panel öffnen.",
+  "외부 프레임, 아이콘, 도크만 열 수 있습니다."
+ ],
+ "Yalnızca güvendiğin dosyaları ekle. Komutlar düğmeye bastığında hesabının yetkileriyle çalışır.": [
+  "Just add the files you trust, and when you press the commands, they'll run with your account's permission.",
+  "只需添加您所信赖的文件, 命令按下按 时会使用您的账户权限.",
+  "信頼するファイルだけ追加します コマンドはボタンを押すと アカウントの権限で動作します",
+  "Sólo añade los archivos en los que confías, y cuando pulsas el botón, las órdenes funcionan con las competencias de tu cuenta.",
+  "Ajoutez seulement les fichiers que vous avez confiance, et les commandes fonctionnent avec les autorisations de votre compte.",
+  "Wenn Sie auf den Knopf drücken, funktionieren die Befehle mit Ihren Berechtigungen.",
+  "당신이 신뢰하는 파일을 추가하면, 명령어가 버튼을 누르면"
+ ],
+ "Yalnızca kayıtta mikrofonu seçtiğinde sesini ekler.": [
+  "He only adds sound when he selects the microphone on the recording.",
+  "只有当他选择麦克风时,",
+  "録音するときに マイクを選んでみれば音が追加されます",
+  "Sólo añade su voz cuando selecciona el micrófono en la grabación.",
+  "Il ne fait sonner que lorsqu'il choisit le microphone sur l'enregistrement.",
+  "Er fügt nur das Geräusch hinzu, wenn er ein Mikrofon im Registrierungsprogramm auswählt.",
+  "음반에 마이크를 선택하면만 소리를 더할 수 있습니다."
+ ],
+ "Yalnızca yazma izni var": [
+  "I’m only authorized to write.",
+  "只有写作许可",
+  "書き込み許可のみ",
+  "Sólo tiene permiso de escribir.",
+  "Il n'y a que l'autorisation d'écrire",
+  "Nur eine Schreibgenehmigung.",
+  "글쓰기만 허용됩니다."
+ ],
+ "Yatay": [
+  "Horizontal",
+  "水平",
+  "横方向",
+  "Horizontal",
+  "Horizontal",
+  "Horizontal",
+  "가로"
+ ],
+ "Yağmur": [
+  "Rain",
+  "雨",
+  "雨",
+  "Lluvia",
+  "Pluie",
+  "Regen",
+  "비"
+ ],
+ "Yağmurlu": [
+  "It rains",
+  "雨 的",
+  "雨が降っている",
+  "Está lloviendo",
+  "Il pleut",
+  "Es regnet",
+  "비가 내리는"
+ ],
+ "Yeni kopyaları yerel olarak saklar. İşaretlenmemiş parolalar da kaydedilebilir. Pano’daki Aktif anahtarıyla durdur.": [
+  "It stores new copies locally, and you can save unmarked passwords.",
+  "能将新拷贝存储到本地,可以保存未标记的密码.",
+  "新しいコピーを本地的に保存し,未記号密码も保存できます. パネル上のアクティブキーで停止します.",
+  "Guarde las nuevas copias localmente, también puede guardar contraseñas sin marcar.",
+  "Il cache les nouvelles copies localement, il peut enregistrer des mots de passe non marqués.",
+  "Es speichert neue Kopien lokal, und es kann auch nicht gekennzeichnete Passwörter gespeichert werden.",
+  "새 복사본을 로컬로 저장하고, 표시되지 않은 비밀번호를 저장할 수 있습니다."
+ ],
+ "Yeniden Başlatma Gerekli": [
+  "Rebooting",
+  "需要重新启动",
+  "起動する",
+  "Reiniciar",
+  "Il faut redémarrer",
+  "Neustart erforderlich",
+  "다시 시작해야 합니다"
+ ],
+ "Yeniden aç": [
+  "Reopen",
+  "重新打开",
+  "開き直す",
+  "Reabrir",
+  "Rouvrir",
+  "Neu öffnen",
+  "다시 열기"
+ ],
+ "Yeniden başlat": [
+  "Starting again",
+  "重新启动",
+  "起動する",
+  "Reiniciar",
+  "Rémarrer",
+  "Neustart",
+  "다시 시작"
+ ],
+ "Yeniden dene": [
+  "Try again",
+  "再试",
+  "再試",
+  "Intentar de nuevo",
+  "Essayez à nouveau",
+  "Wieder versuchen",
+  "다시 시도"
+ ],
+ "Yenile": [
+  "Refresh",
+  "刷新",
+  "更新",
+  "Actualizar",
+  "Actualiser",
+  "Aktualisieren",
+  "새로 고침"
+ ],
+ "Yerel .lrc dosyası seç. Sözler açıkken Ada parça adını ve süresini oynatıcıdan düzenli okur. Durdurmak için sözler düğmesine tekrar bas.": [
+  "Select the local.lrc file. When words are open, Ada reads the part name and duration from the player regularly.",
+  "选择本地.lrc文件,在字幕开放时,Ada将部件名称和时间从播放器中读取.",
+  "ローカル.lrc を選択します. 文字が開いているとき,アイダは パッケージの名前と時間をプレーヤから読みます. 停止するには,再び文字ボタンを押してください.",
+  "Seleccione el archivo.lrc local. Cuando las palabras están abiertas, la isla lee regularmente el nombre y el tiempo de la pieza del reproductor.",
+  "Sélectionnez le fichier.lrc local. Il lit régulièrement le nom et la durée de l'élément à partir du lecteur lorsque les mots sont ouverts.",
+  "Wählen Sie die lokale.lrc-Datei. Wenn die Wörter offen sind, liest die Ada den Teilnamen und die Zeit regelmäßig aus dem Player.",
+  "로컬.lrc 파일을 선택하세요. 단어들이 열려 있을 때, Ada는 재생기에서 파일이 이름과 시간을 정기적으로 읽습니다. 다시 단어가 중지하기 위해"
+ ],
+ "Yerleşim": [
+  "Layout",
+  "布局",
+  "配置",
+  "Diseño",
+  "Disposition",
+  "Anordnung",
+  "배치"
+ ],
+ "Yerleşim tamamlandı": [
+  "Location completed",
+  "位置完成",
+  "配置完了",
+  "La ubicación está completa",
+  "L' emplacement est terminé",
+  "Die Lage ist abgeschlossen",
+  "위치 완료"
+ ],
+ "Yerleşimi kaydet": [
+  "Save the location",
+  "保存位置",
+  "位置を保存する",
+  "Guardar la ubicación",
+  "Enregistrer l' emplacement",
+  "Speichern Sie die Position",
+  "위치 저장"
+ ],
+ "Yeşil": [
+  "Green",
+  "绿色",
+  "緑",
+  "El verde",
+  "Le vert",
+  "Grün",
+  "녹색"
+ ],
+ "Yoğun": [
+  "Heavy",
+  "强",
+  "強",
+  "Fuerte",
+  "Forte",
+  "Stark",
+  "강함"
+ ],
+ "Yoğunluk": [
+  "Intensity",
+  "强度",
+  "強度",
+  "Intensidad",
+  "Intensité",
+  "Stärke",
+  "강도"
+ ],
+ "Yüklü sürüm": [
+  "Installed version",
+  "已安装版本",
+  "インストール済みのバージョン",
+  "Versión instalada",
+  "Version installée",
+  "Installierte Version",
+  "설치된 버전"
+ ],
+ "Yüzey": [
+  "Surface",
+  "表面",
+  "表面",
+  "Superficie",
+  "Surface",
+  "Oberfläche",
+  "표면"
+ ],
+ "Yüzeylerde birikim": [
+  "Accumulation on surfaces",
+  "表面积",
+  "表面の蓄積",
+  "El acumulación en la superficie",
+  "Accumulation de surface",
+  "Auflagerung auf der Oberfläche",
+  "표면에 축적"
+ ],
+ "Yıldızlı gece": [
+  "A night with stars",
+  "星际的夜晚",
+  "星が輝く夜",
+  "Noche con estrellas",
+  "Une nuit étoilée",
+  "Eine stjärnige Nacht",
+  "별이 있는 밤"
+ ],
+ "Zaman bilgisi okunamadı": [
+  "Time information not read",
+  "时间信息无法读取",
+  "時間情報は読み取れませんでした",
+  "No se puede leer la información del tiempo",
+  "L' information de l' heure n' a pas été lue",
+  "Zeitbestimmung nicht gelesen",
+  "시간 알림이 읽히지 못"
+ ],
+ "Zamanlı LRC dosyası aç": [
+  "Open the LRC file in time",
+  "打开时间的 LRC",
+  "タイムリー LRCファイルを開く",
+  "Abre el archivo LRC en tiempo real",
+  "Ouvrez le fichier LRC à temps",
+  "Öffnen Sie die zeitliche LRC-Datei",
+  "시간적 LRC 파일을 열"
+ ],
+ "Zamanlı şarkı sözü seç": [
+  "Choose a timed song word",
+  "选择时间的歌词",
+  "タイミングで歌詞を選択",
+  "Seleccione la palabra de canción en tiempo",
+  "Choisissez une chanson à temps",
+  "Wählen Sie das Wort \"Time\" aus",
+  "시간적 노래 단어를 선택"
+ ],
+ "Zoom, Meet ve Teams bağlantıları için takvimini bağla.": [
+  "Connect your calendar for Zoom, Meet and Teams connections.",
+  "连接你的日程来 Zoom,Meet和Teams.",
+  "ズーム,ミーティング,チームとの連絡を予定して",
+  "Enlaza su calendario para Zoom, Meet y Teams.",
+  "Connectez votre calendrier pour les connexions Zoom, Meet et Teams.",
+  "Schalten Sie Ihren Kalender für die Verbindungen Zoom, Meet und Teams.",
+  "Zoom, Meet, Teams 연결을 위해 일정을 연결하세요."
+ ],
+ "Zümrüt": [
+  "The Emerald",
+  "黄金",
+  "エメラート",
+  "Esmeralda",
+  "L'émeraude",
+  "Zümrütten",
+  "에메르트"
+ ],
+ "dakika": [
+  "One minute.",
+  "现在",
+  "待って",
+  "Un minuto",
+  "Une minute",
+  "Moment.",
+  "1분"
+ ],
+ "dk": [
+  "min",
+  "分",
+  "分",
+  "min",
+  "min",
+  "Min.",
+  "분"
+ ],
+ "gün": [
+  "d",
+  "天",
+  "日",
+  "d",
+  "j",
+  "T.",
+  "일"
+ ],
+ "için hava durumu alınsın mı?": [
+  "You want to get the weather?",
+  "让我们来看天气吗?",
+  "気候を気にするか?",
+  "¿Por qué no se hace el tiempo?",
+  "Pour le temps ?",
+  "Wird das Wetter für Sie?",
+  "날씨를 확인해 보죠?"
+ ],
+ "kayıt": [
+  "recording",
+  "记录",
+  "記録",
+  "registro",
+  "enregistrement",
+  "Aufzeichnung",
+  "기록"
+ ],
+ "kopyalandı": [
+  "It was copied",
+  "复制",
+  "複製された",
+  "copiado",
+  "copié",
+  "kopiert",
+  "복사"
+ ],
+ "kısayolunu değiştir": [
+  "Change the shortcut",
+  "改变快捷径",
+  "ショートカットを変更",
+  "Cambiar el cortocorte",
+  "Modifier le raccourci",
+  "Wechseln Sie die Abkürzung",
+  "단축을 변경"
+ ],
+ "macOS izinlerini Sistem Ayarları → Gizlilik ve Güvenlik bölümünden geri alabilirsin.": [
+  "You can retrieve macOS permissions from the System Settings → Privacy and Security section.",
+  "你可以在系统设置 →隐私和安全部分中恢复 macOS 权限.",
+  "MacOSの許可はシステム設定 →プライバシーとセキュリティから取り戻すことができます.",
+  "Puede recuperar los permisos de macOS en la sección Configuraciones del sistema → Privacidad y Seguridad.",
+  "Vous pouvez récupérer les autorisations macOS dans la section Paramètres système → Confidentialité et sécurité.",
+  "MacOS-Zulassungen können Sie im Bereich Systeminstellungen → Datenschutz und Sicherheit zurückrufen.",
+  "MacOS 권한은 시스템 설정을 → 개인 정보 보호 섹션에서 검색할 수 있습니다."
+ ],
+ "macOS medya tuşları · Etkin oynatıcı": [
+  "MacOS media buttons · Active player",
+  "macOS媒体键 · 活跃播放器",
+  "macOSメディアボタンは · アクティブプレーヤー",
+  "botones de medios macOS · Jugador activo",
+  "Les touches de médias macOS · Joueur actif",
+  "MacOS-Medien Tasten · Aktive Spieler",
+  "macOS 미디어 버튼 · 활발한 플레이어"
+ ],
+ "macOS medya tuşu gönderildi": [
+  "macOS media button has been sent",
+  "发送了 macOS媒体键",
+  "macOSメディアボタンが送信されました",
+  "se ha enviado el botón de medios macOS",
+  "le bouton média macOS a été envoyé",
+  "MacOS-Media-Taste gesendet",
+  "macOS 미디어 버튼이 전송되었습니다"
+ ],
+ "macOS pil bilgisi paylaşmadı. Kutu kapağını açıp yenile simgesine bas.": [
+  "MacOS didn't share the battery information. Open the box cover and press the new icon.",
+  "macOS 没有分享电池信息.",
+  "解読の口を開いて \"再起動\"を押します",
+  "MacOS no ha compartido información de batería.",
+  "MacOS n'a pas partagé les informations de la batterie.",
+  "MacOS hat keine Akkuinformationen weitergegeben.",
+  "macOS 배터리 정보는 공유되지 않았습니다. 박스 커버를 열고 다시 클릭하세요."
+ ],
+ "merhaba": [
+  "Hello",
+  "你好",
+  "こんにちは",
+  "Hola",
+  "Bonjour",
+  "Hallo",
+  "안녕하세요"
+ ],
+ "sa": [
+  "hr",
+  "小时",
+  "時間",
+  "h",
+  "h",
+  "Std.",
+  "시간"
+ ],
+ "saat": [
+  "The clock",
+  "时间",
+  "時計",
+  "el reloj",
+  "une heure",
+  "Uhr",
+  "시계가"
+ ],
+ "seçenekleri": [
+  "options",
+  "选项",
+  "選択",
+  "opciones",
+  "les options",
+  "Optionen",
+  "선택 사항"
+ ],
+ "· Bu kısayol seçtiğin işlemlere göre internete ve dosyalara erişebilir.": [
+  "· This shortcut can be used to access the Internet and files depending on your chosen processes.",
+  "· 根据您选择的操作,您可以访问互联网和文件.",
+  "· 選択した手順によって,このショートカットがインターネットやファイルにアクセスできます.",
+  "· Este atajo puede acceder a Internet y archivos según las operaciones que elijas.",
+  "· Ce raccourci permet d'accéder à l'Internet et aux fichiers en fonction des opérations que vous avez choisies.",
+  "· Dieser Kurzweg ist für die von Ihnen gewählten Abläufe möglich, um auf das Internet und Dateien zuzugreifen.",
+  "· 이 단축법은 당신이 선택한 작업에 따라 인터넷과 파일들을 이용할 수 있습니다."
+ ],
+ "· Rüzgârlı": [
+  "· Windy",
+  "·风",
+  "· 風が吹いている",
+  "· Viento",
+  "· Il y a du vent",
+  "· Windvoll",
+  "· 바람이"
+ ],
+ "Çakışma": [
+  "The collision",
+  "冲突",
+  "衝突",
+  "No se chocan",
+  "Le conflit",
+  "Kollision",
+  "충돌"
+ ],
+ "Çalışma": [
+  "Working",
+  "工作",
+  "作業",
+  "Trabajo",
+  "Travailler",
+  "Arbeiten",
+  "작업"
+ ],
+ "Çalıştır": [
+  "Running",
+  "运行",
+  "実行する",
+  "Aplicación",
+  "Exécuter",
+  "Laufen",
+  "실행"
+ ],
+ "Çalışıyor…": [
+  "It works...",
+  "它工作了.",
+  "効いている...",
+  "Está funcionando...",
+  "Ça marche...",
+  "Es funktioniert...",
+  "작동합니다."
+ ],
+ "Çekim iptal": [
+  "Canceling the photo",
+  "取消的截图",
+  "ダウンロード中止",
+  "Cancelación de la extracción",
+  "Le retrait annulé",
+  "Abrufen",
+  "촬영 취소"
+ ],
+ "Çelik": [
+  "Steel",
+  "钢铁",
+  "鋼",
+  "Acero",
+  "L'acier",
+  "Stahl",
+  "철강"
+ ],
+ "Çemberdeki uygulamalar": [
+  "Applications in the circle",
+  "圈中的应用",
+  "円内のアプリケーション",
+  "Aplicaciones en el círculo",
+  "Applications dans le cercle",
+  "Anwendungen in der Kreis",
+  "둥지의 응용 프로그램"
+ ],
+ "Çentik": [
+  "Notch",
+  "刘海",
+  "ノッチ",
+  "Muesca",
+  "Encoche",
+  "Notch",
+  "노치"
+ ],
+ "Çentik ekranın üst kenarına sabit.": [
+  "The beam is fixed to the top of the screen.",
+  "杆是屏幕上方的.",
+  "画面上の端に固定されている",
+  "El cuello está fijo en el borde superior de la pantalla.",
+  "Le bouton est fixe sur le haut de l'écran.",
+  "Die Schraube ist fest auf dem oberen Bildschirmrand.",
+  "은 화면의 위쪽에 고정되어 있습니다."
+ ],
+ "Çisenti": [
+  "Drizzle",
+  "毛毛雨",
+  "霧雨",
+  "Llovizna",
+  "Bruine",
+  "Nieselregen",
+  "이슬비"
+ ],
+ "Çizgi görünen değerler için macOS bilgi paylaşmadı.": [
+  "MacOS did not share information for the values that appear in the line.",
+  "对于图表的值,macOS没有分享信息.",
+  "図が表示される値については macOSは情報を共有していません.",
+  "MacOS no compartió información para los valores que la línea ve.",
+  "MacOS n'a pas partagé d'informations sur les valeurs que la ligne peut afficher.",
+  "MacOS hat keine Informationen für die angezeigten Werte des Zeitrahms geteilt.",
+  "이 라인에서 보이는 값에 대해 macOS는 정보를 공유하지 않았습니다."
+ ],
+ "Çık": [
+  "Quit",
+  "退出",
+  "終了",
+  "Salir",
+  "Quitter",
+  "Beenden",
+  "종료"
+ ],
+ "Çık ve Yeniden Aç": [
+  "Quit and reopen",
+  "退出并重新打开",
+  "終了して再度開く",
+  "Salir y volver a abrir",
+  "Quitter et rouvrir",
+  "Beenden und neu öffnen",
+  "종료 후 다시 열기"
+ ],
+ "Önceki": [
+  "Previously",
+  "之前的",
+  "前回",
+  "Anterior",
+  "Avant",
+  "Früher",
+  "이전"
+ ],
+ "Önizle · Sürükle · Esc ile iptal et": [
+  "Drag to place · Esc to exit",
+  "拖放窗口 · 按 Esc 退出",
+  "ドラッグで配置 · Esc で終了",
+  "Arrastra para colocar · Esc para salir",
+  "Glisser pour placer · Échap pour quitter",
+  "Ziehen zum Platzieren · Esc zum Beenden",
+  "드래그하여 배치 · Esc로 종료"
+ ],
+ "Önümüzdeki 24 saat içinde bağlantılı etkinlik bulunamadı.": [
+  "No connected activity for the next 24 hours.",
+  "在接下来的24小时内,没有任何相关活动.",
+  "関連活動が 24時間以内に見つかりませんでした",
+  "No hubo actividad relacionada en las próximas 24 horas.",
+  "Aucune activité connexe n'a été trouvée dans les 24 heures qui suivent.",
+  "Es gab keine vernetzten Aktivitäten in den nächsten 24 Stunden.",
+  "24시간 동안 연결된 활동은 없었습니다."
+ ],
+ "Örneğin, görselleri topluca dönüştürmek için kendi hazırladığın bir dosyayı ekle. Araçlar → Otomasyonlar bölümünden çalıştırabilirsin.": [
+  "For example, add a file you've prepared to convert the visuals into a bundle. You can run it from the tools → automation section.",
+  "例如,添加一个你自己编制的文件来将视图集成.",
+  "例えば,自分の作ったファイルを追加して 視覚を集めて変換します.",
+  "Por ejemplo, añade un archivo que usted mismo haya preparado para convertir las imágenes en conjunto.",
+  "Par exemple, ajoutez un fichier que vous avez préparé pour convertir les visuels en masse. Vous pouvez le faire partir de la section Tools → Automation.",
+  "Zum Beispiel, fügen Sie eine von Ihnen selbst erstellte Datei hinzu, um die Visualisierungen in Massen zu verwandeln.",
+  "예를 들어, 직접 만든 파일을 추가하여 시각을 집단으로 변환해 보세요."
+ ],
+ "Özel komutlar": [
+  "Custom commands",
+  "自定义命令",
+  "カスタムコマンド",
+  "Comandos propios",
+  "Commandes personnalisées",
+  "Eigene Befehle",
+  "사용자 명령"
+ ],
+ "Üst ortaya sıfırla": [
+  "Up and down",
+  "顶部的零",
+  "上から0に",
+  "Reponer arriba y abajo",
+  "Remplissez le dessus",
+  "Spitzen- und Null",
+  "상위에서 0을 표시"
+ ],
+ "Üzerine gelince açık oynatıcıları ve etkin sekmedeki videoyu sorgular. macOS gerekirse oynatıcı başına Otomasyon izni ister.": [
+  "When it comes to the open players and the video on the active tab, macOS will ask for Automattic permission per player if necessary.",
+  "对于开放的播放器和主动页面上的视频, macOS需要自动化许可.",
+  "オンに来たとき,開いているプレーヤーと有効タブにあるビデオを尋ねます. macOSは必要に応じて,プレーヤーの自動化許可を求めます.",
+  "Cuando se trata de los reproductores abiertos y el video en la pestaña activa, macOS pide permiso de automatización para cada reproductor si es necesario.",
+  "Quand il arrive, il demande les lecteurs ouverts et la vidéo sur la tab active. macOS demande l'autorisation d'automatisation pour chaque lecteur si nécessaire.",
+  "Wenn es darum geht, die offenen Player und das Video im aktiven Tab zu befragen, wird macOS nach Automatisierung der Player verlangt.",
+  "MacOS는 열중된 플레이어를 검색하고, 활성 탭의 비디오를 요청합니다. macOS은 필요한 경우 플레이어 başına 자동화 권한을 요구합니다."
+ ],
+ "Üç sütun": [
+  "Three columns",
+  "三个列",
+  "3つの列",
+  "Tres columnas",
+  "Trois colonnes",
+  "Drei Spalten",
+  "세 개의 열"
+ ],
+ "İmleçle temizle": [
+  "Clean with the pointer",
+  "用指针清除",
+  "指示器で掃除する",
+  "Limpiar con el eje",
+  "Nettoyer avec un pointer",
+  "Mit dem Schaltfläche zu reinigen",
+  "지표로 청소"
+ ],
+ "İmza veya paket bilgileri geçersiz. Kurucu açılmadı.": [
+  "Signature or package information is invalid.",
+  "签名或包邮信息是不有效的.",
+  "署名やパッケージ情報は無効です インストーラーが開かれていません",
+  "La firma o el paquete de información no son válidos.",
+  "Les signatures ou les informations de paquets sont vaines.",
+  "Unterschrift oder Paketinformationen sind nicht gültig.",
+  "서명이나 패키지 정보는 유효하지 않습니다. 설치가 열리지 않았습니다."
+ ],
+ "İnci": [
+  "Pearl",
+  "珍珠",
+  "パール",
+  "Perla",
+  "Perle",
+  "Perle",
+  "진주"
+ ],
+ "İndiriliyor…": [
+  "Downloading…",
+  "正在下载…",
+  "ダウンロード中…",
+  "Descargando…",
+  "Téléchargement…",
+  "Wird geladen…",
+  "다운로드 중…"
+ ],
+ "İndirilsin mi?": [
+  "Download?",
+  "下载？",
+  "ダウンロードしますか？",
+  "¿Descargar?",
+  "Télécharger ?",
+  "Herunterladen?",
+  "다운로드할까요?"
+ ],
+ "İptal": [
+  "Canceling",
+  "取消",
+  "キャンセル",
+  "Cancelación",
+  "Annuler",
+  "Abgesagt",
+  "취소"
+ ],
+ "İptal edildi": [
+  "Cancelled",
+  "取消",
+  "キャンセル",
+  "Cancelado",
+  "Annulé",
+  "Abgesagt",
+  "취소되었습니다"
+ ],
+ "İzin açık göründüğü halde çalışmıyorsa Ada’yı yeniden aç. Sistem Ayarları’nda eski kopya kayıtlıysa aşağıdaki uygulamayı seç.": [
+  "If the permission appears open but does not work, reopen Ada .",
+  "如果允许开放,但它看起来不正常,请重新打开 Ada .",
+  "許可が開いているようで動作していない場合は, Ada を再開します.システム設定に古いコピーがある場合,以下のアプリケーションを選択してください.",
+  "Si el permiso parece abierto pero no funciona, vuelve a abrir Ada .",
+  "Si la permission semble ouverte mais ne fonctionne pas, réouvrez Ada . Si l'ancienne copie est enregistrée dans les paramètres système, choisissez l'application ci-dessous.",
+  "Wenn die Berechtigung offen erscheint, aber nicht funktioniert, öffnen Sie die Ada erneut. Wählen Sie die folgende Anwendung, wenn eine alte Kopie in den System-Einstellungen gespeichert ist.",
+  "권한이 열려있지만 작동하지 않는 경우 Ada 를 다시 열고, 시스템 설정을 통해 이전 복사본을 등록하면 아래의 응용 프로그램을 선택하십시오."
+ ],
+ "İzin gerekli": [
+  "Permission required",
+  "需要许可",
+  "許可が必要",
+  "Se requiere permiso",
+  "Permis requis",
+  "Erlaubnis erforderlich",
+  "허가 필요"
+ ],
+ "İzin kurulumunu aç": [
+  "Open the permission setting",
+  "打开权限设置",
+  "許可設定を開く",
+  "Desbloquear la configuración de permisos",
+  "Ouvrez l'installation des autorisations",
+  "Eröffnen Sie die Berechtigungsinstellung",
+  "권한 설정을 열"
+ ],
+ "İzin ver": [
+  "Allow",
+  "允许",
+  "許可",
+  "Permitir",
+  "Autoriser",
+  "Erlauben",
+  "허용"
+ ],
+ "İzin verdikten sonra Eject’i tekrar seç.": [
+  "After giving permission, select Eject i again.",
+  "允许后,再选择 Eject i.",
+  "許可後,Eject i を選択してください.",
+  "Después de haber permitido, seleccione Eject i nuevamente.",
+  "Après avoir donné votre permission, choisissez Eject i à nouveau.",
+  "Wählen Sie Eject i erneut, nachdem Sie die Erlaubnis erteilt haben.",
+  "허락을 받은 후 다시 Eject i를 선택하세요."
+ ],
+ "İzin verildiğinde otomatik bağlanır.": [
+  "It automatically connects when it's allowed.",
+  "如果允许,它会自动连接.",
+  "許可されたら自動接続します",
+  "Cuando se le permite, se conecta automáticamente.",
+  "Il se connecte automatiquement si vous le permettez.",
+  "Wenn er es erlaubt, wird es automatisch angeschlossen.",
+  "허락되면 자동으로 연결됩니다."
+ ],
+ "İzinler ve kullanım amaçları": [
+  "Permissions and purposes",
+  "许可证和使用目的",
+  "許可と使用目的",
+  "Permites y finalidades",
+  "Autorisations et finalités",
+  "Berechtigungen und Verwendungszwecke",
+  "사용 권한 및 목적"
+ ],
+ "İşlem tamamlandı.": [
+  "The transaction is complete.",
+  "交易完成.",
+  "取引完了",
+  "El proceso está terminado.",
+  "L'opération est terminée.",
+  "Die Abwicklung ist abgeschlossen.",
+  "이 작업이 완료되었습니다."
+ ],
+ "Şehir seç": [
+  "Choose city",
+  "选择城市",
+  "都市を選択",
+  "Elegir ciudad",
+  "Choisir la ville",
+  "Stadt wählen",
+  "도시 선택"
+ ],
+ "Şehir seç veya hazır bir efekt dene.": [
+  "Choose a city or try a ready-made effect.",
+  "选择城市,或者试一下做好效果.",
+  "都市を選んでください. または,準備された効果を試してください.",
+  "Elige la ciudad o prueba un efecto listo.",
+  "Choisissez la ville ou essayez un effet prêt.",
+  "Wählen Sie die Stadt oder versuchen Sie einen fertiggestellten Effekt.",
+  "도시를 선택하거나, 준비된 효과를 시도해보세요."
+ ],
+ "Şehir seçimi": [
+  "Select the city",
+  "城市的选择",
+  "都市を選択",
+  "Selección de ciudad",
+  "Sélection de ville",
+  "Stadtwahl",
+  "도시 선택"
+ ],
+ "Şekil": [
+  "Shape",
+  "形状",
+  "形状",
+  "Forma",
+  "Form",
+  "Form",
+  "모양"
+ ],
+ "Şifreli arşivi aç": [
+  "Open the encrypted archive",
+  "打开加密档案",
+  "暗号化されたアーカイブを開く",
+  "Abre el archivo encriptado",
+  "Ouvrez l'archivage crypté",
+  "Öffnen Sie das verschlüsselte Archiv",
+  "암호화된 아카이브를 열"
+ ],
+ "Şifreli pano arşivi Anahtar Zinciri kullanır. Hava durumu ve güncelleme denetimi internet bağlantısı için ayrıca onay ister.": [
+  "The encrypted panel files use a Keychain, and the weather and update control also requires confirmation for an internet connection.",
+  "密码板使用了钥匙链,天气和更新控制也需要确认互联网连接.",
+  "暗号化されたパネルはキーチェーンの使用で 天気と更新の監視が インターネット接続に同意を求めます",
+  "El panel encriptado utiliza un archivo de la cadena de claves, y el control del tiempo y las actualizaciones también requiere una verificación para la conexión a Internet.",
+  "Le panneau crypté utilise la chaîne de clés, et le contrôle des conditions météo et des mises à jour demande également une confirmation pour une connexion Internet.",
+  "Das verschlüsselte Panel-Archiv verwendet einen Schlüsselketten, und die Wetter- und Updateüberwachung verlangt auch eine Zustimmung für den Internetanschluss.",
+  "암호화된 패널은 키 체인을 사용하며, 날씨와 업데이트 관리에 있어서 인터넷 연결을 위한 승인도 요구합니다."
+ ],
+ "Şifreli pano kaydı başarısız": [
+  "Encrypted panel recording failed",
+  "密码板记录失败",
+  "暗号化されたパネル記録失敗",
+  "No se logró registrar el panel encriptado",
+  "Panneau enregistré par cryptage échoué",
+  "Verschlüsselte Schaltplatten-Erfassung fehlgeschlagen",
+  "암호화된 패널 기록 실패"
+ ],
+ "Şifreli saklama veya çıkışta silme": [
+  "Encrypt or clear on quit",
+  "加密存储或退出时清空",
+  "暗号化保存または終了時に削除",
+  "Cifrar o borrar al salir",
+  "Chiffrer ou effacer en quittant",
+  "Verschlüsseln oder beim Beenden löschen",
+  "암호화 저장 또는 종료 시 삭제"
+ ],
+ "Şimdi": [
+  "Now",
+  "现在",
+  "今",
+  "Ahora",
+  "Maintenant",
+  "Jetzt",
+  "지금"
+ ],
+ "şimdi": [
+  "Now",
+  "现在",
+  "今",
+  "Ahora",
+  "Je suis là.",
+  "Jetzt",
+  "이제"
+ ],
+ "” için kullanılıyor.": [
+  "It's used for .",
+  "是用于",
+  "に使用されます.",
+  "Se usa para .",
+  "Il est utilisé pour .",
+  "Es wird für verwendet.",
+  "을 위해 사용된다."
+ ],
+ "⌘, ⌥ veya ⌃ ile birlikte bir tuşa bas.": [
+  "Press a button with , or .",
+  ", 或 按一键.",
+  ", ,または と鍵を押す",
+  "Presione un teclado con , o .",
+  "Appuyez sur un bouton avec , ou .",
+  "Drücken Sie einen Taste mit , oder .",
+  ", 또는 와 함께 버튼을 누르세요."
+ ],
+ "⌘1–9  Kopyala": [
+  "Copy 1 9",
+  "1 9复制",
+  "1 9をコピーする",
+  "Copia 1 9",
+  "Copiez 1 9",
+  "Kopieren 1 9",
+  "1 9 복사"
+ ],
+ "⌘C ile bir metin, görsel veya dosya kopyala": [
+  "Copy text, visual or file with C",
+  "C使用复制文字,视觉或文件",
+  "Cでテキスト,映像,ファイルをコピーする",
+  "Copie un texto, una imagen o un archivo con C",
+  "Copiez un texte, une image ou un fichier avec C",
+  "Kopieren Sie Text, Bild oder Datei mit C",
+  "C로 텍스트, 시각 또는 파일을 복사"
+ ],
+ "⏏ Eject": [
+  "Eject",
+  "排放",
+  "エクジェット",
+  "Eject",
+  "Éjecter",
+  "Eject",
+  "Eject"
+ ],
+ "♪ Sözler": [
+  "♪ Lyrics",
+  "♪ 歌词",
+  "♪ 歌詞",
+  "♪ Letra",
+  "♪ Paroles",
+  "♪ Liedtext",
+  "♪ 가사"
+ ],
+ "✓ Kulaklık bağlandı": [
+  "✓ Connected",
+  "✓ 已连接",
+  "✓ 接続済み",
+  "✓ Conectado",
+  "✓ Connecté",
+  "✓ Verbunden",
+  "✓ 연결됨"
+ ]
+}

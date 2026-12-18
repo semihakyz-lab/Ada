@@ -72,9 +72,9 @@ final class UpdateController {
     func check(_ entry:NSMenuItem){
         guard !busy else{return}
         busy=true
-        guard Consent.ask("Ada güncellemeleri denetlensin mi?","GitHub’a son sürüm için bir istek gönderilir. GitHub IP adresini görür. Pano, not ve cihaz bilgilerin eklenmez. İndirme ayrıca onaylanır.") else{busy=false;return}
+        guard Consent.ask(L("Ada güncellemeleri denetlensin mi?"),L("GitHub’a son sürüm için bir istek gönderilir. GitHub IP adresini görür. Pano, not ve cihaz bilgilerin eklenmez. İndirme ayrıca onaylanır.")) else{busy=false;return}
         let title=entry.title
-        entry.title="Güncellemeler denetleniyor…"
+        entry.title=L("Güncellemeler denetleniyor…")
         Task { @MainActor in
             defer{entry.title=title;self.busy=false}
             @MainActor func alert(_ title:String,_ detail:String){
@@ -87,17 +87,17 @@ final class UpdateController {
                 guard let build=Int(Bundle.main.infoDictionary?["CFBundleVersion"] as? String ?? ""),
                       let version=Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String else{throw UpdateError.invalid}
                 guard release.newer(than:build,version:version) else{
-                    alert("\(ReleasePolicy.title(version))","Daha yeni bir kararlı sürüm bulunamadı.");return
+                    alert("\(ReleasePolicy.title(version))",L("Daha yeni bir kararlı sürüm bulunamadı."));return
                 }
-                guard Consent.ask("\(ReleasePolicy.title(release.version)) indirilsin mi?","Yüklü sürüm \(version). GitHub’dan doğrulanmış kurucu indirilecek. Kurucu açılınca Ada kapanacak. Kurulumu son adımda sen başlatırsın.") else{return}
-                entry.title="\(ReleasePolicy.title(release.version)) indiriliyor…"
+                guard Consent.ask(ReleasePolicy.title(release.version)+" · "+L("İndirilsin mi?"),L("Yüklü sürüm")+" "+version+". "+L("GitHub’dan doğrulanmış kurucu indirilecek. Kurucu açılınca Ada kapanacak. Kurulumu son adımda sen başlatırsın.")) else{return}
+                entry.title=ReleasePolicy.title(release.version)+" · "+L("İndiriliyor…")
                 let app=try await ReleaseTransport.prepare(release)
                 try await Self.launch(app)
                 NSApp.terminate(nil)
             }catch UpdateError.invalid{
-                alert("Güncelleme doğrulanamadı","İmza veya paket bilgileri geçersiz. Kurucu açılmadı.")
+                alert(L("Güncelleme doğrulanamadı"),L("İmza veya paket bilgileri geçersiz. Kurucu açılmadı."))
             }catch{
-                alert("Güncelleme tamamlanamadı","GitHub yayınına erişilemedi veya kurucu açılamadı. Mevcut sürüm korunuyor.")
+                alert(L("Güncelleme tamamlanamadı"),L("GitHub yayınına erişilemedi veya kurucu açılamadı. Mevcut sürüm korunuyor."))
             }
         }
     }

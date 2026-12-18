@@ -1,0 +1,73 @@
+<!doctype html><html lang="tr"><meta charset="utf-8"><title>Ada · Yerleşim simülasyonu</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0e1219;color:white;font:14px -apple-system,system-ui,sans-serif;display:grid;place-content:center;min-height:100vh}
+header,footer{display:flex;align-items:center;gap:12px;margin:16px 0}strong{font-size:18px}small{color:#aabbd0}
+button,select{background:#263343;color:#fff;padding:9px 13px;border:0;border-radius:11px;font:inherit;cursor:pointer}
+#change{margin-left:auto;background:#8af5d9;color:#0e2431;font-weight:600}
+main{width:963px;height:480px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 90% 70%,#a46a80,transparent 60%),linear-gradient(150deg,#355e83,#19162f)}
+article,section{position:absolute;inset:0;pointer-events:none;z-index:10}
+section{border:1px solid #fff9;background:#ffffff06;display:grid;place-content:center}
+mark{background:#0a141de3;color:white;padding:6px 13px;border-radius:20px}
+section.hit,section.used{background:#74fddc28;border-color:#8affe0}
+aside{position:absolute;color:#182234;border-radius:13px;box-shadow:0 8px 30px #01041540;overflow:hidden;background:#f3f4f8;user-select:none}
+h3{margin:0;background:#e2e5eb;cursor:grab;line-height:44px;text-align:center;touch-action:none}
+h3:before{content:"";float:left;margin:17px 0 0 14px;border-radius:50%;width:11px;height:11px;background:#ff635c;box-shadow:18px 0 #fbc849,36px 0 #37cd56}
+p{height:10px;background:#cbd3e0;margin:18px 28px;border-radius:8px}p:nth-child(odd){width:52%}
+output{font:12px monospace;margin-left:auto;color:#98efd9}
+</style>
+<header><strong>Ada</strong><span id="title"></span><small>Simülasyon · 963 × 480 pt</small><button id="change"></button><select id="lang"></select></header>
+<main><article></article></main><footer><span id="help"></span><output></output></footer>
+<script>
+const layouts=FRAMES_HERE,labels=LABELS_HERE,names=['Türkçe','English','简体中文','日本語','Español','Français','Deutsch','한국어']
+const $=s=>document.querySelector(s),guide=$('article'),main=$('main'),windows=[]
+let mode=0,drag=null,slots=[],hit=-1,depth=3
+const box=(el,r)=>Object.assign(el.style,{left:r[0]+'px',top:r[1]+'px',width:r[2]+'px',height:r[3]+'px'})
+const rect=el=>[el.offsetLeft,el.offsetTop,el.offsetWidth,el.offsetHeight]
+const report=()=>$('output').textContent=windows.map((w,i)=>'ABC'[i]+' '+rect(w).join(',')).join('   ')
+function draw(){
+ const l=labels[$('#lang').selectedIndex]
+ $('#title').textContent=l[0];$('#change').textContent=l[1];$('#help').textContent=l[2]
+ guide.replaceChildren()
+ layouts[mode].forEach((r,i)=>{
+  const cell=document.createElement('section'),mark=document.createElement('mark')
+  mark.textContent=(i+1)+' · '+(slots[i]===undefined?l[3]:'✓ '+'ABC'[slots[i]])
+  cell.className=hit===i?'hit':slots[i]===undefined?'':'used'
+  box(cell,r);cell.append(mark);guide.append(cell)
+ });report()
+}
+names.forEach(n=>$('#lang').add(new Option(n,n)))
+$('#lang').onchange=draw
+$('#change').onclick=()=>{if(!guide.hidden)mode=(mode+1)%layouts.length;guide.hidden=false;slots=[];draw()}
+for(let i=0;i<3;i++){
+ const w=document.createElement('aside')
+ w.innerHTML='<h3>'+['A · Finder','B · Safari','C · Mail'][i]+'</h3>'+'<p></p>'.repeat(6)
+ box(w,[390-i*24,100-i*15,405,300]);main.append(w);windows.push(w)
+ w.firstChild.onpointerdown=e=>{
+  if(guide.hidden)return
+  drag={i,w,r:rect(w),x:e.clientX,y:e.clientY}
+  w.style.zIndex=++depth;guide.style.zIndex=depth+1
+ }
+}
+onpointermove=e=>{
+ if(!drag)return
+ let {r,w,x,y}=drag
+ box(w,[r[0]+e.clientX-x,r[1]+e.clientY-y,...r.slice(2)])
+ let m=main.getBoundingClientRect(),a=e.clientX-m.left,b=e.clientY-m.top
+ hit=layouts[mode].findIndex(([x,y,w,h])=>a>=x&&a<x+w&&b>=y&&b<y+h);draw()
+}
+onpointerup=()=>{
+ if(!drag)return
+ if(hit>=0){
+  delete slots[slots.indexOf(drag.i)];slots[hit]=drag.i
+  box(drag.w,layouts[mode][hit])
+ }else box(drag.w,drag.r)
+ drag=null;hit=-1;draw()
+ if(layouts[mode].every((_,i)=>slots[i]!==undefined))guide.hidden=true
+}
+onkeydown=e=>{
+ if(e.key!=='Escape')return
+ if(drag)box(drag.w,drag.r)
+ drag=null;guide.hidden=true;hit=-1;report()
+}
+draw()
+</script></html>

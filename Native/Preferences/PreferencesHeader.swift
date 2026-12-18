@@ -13,7 +13,7 @@ private struct WindowControls: NSViewRepresentable {
                 button.setFrameOrigin(NSPoint(x:CGFloat(index)*21,y:round((frame.height-button.frame.height)/2)))
                 button.target=self
                 button.action=index==0 ? #selector(closePanel) : #selector(minimizePanel)
-                button.toolTip=index==0 ? "Tercihleri kapat" : "Simge durumuna küçült"
+                button.toolTip=index==0 ? L("Tercihleri kapat") : L("Simge durumuna küçült")
                 addSubview(button)
             }
         }
@@ -42,18 +42,18 @@ struct PreferencesHeader: View {
             HStack(spacing:7) {
                 Capsule().fill(Color.mint).frame(width:19,height:11)
                 Text("Ada").font(.system(size:16,weight:.bold,design:.rounded))
-                Text("Tercihler").foregroundColor(.secondary).font(.system(size:14,weight:.medium))
+                Text(L("Tercihler")).foregroundColor(.secondary).font(.system(size:14,weight:.medium))
             }.allowsHitTesting(false)
             HStack {
                 WindowControls().frame(width:38,height:24)
                 Spacer()
                 Button(action:toggle) {
-                    Label("Gizle / göster",systemImage:"eye")
+                    Label(L("Gizle / göster"),systemImage:"eye")
                         .font(.system(size:11,weight:.medium))
                         .padding(.horizontal,11).frame(height:28)
                         .background(Capsule().fill(Color.white.opacity(hovering ? 0.18 : 0.09)))
                 }.buttonStyle(.plain).onHover { hovering=$0 }
-                 .help("Ada’yı gizle veya göster")
+                 .help(L("Ada’yı gizle veya göster"))
             }
         }.frame(height:32)
     }

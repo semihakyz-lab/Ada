@@ -14,3 +14,6 @@ s=s.replace('</style>',metal+'</style>',1)
 Path('Ada.html').write_text(s.replace('DEMO_HERE',''))
 Path('../Ada-Onizleme.html').write_text(s.replace('DEMO_HERE',Path('demo.js').read_text()))
 Path('Wheel.html').write_text(Path('wheel.template').read_text().replace('</style>',metal+'</style>',1).replace('ICONS_HERE',Path('icons.json').read_text()))
+
+from localize import generate
+generate()

@@ -55,7 +55,7 @@ final class QuickTools: ObservableObject {
         if seconds > 0 {
             var token=IOPMAssertionID(0)
             if IOPMAssertionCreateWithName(kIOPMAssertionTypePreventUserIdleSystemSleep as CFString,
-                    IOPMAssertionLevel(kIOPMAssertionLevelOn),"Ada · Odak turu" as CFString,&token)==kIOReturnSuccess {
+                    IOPMAssertionLevel(kIOPMAssertionLevelOn),L("Ada · Odak turu") as CFString,&token)==kIOReturnSuccess {
                 focusAssertion=token
                 stopTimer=Timer.scheduledTimer(withTimeInterval:min(seconds,86400),repeats:false){[weak self] _ in self?.focusLease(seconds:0)}
             }
@@ -70,8 +70,8 @@ final class QuickTools: ObservableObject {
         if awake { IOPMAssertionRelease(assertion);awake=false;companion.hide() }
         else {
             awake=IOPMAssertionCreateWithName(kIOPMAssertionTypePreventUserIdleDisplaySleep as CFString,
-                IOPMAssertionLevel(kIOPMAssertionLevelOn),"Ada · Uyanık tut" as CFString,&assertion)==kIOReturnSuccess
-            if awake {companion.show()} else {result="Uyku engellenemedi."}
+                IOPMAssertionLevel(kIOPMAssertionLevelOn),L("Ada · Uyanık tut") as CFString,&assertion)==kIOReturnSuccess
+            if awake {companion.show()} else {result=L("Uyku engellenemedi.")}
         }
         onChange()
     }
@@ -182,22 +182,22 @@ final class QuickTools: ObservableObject {
     func addScript(){
         let chooser=NSOpenPanel()
         chooser.allowsMultipleSelection=false
-        chooser.message="Kendi oluşturduğun .sh, .applescript veya .scpt dosyasını seç."
+        chooser.message=L("Kendi oluşturduğun .sh, .applescript veya .scpt dosyasını seç.")
         guard chooser.runModal() == .OK,let url=chooser.url else{return}
-        guard ["sh","applescript","scpt"].contains(url.pathExtension.lowercased()) else {result="Dosya türü desteklenmiyor.";return}
+        guard ["sh","applescript","scpt"].contains(url.pathExtension.lowercased()) else {result=L("Dosya türü desteklenmiyor.");return}
         if !scripts.contains(url.path){scripts.append(url.path);saveScripts()}
     }
     func saveScripts(){UserDefaults.standard.set(scripts,forKey:"userScripts");onChange()}
     func run(_ path:String){
-        guard scripts.contains(path),FileManager.default.fileExists(atPath:path) else {result="Dosya bulunamadı.";return}
-        guard Consent.ask("Komut çalıştırılsın mı?",path+"\nBu dosya kullanıcı hesabının yetkileriyle verilere ve ağa erişebilir.") else{return}
+        guard scripts.contains(path),FileManager.default.fileExists(atPath:path) else {result=L("Dosya bulunamadı.");return}
+        guard Consent.ask(L("Komut çalıştırılsın mı?"),path+"\nBu dosya kullanıcı hesabının yetkileriyle verilere ve ağa erişebilir.") else{return}
         let task=Process()
         task.executableURL=URL(fileURLWithPath:path.lowercased().hasSuffix(".sh") ? "/bin/sh":"/usr/bin/osascript")
         task.arguments=[path];task.standardInput=FileHandle.nullDevice
         task.terminationHandler={ [weak self] process in
-            DispatchQueue.main.async {self?.result=process.terminationStatus==0 ? "İşlem tamamlandı." : "Komut hata döndürdü."}
+            DispatchQueue.main.async {self?.result=process.terminationStatus==0 ? L("İşlem tamamlandı.") : L("Komut hata döndürdü.")}
         }
-        do{try task.run();result="Çalışıyor…"}catch{result=error.localizedDescription}
+        do{try task.run();result=L("Çalışıyor…")}catch{result=error.localizedDescription}
     }
 #endif
     func refreshWeather(){

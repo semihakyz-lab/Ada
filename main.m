@@ -9,6 +9,14 @@
 #import <Carbon/Carbon.h>
 #import <ImageIO/ImageIO.h>
 
+static NSBundle *AdaStrings;
+static NSString *AL(NSString *key) {
+    return [AdaStrings localizedStringForKey:key value:key table:nil];
+}
+static NSString *AdaPage(NSString *name){
+    NSString *path=[AdaStrings pathForResource:name ofType:@"html"] ?: [NSBundle.mainBundle pathForResource:name ofType:@"html"];
+    return [NSString stringWithContentsOfFile:path encoding:NSUTF8StringEncoding error:nil];
+}
 #include "Views.h"
 #include "DropPanel.h"
 #include "CaseScan.h"
@@ -134,7 +142,7 @@ extern int32_t AdaDeferQuit(void), AdaScreenAccess(void);
             NSMutableArray *objects=[NSMutableArray array];
             if(raw[@"files"]){
                 for(NSString *file in raw[@"files"]){
-                    if(![NSFileManager.defaultManager fileExistsAtPath:file]){[self send:@"Dosya bulunamadı"];return NO;}
+                    if(![NSFileManager.defaultManager fileExistsAtPath:file]){[self send:AL(@"Dosya bulunamadı")];return NO;}
                     [objects addObject:[NSURL fileURLWithPath:file]];
                 }
             } else {
@@ -158,15 +166,15 @@ extern int32_t AdaDeferQuit(void), AdaScreenAccess(void);
             NSString *receiptPath=[NSHomeDirectory() stringByAppendingPathComponent:@"Library/Application Support/AdaIsland/accepted-terms.txt"];
             NSString *receipt=[NSString stringWithContentsOfFile:receiptPath encoding:NSUTF8StringEncoding error:nil];
             if(![receipt isEqual:terms]){
-            NSAlert *a=[NSAlert new];a.messageText=@"Ada · Kullanım ve gizlilik koşulları";
-            a.informativeText=@"Kabul etmek isteğe bağlı izinleri açmaz.";
+            NSAlert *a=[NSAlert new];a.messageText=AL(@"Ada · Kullanım ve gizlilik koşulları");
+            a.informativeText=AL(@"Kabul etmek isteğe bağlı izinleri açmaz.");
             NSScrollView *scroll=[[NSScrollView alloc]initWithFrame:NSMakeRect(0,0,520,320)];
             scroll.hasVerticalScroller=YES;
             NSTextView *text=[[NSTextView alloc]initWithFrame:scroll.contentView.bounds];
             text.editable=NO;text.string=terms;text.font=[NSFont systemFontOfSize:13];
             text.verticallyResizable=YES;text.textContainer.widthTracksTextView=YES;
             scroll.documentView=text;a.accessoryView=scroll;
-            [a addButtonWithTitle:@"Çık"];[a addButtonWithTitle:@"Kabul et ve devam et"];
+            [a addButtonWithTitle:AL(@"Çık")];[a addButtonWithTitle:AL(@"Kabul et ve devam et")];
             [NSApp activateIgnoringOtherApps:YES];
             if([a runModal]!=NSAlertSecondButtonReturn){[NSApp terminate:nil];return;}
             }
@@ -241,7 +249,7 @@ extern int32_t AdaDeferQuit(void), AdaScreenAccess(void);
     }];
     [NSNotificationCenter.defaultCenter addObserver:self selector:@selector(nativeEvent:) name:@"AdaNative" object:nil];
     AdaInstall((__bridge void *)panel,AdaPin);
-    [web loadHTMLString:[NSString stringWithContentsOfFile:[NSBundle.mainBundle pathForResource:@"Ada" ofType:@"html"] encoding:NSUTF8StringEncoding error:nil] baseURL:nil];
+    [web loadHTMLString:AdaPage(@"Ada") baseURL:nil];
     [NSWorkspace.sharedWorkspace.notificationCenter addObserver:self selector:@selector(dismissWheel:) name:NSWorkspaceActiveSpaceDidChangeNotification object:nil];
     [NSWorkspace.sharedWorkspace.notificationCenter addObserver:self selector:@selector(dismissWheel:) name:NSWorkspaceSessionDidResignActiveNotification object:nil];
     mediaQueue=dispatch_queue_create("local.ada.media",DISPATCH_QUEUE_SERIAL);
@@ -262,7 +270,7 @@ extern int32_t AdaDeferQuit(void), AdaScreenAccess(void);
 - (void)webViewWebContentProcessDidTerminate:(WKWebView *)view {
     if(view==wheelWeb){[self closeWheel];wheelReady=NO;wheel.contentView=nil;wheelWeb=nil;wheel=nil;return;}
     [self stopCamera];[self placeHandles:@[]];ready=NO;showingMedia=NO;mediaEpoch++;hoverStart=0;
-    [view loadHTMLString:[NSString stringWithContentsOfFile:[NSBundle.mainBundle pathForResource:@"Ada" ofType:@"html"] encoding:NSUTF8StringEncoding error:nil] baseURL:nil];
+    [view loadHTMLString:AdaPage(@"Ada") baseURL:nil];
 }
 - (void)layout {
     NSString *shape=[NSUserDefaults.standardUserDefaults dictionaryForKey:@"style"][@"shape"]?:@"auto";
@@ -367,20 +375,20 @@ extern int32_t AdaDeferQuit(void), AdaScreenAccess(void);
             NSData *data=[pb dataForType:type];
             if(!data.length) continue;
             size+=data.length;
-            if(size>32*1024*1024){ [self send:@"32 MB sınırı"]; return; }
+            if(size>32*1024*1024){ [self send:AL(@"32 MB sınırı")]; return; }
             raw[type]=data;
         }
         if(!raw.count){
             if(!pb.types.count && clipRetries++<2){change=-1;return;}
-            clipIssue=pb.types.count?@"Bu pano biçimi okunamadı":@"Pano erişimini macOS ayarlarından kontrol et";
+            clipIssue=pb.types.count?AL(@"Bu pano biçimi okunamadı"):AL(@"Pano erişimini macOS ayarlarından kontrol et");
             if(expanded)[self send:clipIssue];
             return;
         }
         NSData *photo=raw[NSPasteboardTypePNG] ?: raw[NSPasteboardTypeTIFF];
-        if(photo){kind=@"image"; image=thumbnail(photo); label=@"Görsel";}
-        else if(raw[NSPasteboardTypePDF]){kind=@"pdf";label=@"PDF belgesi";image=thumbnail(raw[NSPasteboardTypePDF]);}
+        if(photo){kind=@"image"; image=thumbnail(photo); label=AL(@"Görsel");}
+        else if(raw[NSPasteboardTypePDF]){kind=@"pdf";label=AL(@"PDF belgesi");image=thumbnail(raw[NSPasteboardTypePDF]);}
         else {
-            label=[pb stringForType:NSPasteboardTypeString] ?: [pb stringForType:NSPasteboardTypeURL] ?: @"Biçimli metin";
+            label=[pb stringForType:NSPasteboardTypeString] ?: [pb stringForType:NSPasteboardTypeURL] ?: AL(@"Biçimli metin");
             kind=([label.lowercaseString hasPrefix:@"https://"] || [label.lowercaseString hasPrefix:@"http://"])?@"link":@"text";
             if([label rangeOfString:@"^#([0-9A-Fa-f]{6}|[0-9A-Fa-f]{3})$" options:NSRegularExpressionSearch].location!=NSNotFound) kind=@"color";
         }
@@ -395,11 +403,11 @@ extern int32_t AdaDeferQuit(void), AdaScreenAccess(void);
     while(next.count>=limit || [[next valueForKeyPath:@"@sum.size"] unsignedIntegerValue]+size>128*1024*1024){
         NSDictionary *victim=nil;
         for(NSDictionary *old in next.reverseObjectEnumerator) if(![old[@"pin"] boolValue]){victim=old;break;}
-        if(!victim){[self send:@"Havuz dolu"];return;}
+        if(!victim){[self send:AL(@"Havuz dolu")];return;}
         [next removeObject:victim];
     }
     [next insertObject:@{@"id":NSUUID.UUID.UUIDString,@"kind":kind,@"label":label,@"image":image,@"raw":raw,@"pin":@(pinned),@"size":@(size),@"time":@(NSDate.date.timeIntervalSince1970*1000)} atIndex:0];
-    items=next; [self commit:@"Kaydedildi"];
+    items=next; [self commit:AL(@"Kaydedildi")];
     if(!expanded)[self emit:@"savedKind" data:kind];
 }
 - (void)userContentController:(WKUserContentController *)controller didReceiveScriptMessage:(WKScriptMessage *)message {
@@ -458,45 +466,45 @@ extern int32_t AdaDeferQuit(void), AdaScreenAccess(void);
     }
     if([action isEqual:@"refreshAudio"] && expanded){
         if(![NSUserDefaults.standardUserDefaults boolForKey:@"allowHeadset"]){
-            if(CBManager.authorization==CBManagerAuthorizationNotDetermined && !permit(@"Bluetooth bağlantısı izlensin mi?",@"Kulaklık bağlantısı ve pil seviyeleri için eşleşmiş cihazlar okunur. Gizlilik bölümünden kapatabilirsin."))return;
+            if(CBManager.authorization==CBManagerAuthorizationNotDetermined && !permit(AL(@"Bluetooth bağlantısı izlensin mi?"),AL(@"Kulaklık bağlantısı ve pil seviyeleri için eşleşmiş cihazlar okunur. Gizlilik bölümünden kapatabilirsin.")))return;
             [NSUserDefaults.standardUserDefaults setBool:YES forKey:@"allowHeadset"];
         }
         if(CBManager.authorization==CBManagerAuthorizationDenied || CBManager.authorization==CBManagerAuthorizationRestricted){
-            [self hint:@"Sistem Ayarları → Gizlilik ve Güvenlik → Bluetooth bölümünden Ada’yı aç."];return;
+            [self hint:AL(@"Sistem Ayarları → Gizlilik ve Güvenlik → Bluetooth bölümünden Ada’yı aç.")];return;
         }
         BOOL wasStarted=startedAudio;[self startAudio];[self scanHeadsets];batteryAttempts=0;if(wasStarted)[self readBattery];[self audioEvent:NO];return;}
     if([action isEqual:@"toggle"]){[self toggle];return;}
-    if([action isEqual:@"bell"]){NSBeep();[self send:@"Süre doldu"];return;}
+    if([action isEqual:@"bell"]){NSBeep();[self send:AL(@"Süre doldu")];return;}
     NSUserDefaults *settings=NSUserDefaults.standardUserDefaults;
     if(!expanded) return;
     if([action isEqual:@"quit"]){[NSApp terminate:nil];return;}
     if(vaultLocked){
         if([action isEqual:@"unlock"]){[self restorePrivateData:YES];[self expirePrivateData];[self syncCapture];if(vaultLocked){items=[NSMutableArray array];}
-            [self send:vaultLocked?@"Arşiv açılamadı":@"Arşiv açıldı"];if(!vaultLocked)[self toggle];}
+            [self send:vaultLocked?AL(@"Arşiv açılamadı"):AL(@"Arşiv açıldı")];if(!vaultLocked)[self toggle];}
         return;
     }
     if([action isEqual:@"expire"]){
-        if(!expire && !permit(@"30 dakika sonra temizlensin mi?",@"Sabitler dahil 30 dakikadan eski geçmiş hemen silinir. Ada kapalıysa süre kontrolü sonraki açılışta yapılır."))return;
+        if(!expire && !permit(AL(@"30 dakika sonra temizlensin mi?"),AL(@"Sabitler dahil 30 dakikadan eski geçmiş hemen silinir. Ada kapalıysa süre kontrolü sonraki açılışta yapılır.")))return;
         expire=!expire;[settings setBool:expire forKey:@"expire"];[self expirePrivateData];
     }
     if([action isEqual:@"pause"]){
         [self closeWheel];
         if(paused && ![settings boolForKey:@"clipboardOptIn"]){
-            if(!permit(@"Pano etkinleştirilsin mi?",@"Ada yeni kopyaları okur. İşaretlenmeyen parolalar kaydedilebilir. Aktif anahtarını kapatarak durdurabilirsin."))return;
+            if(!permit(AL(@"Pano etkinleştirilsin mi?"),AL(@"Ada yeni kopyaları okur. İşaretlenmeyen parolalar kaydedilebilir. Aktif anahtarını kapatarak durdurabilirsin.")))return;
             [settings setBool:YES forKey:@"clipboardOptIn"];
         }
         paused=!paused;clipIssue=nil;[self syncCapture];}
     if([action isEqual:@"save"]){
-        if(save && !permit(@"Arşiv silinsin mi?",@"Geçmiş bellekte kalır ve çıkışta silinir."))return;
+        if(save && !permit(AL(@"Arşiv silinsin mi?"),AL(@"Geçmiş bellekte kalır ve çıkışta silinir.")))return;
         if(save){archiveVersion++;[archiveQueue cancelAllOperations];[archiveQueue waitUntilAllOperationsAreFinished];}
-        if(save && !removeArchive(path)){[self send:@"Arşiv silinemedi"];return;}
+        if(save && !removeArchive(path)){[self send:AL(@"Arşiv silinemedi")];return;}
         save=!save;
     }
     if([action isEqual:@"clear"]) [items removeAllObjects];
     if([action isEqual:@"limit"]){
         NSInteger n=MAX(5,MIN(50,[val integerValue]));
         NSArray *free=[items filteredArrayUsingPredicate:[NSPredicate predicateWithFormat:@"pin == NO"]];
-        if((NSInteger)items.count-(NSInteger)free.count>n){[self send:@"Sabitleri azalt"];return;}
+        if((NSInteger)items.count-(NSInteger)free.count>n){[self send:AL(@"Sabitleri azalt")];return;}
         for(id obj in free.reverseObjectEnumerator) {if(items.count<=n)break; [items removeObject:obj];}
         limit=n;
     }
@@ -510,7 +518,7 @@ extern int32_t AdaDeferQuit(void), AdaScreenAccess(void);
         if([action isEqual:@"copy"] && !paused){
             BOOL ok=[self restoreClip:entry];
             if(ok)[self toggle];
-            [self send:ok?@"Kopyalandı":@"Kopyalanamadı"]; return;
+            [self send:ok?AL(@"Kopyalandı"):AL(@"Kopyalanamadı")]; return;
         }
         break;
     }
@@ -519,6 +527,15 @@ extern int32_t AdaDeferQuit(void), AdaScreenAccess(void);
 @end
 int main(void){
     @autoreleasepool {
+        NSUserDefaults *prefs=NSUserDefaults.standardUserDefaults;
+        NSString *tag=[prefs stringForKey:@"ada.language"] ?: @"system";
+        if([tag isEqual:@"system"])tag=NSLocale.preferredLanguages.firstObject ?: @"en";
+        tag=[[tag stringByReplacingOccurrencesOfString:@"_" withString:@"-"] lowercaseString];
+        NSString *code=[tag componentsSeparatedByString:@"-"].firstObject;
+        if([code isEqual:@"zh"] && ![tag containsString:@"hant"] && ([tag containsString:@"hans"] || ![tag hasPrefix:@"zh-tw"] && ![tag hasPrefix:@"zh-hk"] && ![tag hasPrefix:@"zh-mo"]))code=@"zh-Hans";
+        if(![@[@"tr",@"en",@"zh-Hans",@"ja",@"es",@"fr",@"de",@"ko"] containsObject:code])code=@"en";
+        NSString *path=[NSBundle.mainBundle pathForResource:code ofType:@"lproj"];
+        AdaStrings=path?[NSBundle bundleWithPath:path]:NSBundle.mainBundle;
         NSApplication *app=NSApplication.sharedApplication;
         __attribute__((objc_precise_lifetime)) Ada *delegate=[Ada new]; app.delegate=delegate;
         [app run]; (void)delegate;

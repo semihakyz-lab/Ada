@@ -54,7 +54,7 @@ static BOOL volumeProperty(AudioDeviceID d,BOOL input,AudioObjectPropertyAddress
         AudioDeviceID dev=defaultDevice(input);AudioObjectPropertyAddress p;
         if(volumeProperty(dev,input,&p))status=AudioObjectSetPropertyData(dev,&p,0,NULL,sizeof(vol),&vol);
     }
-    if(status)[self hint:@"Aygıt bu ayarı desteklemiyor"];
+    if(status)[self hint:AL(@"Aygıt bu ayarı desteklemiyor")];
 }
 - (void)stopCamera {
     cameraToken++;
@@ -68,11 +68,11 @@ static BOOL volumeProperty(AudioDeviceID d,BOOL input,AudioObjectPropertyAddress
     void (^reply)(BOOL)=^(BOOL granted){
         dispatch_async(dispatch_get_main_queue(),^{
             if(token!=self->cameraToken || !self->expanded)return;
-            if(!granted){[self hint:@"Kamera izni gerekli"];return;}
+            if(!granted){[self hint:AL(@"Kamera izni gerekli")];return;}
             AVCaptureDevice *device=[AVCaptureDevice defaultDeviceWithMediaType:AVMediaTypeVideo];
             AVCaptureDeviceInput *input=device?[AVCaptureDeviceInput deviceInputWithDevice:device error:nil]:nil;
             AVCaptureSession *session=[AVCaptureSession new];
-            if(!input||![session canAddInput:input]){[self hint:@"Kamera kullanılamıyor"];return;}
+            if(!input||![session canAddInput:input]){[self hint:AL(@"Kamera kullanılamıyor")];return;}
             [session addInput:input];self->camera=session;
             NSView *box=[[NSView alloc]initWithFrame:NSMakeRect(132+NSMinX(self->web.frame),78,420,254)];
             box.wantsLayer=YES;box.layer.cornerRadius=23;box.layer.masksToBounds=YES;

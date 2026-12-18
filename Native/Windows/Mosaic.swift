@@ -62,11 +62,16 @@ enum Mosaic {
         return result
     }
     static func frames(_ boxes:[CGRect],in area:CGRect,gap:CGFloat)->[CGRect]{
-        let w=area.width-gap,h=area.height-gap
+        // Round the same absolute boundary once in AX points, never cell sizes.
+        func boundary(_ f:CGFloat,_ length:CGFloat)->CGFloat {
+            if f<=0{return 0}
+            if f>=1{return length}
+            return ((f*1e9).rounded()/1e9*length).rounded()
+        }
         return boxes.map{r in
-            let x=(r.minX*w).rounded(),y=(r.minY*h).rounded()
-            return CGRect(x:area.minX+x+gap,y:area.maxY-(r.maxY*h).rounded(),
-                          width:(r.maxX*w).rounded()-x-gap,height:(r.maxY*h).rounded()-y-gap)
+            let left=boundary(r.minX,area.width),right=boundary(r.maxX,area.width)
+            let top=boundary(r.minY,area.height),bottom=boundary(r.maxY,area.height)
+            return CGRect(x:area.minX+left,y:area.maxY-bottom,width:right-left,height:bottom-top)
         }
     }
 }
@@ -74,14 +79,16 @@ enum Mosaic {
 struct PlacementPlan {
     private(set) var slots:[Int?]
     init(_ count:Int){slots=Array(repeating:nil,count:count)}
-    mutating func assign(_ window:Int,to index:Int){
-        if let old=slots.firstIndex(of:window){slots[old]=slots[index]}
+    mutating func place(_ window:Int,in index:Int,actual:CGRect?,target:CGRect)->Bool{
+        guard slots.indices.contains(index),Self.matches(actual,target) else{return false}
+        if let old=slots.firstIndex(of:window){slots[old]=nil}
         slots[index]=window
+        return true
     }
     var complete:Bool {!slots.isEmpty && !slots.contains(nil)}
     static func matches(_ actual:CGRect?,_ target:CGRect)->Bool {
         guard let r=actual else{return false}
-        return abs(r.minX-target.minX)<=2 && abs(r.minY-target.minY)<=2 &&
-               abs(r.width-target.width)<=2 && abs(r.height-target.height)<=2
+        return abs(r.minX-target.minX)<0.01 && abs(r.minY-target.minY)<0.01 &&
+               abs(r.width-target.width)<0.01 && abs(r.height-target.height)<0.01
     }
 }

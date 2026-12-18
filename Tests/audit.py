@@ -14,3 +14,7 @@ assert 'default-src \'none\'' in (bundle/'Resources/Ada.html').read_text()
 print('Variant and privacy checks passed',sys.argv[1])
 for marker in [b"api.github.com/repos/", b"release-assets.githubusercontent.com", b"XUA3caO5gddp8weymYTo+Ai2+4rXqR6LZ4ObXgBiEYQ="]:
     assert (marker in binary) != store, marker
+for code in ['tr','en','zh-Hans','ja','es','fr','de','ko']:
+    path=bundle/'Resources'/(code+'.lproj')
+    for name in ['Ada.html','Wheel.html','Localizable.strings','InfoPlist.strings']:
+        assert (path/name).read_bytes()==(Path('Localized')/path.name/name).read_bytes(), (code,name)

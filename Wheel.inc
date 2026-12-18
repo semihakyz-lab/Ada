@@ -20,7 +20,7 @@
     [wheelWeb setValue:@NO forKey:@"drawsBackground"];
     wheelWeb.underPageBackgroundColor=NSColor.clearColor;
     wheel.contentView=wheelWeb;
-    [wheelWeb loadHTMLString:[NSString stringWithContentsOfFile:[NSBundle.mainBundle pathForResource:@"Wheel" ofType:@"html"] encoding:NSUTF8StringEncoding error:nil] baseURL:nil];
+    [wheelWeb loadHTMLString:AdaPage(@"Wheel") baseURL:nil];
 }
 - (void)renderWheel {
     if(!wheelReady || !wheelTimeout)return;
@@ -49,7 +49,7 @@
         }
     }
     NSDictionary *data=@{@"apps":apps,@"session":@(wheelSession),@"page":@(wheelPage),@"store":@(APP_STORE),
-        @"clips":rows,@"disabled":paused?@"Kapalı":vaultLocked?@"Kilitli":@"",
+        @"clips":rows,@"disabled":paused?AL(@"Kapalı"):vaultLocked?AL(@"Kilitli"):@"",
         @"mode":[NSUserDefaults.standardUserDefaults stringForKey:@"glassMode"]?:@"",@"hasQuick":@(quick.count>0),@"quick":wheelPage==3&&!APP_STORE?quick?:@[]:@[]};
     NSString *json=[[NSString alloc] initWithData:[NSJSONSerialization dataWithJSONObject:data options:0 error:nil] encoding:NSUTF8StringEncoding];
     [wheelWeb evaluateJavaScript:[NSString stringWithFormat:@"showWheel(%@)",json] completionHandler:nil];
@@ -90,7 +90,7 @@
     }else if(page==1 && !paused && !vaultLocked){
         [self expirePrivateData];
         for(NSDictionary *entry in items)if([entry[@"id"] isEqual:v]){
-            if([self restoreClip:entry]){[self send:@"Kopyalandı"];return;}
+            if([self restoreClip:entry]){[self send:AL(@"Kopyalandı")];return;}
             break;
         }
         NSBeep();

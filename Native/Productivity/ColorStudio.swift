@@ -19,13 +19,13 @@ struct StudioTone:Equatable {
     }
     var name:String {
         let v=max(r,g,b)
-        if v<0.08 {return "Siyah"}
-        if min(r,g,b)>0.94 {return "Beyaz"}
-        if v-min(r,g,b)<0.055 {return v<0.45 ? "Koyu gri":"Gri"}
+        if v<0.08 {return L("Siyah")}
+        if min(r,g,b)>0.94 {return L("Beyaz")}
+        if v-min(r,g,b)<0.055 {return v<0.45 ? L("Koyu gri"):L("Gri")}
         let h=native.hueComponent*360
-        if (12..<48).contains(h) && v<0.62 {return "Kahverengi"}
-        let names=["Kırmızı","Turuncu","Sarı","Fıstık yeşili","Yeşil","Zümrüt","Turkuaz","Gök mavisi","Mavi","Mor","Eflatun","Pembe"]
-        return (v<0.42 ? "Koyu ":"")+names[Int((h+15)/30)%12]
+        if (12..<48).contains(h) && v<0.62 {return L("Kahverengi")}
+        let names=[L("Kırmızı"),L("Turuncu"),L("Sarı"),L("Fıstık yeşili"),L("Yeşil"),L("Zümrüt"),L("Turkuaz"),L("Gök mavisi"),L("Mavi"),L("Mor"),L("Eflatun"),L("Pembe")]
+        return (v<0.42 ? L("Koyu "):"")+names[Int((h+15)/30)%12]
     }
 }
 
@@ -107,7 +107,7 @@ struct ColorReceipt:View {
     @State private var visible=false
     func contrast(_ dark:Bool)->some View {
         let ratio=dark ? (tone.luminance+0.05)/0.05:1.05/(tone.luminance+0.05)
-        return HStack {Text("Aa").bold();Text(String(format:"%.2f",ratio));Spacer();Text(ratio>=7 ? "AAA":ratio>=4.5 ? "AA":"Düşük").font(.caption2)}
+        return HStack {Text("Aa").bold();Text(String(format:"%.2f",ratio));Spacer();Text(ratio>=7 ? "AAA":ratio>=4.5 ? "AA":L("Düşük")).font(.caption2)}
             .foregroundColor(dark ? .black:.white).padding(9).background(tone.color,in:RoundedRectangle(cornerRadius:10))
     }
     var body:some View {
@@ -118,8 +118,8 @@ struct ColorReceipt:View {
                     Button(tone.hex){save(tone.hex);chosen=0}.font(.system(size:23,weight:.bold,design:.monospaced))
                 }
                 Spacer()
-                Button(action:pick){Label("Tekrar",systemImage:"eyedropper").padding(7).background(.primary.opacity(0.12),in:Capsule())}
-                Button(action:close){Image(systemName:"xmark.circle.fill").font(.title2)}.accessibilityLabel("Kapat")
+                Button(action:pick){Label(L("Tekrar"),systemImage:"eyedropper").padding(7).background(.primary.opacity(0.12),in:Capsule())}
+                Button(action:close){Image(systemName:"xmark.circle.fill").font(.title2)}.accessibilityLabel(L("Kapat"))
             }.padding(12).foregroundColor(tone.luminance>0.179 ? .black:.white).background(tone.color,in:RoundedRectangle(cornerRadius:15))
             HStack(spacing:4){
                 ForEach([0.74,0.38,0.0,-0.32,-0.65],id:\.self){ k in
@@ -142,7 +142,7 @@ struct ColorReceipt:View {
                 }
             }
             HStack{contrast(false);contrast(true)}
-            HStack{Text("Son renkler").foregroundColor(.secondary);Spacer();Button(action:lens){Label("HEX büyüteci",systemImage:"plus.magnifyingglass").foregroundColor(.mint)}}.font(.caption)
+            HStack{Text(L("Son renkler")).foregroundColor(.secondary);Spacer();Button(action:lens){Label(L("HEX büyüteci"),systemImage:"plus.magnifyingglass").foregroundColor(.mint)}}.font(.caption)
             HStack(spacing:11){
                 ForEach(recent.indices,id:\.self){i in
                     Button(action:{change(recent[i])}){Circle().fill(recent[i].color).frame(width:25,height:25).overlay(Circle().stroke(.white.opacity(tone==recent[i] ? 1:0.22),lineWidth:1.4))}.help(recent[i].hex).accessibilityLabel(recent[i].hex)

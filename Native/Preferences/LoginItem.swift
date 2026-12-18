@@ -48,11 +48,11 @@ final class LoginItem: ObservableObject {
                 if SMAppService.mainApp.status == .requiresApproval {
                     if interactive {SMAppService.openSystemSettingsLoginItems()}
                 } else {
-                    self.error = "Giriş öğesi değiştirilemedi. Ada’yı Uygulamalar klasöründen açmayı dene."
+                    self.error = L("Giriş öğesi değiştirilemedi. Ada’yı Uygulamalar klasöründen açmayı dene.")
                 }
             }
         } else if legacy(desired) != desired {
-            error = "Giriş öğesi değiştirilemedi. Kullanıcılar ve Gruplar ayarlarını kontrol et."
+            error = L("Giriş öğesi değiştirilemedi. Kullanıcılar ve Gruplar ayarlarını kontrol et.")
         }
     }
 

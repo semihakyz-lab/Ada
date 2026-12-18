@@ -7,13 +7,13 @@ final class PositionSettings: ObservableObject {
     @Published var attached:Int32=0
     var overlayStatus:String {
         switch attached {
-        case 1:return "Sabit katman bağlı · 0 masaüstü"
-        case -1:return "Sistem desteği bulunamadı (E1)"
-        case -2:return "Katman oluşturulamadı (E2)"
-        case -3:return "Katman doğrulanamadı (E3)"
-        case -4:return "Masaüstünden ayrılma doğrulanamadı (E4)"
-        case -5:return "Katman beklemede"
-        default:return "Standart pencere"
+        case 1:return L("Sabit katman bağlı · 0 masaüstü")
+        case -1:return L("Sistem desteği bulunamadı (E1)")
+        case -2:return L("Katman oluşturulamadı (E2)")
+        case -3:return L("Katman doğrulanamadı (E3)")
+        case -4:return L("Masaüstünden ayrılma doğrulanamadı (E4)")
+        case -5:return L("Katman beklemede")
+        default:return L("Standart pencere")
         }
     }
     @Published var displays:[NSScreen]=NSScreen.screens
@@ -58,14 +58,14 @@ struct PositionPane:View {
             safeTop:settings.display?.safeAreaInsets.top ?? 0,menu:NSStatusBar.system.thickness,shape:settings.shape,airPods:false)
         let preview=result.rect
         return VStack(alignment:.leading,spacing:14){
-            Picker("Ekran",selection:$settings.displayID){
-                Text("Ana ekran").tag("")
+            Picker(L("Ekran"),selection:$settings.displayID){
+                Text(L("Ana ekran")).tag("")
                 ForEach(settings.displays.indices,id:\.self){i in
                     let d=settings.displays[i]
                     Text("\(i+1) · \(d.localizedName)").tag(settings.token(d))
                 }
                 if !settings.displayID.isEmpty && !settings.displays.contains(where:{settings.token($0)==settings.displayID}) {
-                    Text("Bağlı değil · Ana ekran kullanılıyor").tag(settings.displayID)
+                    Text(L("Bağlı değil · Ana ekran kullanılıyor")).tag(settings.displayID)
                 }
             }
             GeometryReader { proxy in
@@ -76,26 +76,26 @@ struct PositionPane:View {
                     .fill(Color.black).frame(width:w*198/screen.width,height:drawnHeight)
                     .position(x:w*(preview.midX-screen.minX)/screen.width,y:result.docked ? drawnHeight/2 : h*(screen.maxY-preview.midY)/screen.height)
             }.frame(height:135)
-            Picker("Hizalama",selection:$settings.alignment){
-                Text("Sol").tag("left");Text("Orta").tag("center");Text("Sağ").tag("right")
+            Picker(L("Hizalama"),selection:$settings.alignment){
+                Text(L("Sol")).tag("left");Text(L("Orta")).tag("center");Text(L("Sağ")).tag("right")
             }.pickerStyle(.segmented).onChange(of:settings.alignment){_ in settings.x=0}
             let extent=max(1,floor(screen.width/2-109))
             let low:Double=settings.alignment=="left" ? 0 : settings.alignment=="right" ? -extent*2 : -extent
-            Slider(value:$settings.x,in:low...(low+extent*2),step:1){Text("Yatay · \(Int(settings.x)) pt")}
+            Slider(value:$settings.x,in:low...(low+extent*2),step:1){Text(L("Yatay")+" · \(Int(settings.x)) pt")}
             if settings.shape=="notch" {
-                Label("Çentik ekranın üst kenarına sabit.",systemImage:"lock.fill").font(.callout)
+                Label(L("Çentik ekranın üst kenarına sabit."),systemImage:"lock.fill").font(.callout)
             } else {
-                Slider(value:$settings.y,in:0...max(1,floor(screen.height-478)),step:1){Text("Aşağı · \(Int(settings.y)) pt")}
+                Slider(value:$settings.y,in:0...max(1,floor(screen.height-478)),step:1){Text(L("Aşağı")+" · \(Int(settings.y)) pt")}
             }
             HStack {
-                Button("Üst ortaya sıfırla"){settings.reset()}
+                Button(L("Üst ortaya sıfırla")){settings.reset()}
 #if !APP_STORE
                 Text("Gökçeada 4.0 · " + settings.overlayStatus).font(.caption)
 #endif
             }
 #if !APP_STORE
-            Toggle("Geçişlerde ekrana sabitle", isOn:Binding(get:{!standardSpaces},set:{standardSpaces = !$0}))
-            Text("Değişiklik Ada yeniden açıldığında uygulanır. Sabit katman desteklenmiyorsa standart pencere kullanılır.").font(.caption).foregroundColor(.secondary)
+            Toggle(L("Geçişlerde ekrana sabitle"), isOn:Binding(get:{!standardSpaces},set:{standardSpaces = !$0}))
+            Text(L("Değişiklik Ada yeniden açıldığında uygulanır. Sabit katman desteklenmiyorsa standart pencere kullanılır.")).font(.caption).foregroundColor(.secondary)
 #endif
         }
     }

@@ -15,6 +15,7 @@ python3 prepare.py
 dest="$app/Contents"
 mkdir -p "$dest"/{Resources,MacOS}
 cp Info.plist "$dest/"
+cp -R Localized/*.lproj "$dest/Resources/"
 cp Wheel.html Ada.html Ada.icns Sozlesme.txt Lucide-LICENSE.txt "$dest/Resources/"
 if [ "$targetName" = Direct ]; then
   cp Player.js "$dest/Resources/"

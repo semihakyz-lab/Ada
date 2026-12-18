@@ -36,7 +36,7 @@
     surface.receive=^(NSArray *urls,BOOL air,BOOL failed){
         dispatch_async(dispatch_get_main_queue(),^{
             [owner receiveFiles:urls share:air && !failed];
-            if(failed)[owner hint:@"Bazı dosyalar alınamadı. Raftaki dosyaları kontrol et."];
+            if(failed)[owner hint:AL(@"Bazı dosyalar alınamadı. Raftaki dosyaları kontrol et.")];
         });
     };
     [surface registerForDraggedTypes:DropSurface.dragTypes];
@@ -70,7 +70,7 @@
     NSUserDefaults *prefs=NSUserDefaults.standardUserDefaults;
     if([name isEqual:@"join"] && joinURL && eventStart.timeIntervalSinceNow>=-60){
         NSURL *target=joinURL;
-        if(permit(@"Toplantı bağlantısı açılsın mı?",[NSString stringWithFormat:@"%@ adresine tarayıcı veya toplantı uygulaması üzerinden bağlanılır. Bağlantı toplantı kimliği içerebilir.",target.host]))
+        if(permit(AL(@"Toplantı bağlantısı açılsın mı?"),[NSString stringWithFormat:@"%@ adresine tarayıcı veya toplantı uygulaması üzerinden bağlanılır. Bağlantı toplantı kimliği içerebilir.",target.host]))
             [NSWorkspace.sharedWorkspace openURL:target];
         return;
     }
@@ -90,7 +90,7 @@
     if([name isEqual:@"pinShortcut"]){
         if([quick containsObject:v])[quick removeObject:v];
         else if([shortcuts containsObject:v]&&quick.count<4)[quick addObject:v];
-        else {[self hint:@"En fazla dört kısayol"];return;}
+        else {[self hint:AL(@"En fazla dört kısayol")];return;}
         [prefs setObject:quick forKey:@"quick"];[self emit:@"quick" data:quick];
     }
     if([name isEqual:@"run"])[self runShortcut:v];
@@ -101,11 +101,11 @@
     if([name isEqual:@"unshelf"]){NSUInteger i=[v unsignedIntegerValue];if(i<shelf.count)[shelf removeObjectAtIndex:i];[self updateShelf];}
     if([name isEqual:@"shoot"])[self takeShot];
     if([name isEqual:@"image"]){
-        if(paused || vaultLocked){[self hint:@"Pano kapalı"];return;}
+        if(paused || vaultLocked){[self hint:AL(@"Pano kapalı")];return;}
         for(NSDictionary *entry in items)if([entry[@"kind"] isEqual:@"image"]){
             [self showShot:entry[@"raw"][NSPasteboardTypePNG]?:entry[@"raw"][NSPasteboardTypeTIFF]];return;
         }
-        [self hint:@"Pano geçmişinde görsel yok"];
+        [self hint:AL(@"Pano geçmişinde görsel yok")];
     }
     if([name isEqual:@"draw"]){
         NSData *data=[[NSData alloc]initWithBase64EncodedString:v options:0];
@@ -114,6 +114,6 @@
     if([name isEqual:@"ocr"])[self readText];
     if([name isEqual:@"copyShot"]){
         NSData *data=[NSData dataWithContentsOfURL:shotURL];if(!data)return;
-        NSPasteboard *pb=NSPasteboard.generalPasteboard;[pb clearContents];[pb setData:data forType:NSPasteboardTypePNG];[self hint:@"Görsel kopyalandı"];
+        NSPasteboard *pb=NSPasteboard.generalPasteboard;[pb clearContents];[pb setData:data forType:NSPasteboardTypePNG];[self hint:AL(@"Görsel kopyalandı")];
     }
 }

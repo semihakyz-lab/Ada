@@ -1,7 +1,7 @@
 static BOOL permit(NSString *title,NSString *detail) {
     NSAlert *a=[NSAlert new];
     a.messageText=title;a.informativeText=detail;
-    [a addButtonWithTitle:@"Vazgeç"];[a addButtonWithTitle:@"İzin ver"];
+    [a addButtonWithTitle:AL(@"Vazgeç")];[a addButtonWithTitle:AL(@"İzin ver")];
     [NSApp activateIgnoringOtherApps:YES];
     return [a runModal]==NSAlertSecondButtonReturn;
 }
@@ -48,7 +48,7 @@ static BOOL removeArchive(NSString *file){
         @autoreleasepool {
             NSData *data=[NSPropertyListSerialization dataWithPropertyList:snapshot format:NSPropertyListBinaryFormat_v1_0 options:0 error:nil];
             if(!writeSecret(data,file,NO))dispatch_async(dispatch_get_main_queue(),^{
-                if(version==self->archiveVersion)[self send:@"Şifreli pano kaydı başarısız"];
+                if(version==self->archiveVersion)[self send:AL(@"Şifreli pano kaydı başarısız")];
             });
         }
     }];
@@ -83,5 +83,5 @@ vaultLocked=NO;
     if(!stale.count)return;
     if(stale.count && wheelPage==1)[self closeWheel];
     [items removeObjectsAtIndexes:stale];
-    [self commit:@"30 dakikalık kayıtlar temizlendi"];
+    [self commit:AL(@"30 dakikalık kayıtlar temizlendi")];
 }

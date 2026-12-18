@@ -1,6 +1,6 @@
 - (void)updateShelf {
     NSMutableArray *labels=[NSMutableArray array];
-    for(NSURL *u in shelf)[labels addObject:(u.fileURL?u.lastPathComponent:u.absoluteString)?:@"Dosya"];
+    for(NSURL *u in shelf)[labels addObject:(u.fileURL?u.lastPathComponent:u.absoluteString)?:AL(@"Dosya")];
     [self emit:@"shelf" data:labels];
 }
 - (void)showModule:(NSString *)name {
@@ -15,11 +15,11 @@
         if(![shelf containsObject:url])[shelf insertObject:url atIndex:0];
     }
     AdaCommand("haptic","");[self showModule:@"shelf"];[self updateShelf];
-    if(!incoming.count){[self hint:@"Dosya veya bağlantı alınamadı"];return;}
+    if(!incoming.count){[self hint:AL(@"Dosya veya bağlantı alınamadı")];return;}
     if(air){
         NSArray *batch=incoming.array;
         dispatch_async(dispatch_get_main_queue(),^{[self shareAirDrop:batch];});
-    }else [self emit:@"airStatus" data:@"Rafa eklendi"];
+    }else [self emit:@"airStatus" data:AL(@"Rafa eklendi")];
 }
 // The NSPanel and its root view both handle the same AppKit drag session.
 - (NSDragOperation)draggingEntered:(id<NSDraggingInfo>)sender{return [surface draggingEntered:sender];}
@@ -33,8 +33,8 @@
     choosingFiles=YES;
     NSOpenPanel *picker=NSOpenPanel.openPanel;
     picker.canChooseFiles=YES;picker.canChooseDirectories=YES;
-    picker.allowsMultipleSelection=YES;picker.prompt=@"Rafa ekle";
-    picker.message=@"Dosya veya klasör seç. AirDrop için raftaki paylaşım düğmesini kullan.";
+    picker.allowsMultipleSelection=YES;picker.prompt=AL(@"Rafa ekle");
+    picker.message=AL(@"Dosya veya klasör seç. AirDrop için raftaki paylaşım düğmesini kullan.");
     AdaCommand("dropHold","1");
     [NSApp activateIgnoringOtherApps:YES];
     [picker beginWithCompletionHandler:^(NSModalResponse result){
@@ -108,7 +108,7 @@
         if(!url)continue;
         CGFloat h=[r[@"h"] doubleValue];
         FileHandleView *v=[[FileHandleView alloc]initWithFrame:NSMakeRect(NSMinX(web.frame)+[r[@"x"] doubleValue],424-[r[@"y"] doubleValue]-h,[r[@"w"] doubleValue],h)];
-        v.url=url;v.toolTip=@"Başka bir uygulamaya sürükle";
+        v.url=url;v.toolTip=AL(@"Başka bir uygulamaya sürükle");
         [handles addObject:v];[panel.contentView addSubview:v positioned:NSWindowAbove relativeTo:nil];
     }
 }
@@ -118,29 +118,29 @@
     [self shareAirDrop:@[u]];
 }
 - (void)shareAirDrop:(NSArray *)batch {
-    if(!batch.count || airService){[self hint:airService?@"AirDrop zaten açık":@"Raf boş"];return;}
+    if(!batch.count || airService){[self hint:airService?AL(@"AirDrop zaten açık"):AL(@"Raf boş")];return;}
     for(NSURL *url in batch)if(url.isFileURL && ![NSFileManager.defaultManager fileExistsAtPath:url.path]){
-        [self hint:@"Dosya bulunamadı. Rafı kontrol et."];return;
+        [self hint:AL(@"Dosya bulunamadı. Rafı kontrol et.")];return;
     }
     NSSharingService *service=[NSSharingService sharingServiceNamed:NSSharingServiceNameSendViaAirDrop];
     if(![service canPerformWithItems:batch]){
-        [self emit:@"airStatus" data:@"AirDrop kullanılamıyor"];
-        [self hint:@"AirDrop veya bu dosya türü desteklenmiyor"];return;
+        [self emit:@"airStatus" data:AL(@"AirDrop kullanılamıyor")];
+        [self hint:AL(@"AirDrop veya bu dosya türü desteklenmiyor")];return;
     }
     // The system chooser always requires an explicit recipient selection.
     airService=service;airService.delegate=self;
-    [self emit:@"airStatus" data:@"Alıcı seç"];
+    [self emit:@"airStatus" data:AL(@"Alıcı seç")];
     [NSApp activateIgnoringOtherApps:YES];
     [service performWithItems:batch];
 }
 - (void)sharingService:(NSSharingService *)service didShareItems:(NSArray *)shared {
     if(airService!=service)return;
-    airService=nil;[self emit:@"airStatus" data:@"AirDrop’a aktarıldı"];
+    airService=nil;[self emit:@"airStatus" data:AL(@"AirDrop’a aktarıldı")];
 }
 - (void)sharingService:(NSSharingService *)service didFailToShareItems:(NSArray *)shared error:(NSError *)error {
     if(airService!=service)return;
     airService=nil;
-    NSString *status=error.code==NSUserCancelledError?@"İptal edildi":@"Paylaşım tamamlanamadı";
+    NSString *status=error.code==NSUserCancelledError?AL(@"İptal edildi"):AL(@"Paylaşım tamamlanamadı");
     [self emit:@"airStatus" data:status];[self hint:status];
 }
 - (void)prepareCapture {
@@ -155,7 +155,7 @@
 - (void)showShot:(NSData *)data {
     NSBitmapImageRep *image=[NSBitmapImageRep imageRepWithData:data];
     NSData *png=[image representationUsingType:NSBitmapImageFileTypePNG properties:@{}];
-    if(!png.length||![png writeToURL:shotURL atomically:YES]){[self hint:@"Görüntü açılamadı"];return;}
+    if(!png.length||![png writeToURL:shotURL atomically:YES]){[self hint:AL(@"Görüntü açılamadı")];return;}
     [self showModule:@"capture"];
     [self emit:@"shot" data:[png base64EncodedStringWithOptions:0]];
 }
@@ -171,7 +171,7 @@
 #else
     if(!AdaScreenAccess()){
         quickOCR=NO;
-        [self hint:@"Ekran Kaydı iznini Tercihler → Gizlilik’ten denetle"];
+        [self hint:AL(@"Ekran Kaydı iznini Tercihler → Gizlilik’ten denetle")];
         return;
     }
     capturing=YES;
@@ -190,7 +190,7 @@
             BOOL instant=self->quickOCR;self->quickOCR=NO;
             self->capturing=NO;[self->panel orderFrontRegardless];
             if(instant && data.length){[self readTextFrom:data];AdaCommand("sync","");return;}
-            if(data.length)[self showShot:data];else {[self send:@"Çekim iptal"];AdaCommand("sync","");}
+            if(data.length)[self showShot:data];else {[self send:AL(@"Çekim iptal")];AdaCommand("sync","");}
         });
     });
 #endif
@@ -201,7 +201,7 @@
 }
 - (void)readTextFrom:(NSData *)data {
     if(!data.length)return;
-    [self hint:@"Metin okunuyor…"];
+    [self hint:AL(@"Metin okunuyor…")];
     dispatch_async(dispatch_get_global_queue(QOS_CLASS_USER_INITIATED,0),^{
         VNRecognizeTextRequest *request=[VNRecognizeTextRequest new];
         request.recognitionLevel=VNRequestTextRecognitionLevelAccurate;
@@ -216,8 +216,8 @@
             if(lines.count){
                 NSPasteboard *pb=NSPasteboard.generalPasteboard;[pb clearContents];
                 [pb setString:[lines componentsJoinedByString:@"\n"] forType:NSPasteboardTypeString];
-                [self hint:@"Metin kopyalandı"];
-            }else [self hint:@"Okunabilir metin yok"];
+                [self hint:AL(@"Metin kopyalandı")];
+            }else [self hint:AL(@"Okunabilir metin yok")];
         });
     });
 }
