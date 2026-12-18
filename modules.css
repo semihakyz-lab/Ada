@@ -4,7 +4,7 @@ body.demo #island.open{backdrop-filter:blur(24px)}
 #island.open.glow{box-shadow:inset 0 0 0 1px rgba(var(--tint),.23),inset 0 0 26px rgba(var(--tint),.045)}
 #island.glow:not(.open){box-shadow:inset 0 0 18px rgba(var(--tint),.085)}
 #island:not(.open):not(.media):not(.listening),#model{border-radius:var(--form);transition:border-radius .26s}
-#island.docked:not(.listening),#island.hardware{border-top-left-radius:0!important;border-top-right-radius:0!important}
+#island.docked,#island.hardware{border-top-left-radius:0!important;border-top-right-radius:0!important}
 #island.hardware{background:#000!important;box-shadow:none!important}
 #island.magnetic:not(.open):not(.media):not(.listening){transform:translate(var(--mx,0),var(--my,0)) scaleX(.976) scaleY(.955)}
 #island{transition:transform .2s ease-out}

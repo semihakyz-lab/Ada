@@ -74,7 +74,7 @@ static BOOL volumeProperty(AudioDeviceID d,BOOL input,AudioObjectPropertyAddress
             AVCaptureSession *session=[AVCaptureSession new];
             if(!input||![session canAddInput:input]){[self hint:@"Kamera kullanılamıyor"];return;}
             [session addInput:input];self->camera=session;
-            NSView *box=[[NSView alloc]initWithFrame:NSMakeRect(132,78,420,254)];
+            NSView *box=[[NSView alloc]initWithFrame:NSMakeRect(132+NSMinX(self->web.frame),78,420,254)];
             box.wantsLayer=YES;box.layer.cornerRadius=23;box.layer.masksToBounds=YES;
             AVCaptureVideoPreviewLayer *preview=[AVCaptureVideoPreviewLayer layerWithSession:session];
             preview.videoGravity=AVLayerVideoGravityResizeAspectFill;preview.frame=box.bounds;

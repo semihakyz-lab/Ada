@@ -38,6 +38,7 @@ jobs:
           swiftc Native/Windows/Placement.swift Native/Productivity/CMYK.swift Tests/PositionColorTests.swift -o /tmp/placement && /tmp/placement
           swiftc Native/Windows/Layout.swift Tests/LayoutTests.swift -o /tmp/layout && /tmp/layout
           swiftc Native/Windows/Mosaic.swift Tests/MosaicTests.swift -o /tmp/mosaic && /tmp/mosaic
+          swiftc Native/Appearance/NotchContour.swift Tests/NotchTests.swift -o /tmp/notch && /tmp/notch
           node Tests/CalculationTests.cjs
           swiftc Native/Privacy/Vault.swift Tests/VaultTests.swift -o /tmp/vault
           /tmp/vault

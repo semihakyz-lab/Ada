@@ -66,6 +66,7 @@ function showArrival(){
   closeMedia(true)
   clearTimeout(closeTimer);clearTimeout(arrivalTimer)
   if(!state.open && bridge)send('wide',true)
+  if(bridge)send('notchMotion',false)
   $('island').classList.remove('leaving')
   $('island').classList.add('listening')
   arrivalTimer=setTimeout(dismissAudio,8500)
@@ -80,6 +81,7 @@ function dismissAudio(){
  }
  if(state.open||reduced.matches){finish();return}
  root.classList.add('leaving')
+ if(bridge)send('notchMotion',true)
  closeTimer=setTimeout(finish,270)
 }
 function stopArrival(){
@@ -94,5 +96,6 @@ function inspectAudio(){
 function fold(){
  if(!state.open || reduced.matches){send('toggle');return}
  $('island').classList.add('folding')
+ if(bridge)send('notchMotion',true)
  setTimeout(()=>{if(state.open)send('toggle');$('island').classList.remove('folding')},425)
 }

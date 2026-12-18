@@ -22,6 +22,7 @@ function closeMedia(immediate=false){
  if(immediate||reduced.matches){finish();return}
  if(root.classList.contains('retract')){shrinkTimer=setTimeout(finish,240);return}
  root.classList.add('retract')
+ if(bridge)send('notchMotion',true)
  shrinkTimer=setTimeout(finish,240)
 }
 function showPlayers(info){
@@ -34,6 +35,7 @@ function showPlayers(info){
  $('peek').hidden=!peek
  if(peek)renderPeek()
  clearTimeout(shrinkTimer)
+ if(bridge&&root.classList.contains('retract'))send('notchMotion',false)
  root.classList.remove('retract')
  if(!root.classList.contains('media')){
   if(bridge)send('mediaSize',true)

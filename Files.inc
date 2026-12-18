@@ -107,7 +107,7 @@
         NSURL *url=i==-1?shotURL:(i>=0 && i<shelf.count?shelf[i]:nil);
         if(!url)continue;
         CGFloat h=[r[@"h"] doubleValue];
-        FileHandleView *v=[[FileHandleView alloc]initWithFrame:NSMakeRect([r[@"x"] doubleValue],424-[r[@"y"] doubleValue]-h,[r[@"w"] doubleValue],h)];
+        FileHandleView *v=[[FileHandleView alloc]initWithFrame:NSMakeRect(NSMinX(web.frame)+[r[@"x"] doubleValue],424-[r[@"y"] doubleValue]-h,[r[@"w"] doubleValue],h)];
         v.url=url;v.toolTip=@"Başka bir uygulamaya sürükle";
         [handles addObject:v];[panel.contentView addSubview:v positioned:NSWindowAbove relativeTo:nil];
     }

@@ -12,6 +12,8 @@
 #include "Views.h"
 #include "DropPanel.h"
 #include "CaseScan.h"
+extern double AdaShoulder(void);
+extern void AdaSurface(double,double,double,double);
 extern void AdaInstall(void *, int32_t (*)(void *));
 extern double AdaPlace(double,double,int32_t,int32_t,double *,double *);
 extern void AdaCommand(const char *, const char *);
@@ -90,7 +92,7 @@ static NSString *thumbnail(NSData *data) {
     NSArray *players;
     NSString *lastBrowser;
     NSVisualEffectView *blur;
-    NSView *bridgeView,*cameraBox;
+    NSView *cameraBox;
     AdaDropCard *surface;
     NSPanel *receiver;
     BOOL choosingFiles;
@@ -217,9 +219,7 @@ extern int32_t AdaDeferQuit(void), AdaScreenAccess(void);
     blur.material=NSVisualEffectMaterialHUDWindow;blur.blendingMode=NSVisualEffectBlendingModeBehindWindow;
     blur.state=NSVisualEffectStateActive;blur.wantsLayer=YES;blur.layer.cornerRadius=30;blur.layer.masksToBounds=YES;
     blur.appearance=[NSAppearance appearanceNamed:NSAppearanceNameDarkAqua];
-    bridgeView=[[NSView alloc]initWithFrame:NSZeroRect];bridgeView.wantsLayer=YES;
-    bridgeView.layer.backgroundColor=NSColor.blackColor.CGColor;
-    [panel.contentView addSubview:bridgeView];[panel.contentView addSubview:blur];[panel.contentView addSubview:web];
+    [panel.contentView addSubview:blur];[panel.contentView addSubview:web];
     lastMediaAllowed=[prefs boolForKey:@"allowMedia"];
     [self startModules];
     [NSNotificationCenter.defaultCenter addObserverForName:NSUserDefaultsDidChangeNotification object:nil queue:NSOperationQueue.mainQueue usingBlock:^(NSNotification *n){
@@ -271,25 +271,12 @@ extern int32_t AdaDeferQuit(void), AdaScreenAccess(void);
     CGFloat cap=AdaPlace(w,h,showingAudio?1:0,[shape isEqual:@"auto"]?1:[shape isEqual:@"notch"]?2:0,&x,&y);
     BOOL notch=cap>0,dock=notch||[shape isEqual:@"notch"];
     panel.pinnedAtTop=dock;
-    CGFloat ear=(dock&&!expanded)?10:0;
+    CGFloat ear=dock?AdaShoulder():0;
     NSRect pinned=NSMakeRect(x-ear,y,w+ear*2,h+cap);
     if(!NSEqualRects(panel.frame,pinned))[panel setFrame:pinned display:YES animate:NO];
     web.frame=NSMakeRect(ear,0,w,h);
-    bridgeView.hidden=!ear;
-    bridgeView.frame=NSMakeRect(0,h-10,w+ear*2,cap+10);
-    if(ear){
-        CGMutablePathRef path=CGPathCreateMutable();
-        CGFloat top=cap+10;
-        CGPathMoveToPoint(path,NULL,0,top);CGPathAddLineToPoint(path,NULL,w+20,top);
-        CGPathAddQuadCurveToPoint(path,NULL,w+10,top,w+10,cap);
-        CGPathAddLineToPoint(path,NULL,w+10,0);CGPathAddLineToPoint(path,NULL,10,0);
-        CGPathAddLineToPoint(path,NULL,10,cap);CGPathAddQuadCurveToPoint(path,NULL,10,top,0,top);
-        CAShapeLayer *mask=[CAShapeLayer layer];mask.path=path;bridgeView.layer.mask=mask;CGPathRelease(path);
-    }
     blur.hidden=YES;
-    AdaCommand("layout","");
-    blur.layer.maskedCorners=dock?(kCALayerMinXMinYCorner|kCALayerMaxXMinYCorner):(kCALayerMinXMinYCorner|kCALayerMaxXMinYCorner|kCALayerMinXMaxYCorner|kCALayerMaxXMaxYCorner);
-    blur.frame=web.frame;
+    AdaSurface(w,h,ear,cap);
     [self emit:@"notch" data:@(notch)];
 }
 - (void)applicationDidChangeScreenParameters:(NSNotification *)n { AdaCommand("screens","");[self layout]; }
@@ -438,6 +425,9 @@ extern int32_t AdaDeferQuit(void), AdaScreenAccess(void);
         if(panel.editingInput){[panel makeKeyWindow];[panel makeFirstResponder:web];}
         else if(panel.isKeyWindow)[panel resignKeyWindow];
         return;
+    }
+    if([action isEqual:@"notchMotion"] && [val isKindOfClass:NSNumber.class]){
+        AdaCommand("notchMotion",[val boolValue]?"1":"0");return;
     }
     if([action isEqual:@"pulse"]){
         NSInteger width=[val isKindOfClass:NSNumber.class]?[val integerValue]:0;

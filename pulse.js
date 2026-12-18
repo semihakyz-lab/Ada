@@ -14,6 +14,7 @@ const activity=(()=>{
  function finish(){
   if(reduced.matches){dismiss();return}
   root.classList.add('returnPulse')
+  if(bridge)send('notchMotion',true)
   closing=setTimeout(dismiss,220)
  }
  function runNext(){

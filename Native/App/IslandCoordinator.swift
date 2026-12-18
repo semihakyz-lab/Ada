@@ -17,6 +17,14 @@ public func dispatchCommand(_ command: UnsafePointer<CChar>, _ argument: UnsafeP
     coordinator?.receive(String(cString:command),String(cString:argument))
 }
 
+@_cdecl("AdaShoulder")
+public func adaShoulder()->Double {Double(NotchContour.shoulder)}
+
+@_cdecl("AdaSurface")
+public func adaSurface(_ width:Double,_ height:Double,_ ear:Double,_ cap:Double){
+    coordinator?.surface(CGRect(x:ear,y:0,width:width,height:height),cap:cap)
+}
+
 @_cdecl("AdaPlace")
 public func place(_ w:Double, _ h:Double, _ wide:Int32, _ shape:Int32,
                   _ x:UnsafeMutablePointer<Double>, _ y:UnsafeMutablePointer<Double>) -> Double {
@@ -38,6 +46,7 @@ final class IslandCoordinator: NSObject,NSWindowDelegate,NSMenuDelegate {
     private let skyVisibility=WeatherVisibility()
     private let weatherScene=DesktopWeather()
     private let panel:NSPanel
+    private let contour=NotchMask()
     private let host:NSHostingView<LiquidGlassView>
     private var preferences:NSWindow?
     private var item:NSStatusItem?
@@ -240,6 +249,27 @@ final class IslandCoordinator: NSObject,NSWindowDelegate,NSMenuDelegate {
         watchEdge();weatherClock()
         visibility()
     }
+    func surface(_ body:CGRect,cap:CGFloat){
+        guard let view=panel.contentView else{return}
+        let docked=body.minX>0
+        expanded=body.width==684
+        let shape=store.dictionary(forKey:"style")?["shape"] as? String ?? "auto"
+        glass.menuOpen=expanded
+        glass.notch=(placement.display?.safeAreaInsets.top ?? 0)>0 && placement.centered
+        glass.dock=docked
+        glass.drop=body.width==198 && shape=="drop"
+        glass.radius=expanded ? 30:shape=="soft" ? 10:18
+        var smallX=body.midX-99
+        if docked,let display=placement.display {
+            let small=placement.layout(on:display,size:CGSize(width:198,height:36),airPods:false)
+            smallX=small.rect.minX-panel.frame.minX
+        }
+        contour.layout(view:view,body:body,cap:cap,smallX:smallX)
+        host.isHidden = !docked && !expanded && body.width != 198
+        host.frame=docked ? view.bounds:body
+        if body.width==198 {artworkID="";glass.tint = .clear}
+        update()
+    }
     @objc private func quit(){NSApp.terminate(nil)}
     func windowDidResignKey(_ notification:Notification){keys.cancel()}
     @objc func settings(){
@@ -268,22 +298,7 @@ final class IslandCoordinator: NSObject,NSWindowDelegate,NSMenuDelegate {
             dropHold=value=="1"
             visibility()
         case "recheck": refreshOverlay()
-        case "layout":
-            var size=panel.frame.size
-            let ear:CGFloat=[218,304,364,428,500].contains(size.width) ? 10:0
-            size.width-=2*ear
-            expanded=size.width==684
-            let notch=(placement.display?.safeAreaInsets.top ?? 0)>0 && placement.centered
-            let shape=store.dictionary(forKey:"style")?["shape"] as? String ?? "auto"
-            glass.menuOpen=expanded;glass.notch=notch
-            glass.dock=shape=="notch" || (shape=="auto" && notch)
-            glass.drop=size.width==198 && shape=="drop"
-            glass.radius=expanded ? 30 : size.width==480 ? 32 : size.width==408 ? 28 : shape=="soft" ? 10 : 18
-            // WebKit clips the whole transient surface during its morph.
-            host.isHidden = !expanded && size.width != 198
-            host.frame=CGRect(x:ear,y:0,width:size.width,height:size.width==684 ? 424 : size.width==480 ? 64 : size.width==408 ? 148 : size.width==198 ? 36:54)
-            if size.width == 198 {artworkID="";glass.tint = .clear}
-            update()
+        case "notchMotion":contour.contract(value=="1")
         case "sync": login.refresh();visibility();update()
         case "login":login.set(value=="1")
         case "styleMode":

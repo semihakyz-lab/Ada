@@ -80,12 +80,13 @@ final class GlassModel: ObservableObject {
 
 // Use the public AppKit glass class when installed, keeping Monterey compatibility.
 private struct MenuMaterial: NSViewRepresentable {
+    let radius:CGFloat
     func makeNSView(context: Context) -> NSView {
         if #available(macOS 26.0, *), let type = NSClassFromString("NSGlassEffectView") as? NSView.Type {
             let view = type.init()
             view.appearance = NSAppearance(named: .darkAqua)
             if view.responds(to: NSSelectorFromString("setCornerRadius:")) {
-                view.setValue(22.0, forKey: "cornerRadius")
+                view.setValue(radius, forKey: "cornerRadius")
             }
             return view
         }
@@ -95,11 +96,26 @@ private struct MenuMaterial: NSViewRepresentable {
         view.state = .active
         view.appearance = NSAppearance(named:.aqua)
         view.wantsLayer = true
-        view.layer?.cornerRadius = 22
+        view.layer?.cornerRadius = radius
         view.layer?.masksToBounds = true
         return view
     }
     func updateNSView(_ view: NSView, context: Context) {}
+}
+
+private struct MenuRim: Shape {
+    let dock:Bool
+    func path(in rect:CGRect)->Path {
+        if !dock {return RoundedRectangle(cornerRadius:22,style:.continuous).path(in:rect)}
+        let p=NotchContour(body:rect.insetBy(dx:NotchContour.shoulder,dy:0),cap:0).points
+        var line=Path()
+        line.move(to:p[0])
+        for i in stride(from:1,through:13,by:4){
+            line.addLine(to:p[i])
+            line.addCurve(to:p[i+3],control1:p[i+1],control2:p[i+2])
+        }
+        return line
+    }
 }
 
 struct MenuGlass: View {
@@ -107,14 +123,15 @@ struct MenuGlass: View {
     @Environment(\.accessibilityReduceTransparency) private var reduce
     @Environment(\.accessibilityReduceMotion) private var still
     var body: some View {
-        let shape = RoundedRectangle(cornerRadius:22, style:.continuous)
+        let radius:CGFloat=model.dock ? 0:22
+        let shape = RoundedRectangle(cornerRadius:radius, style:.continuous)
         return ZStack {
             if model.isBlack {
                 Color.black
             } else if reduce {
                 Color(red:0.18,green:0.23,blue:0.32)
             } else {
-                MenuMaterial().opacity(model.intensity)
+                MenuMaterial(radius:radius).id(model.dock).opacity(model.intensity)
                 Color(red:0.07,green:0.11,blue:0.19).opacity(model.bright ? 0.42 : 0.21)
                 LinearGradient(colors:[Color(red:0.23,green:0.42,blue:0.58).opacity(0.23),
                     Color(red:0.48,green:0.36,blue:0.63).opacity(0.17)],startPoint:.topLeading,endPoint:.bottomTrailing)
@@ -122,10 +139,10 @@ struct MenuGlass: View {
                 LinearGradient(colors:[.white.opacity(0.09),.clear,.white.opacity(0.035)],startPoint:.top,endPoint:.bottom)
                 if let metal=model.mode.metal {
                     LinearGradient(colors:[metal.opacity(0.44),.black.opacity(0.39),.black.opacity(0.61),metal.opacity(0.18)],startPoint:.top,endPoint:.bottom)
-                    shape.strokeBorder(AngularGradient(colors:[metal,.white,.clear,metal,.white,metal,.clear,.white,metal],center:.center),lineWidth:2)
+                    MenuRim(dock:model.dock).stroke(AngularGradient(colors:[metal,.white,.clear,metal,.white,metal,.clear,.white,metal],center:.center),lineWidth:4)
                 }
-                shape.strokeBorder(LinearGradient(colors:[.white.opacity(model.edge),.white.opacity(model.edge * 0.12),
-                    .white.opacity(model.edge * 0.5)],startPoint:.topLeading,endPoint:.bottomTrailing),lineWidth:1)
+                MenuRim(dock:model.dock).stroke(LinearGradient(colors:[.white.opacity(model.edge),.white.opacity(model.edge * 0.12),
+                    .white.opacity(model.edge * 0.5)],startPoint:.topLeading,endPoint:.bottomTrailing),lineWidth:2)
             }
         }
         .clipShape(shape)
@@ -163,6 +180,8 @@ struct LiquidGlassView: View {
             let outline = IslandOutline(radius:model.radius,dock:model.dock,drop:model.drop)
             if model.menuOpen && !model.isBlack {
                 MenuGlass(model:model).frame(width:geometry.size.width,height:geometry.size.height)
+            } else if model.dock {
+                Color.black
             } else {
                 outline.fill(Color.black)
             }
