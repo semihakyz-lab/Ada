@@ -74,7 +74,7 @@ Telemetri, reklam ve geliştirici sunucusuna otomatik raporlama yok. Temiz kurul
 | Güncelleme | İstek ve ayrı indirme onayı | api.github.com, github.com, release-assets.githubusercontent.com |
 | Harici işlemler | Kullanıcı başlatınca | Toplantı, AirDrop, script, Kısayol ve medya uygulamalarının kendi veri ve ağ davranışları olabilir |
 
-HTTPS servisleri istemcinin IP adresini görebilir. Pano ve görüntü içerikleri bu servislere eklenmez. İstemci geçici oturum kullanır. Yalnızca GitHub paketlerinin release-assets.githubusercontent.com adresine HTTPS yönlendirmesine izin verilir. [Open-Meteo](https://open-meteo.com/) verileri CC BY 4.0 kapsamındadır. [Avrupa Merkez Bankası](https://www.ecb.europa.eu/) kurları referans amaçlıdır.
+HTTPS servisleri istemcinin IP adresini görebilir. Pano ve görüntü içerikleri bu servislere eklenmez. İstemci geçici oturum kullanır. Yalnızca GitHub paketlerinin release-assets.githubusercontent.com adresine HTTPS yönlendirmesine izin verilir. [Open-Meteo](https://open-meteo.com/) verileri CC BY 4.0 kapsamındadır.
 
 ## İzin matrisi
 
@@ -84,13 +84,13 @@ HTTPS servisleri istemcinin IP adresini görebilir. Pano ve görüntü içerikle
 | Anahtar Zinciri | Yerel AES-256-GCM anahtarını korur. Eşzamanlama kapalıdır. |
 | Erişilebilirlik | Seçilen pencere işlemleri, Eject ve sistem medya komutları |
 | Mikrofon | Yalnızca seçildiğinde videoya ses ekleme |
-| Ekran Kaydı | macOS 13 ve üzerinde kullanıcı tarafından başlatılan yerel MOV kaydı.  HEX büyüteci için tek kare. İstekle seçilen bölgeyi yakalama. İsteğe bağlı kontrast ayarı açıkken menünün arkasında iki saniyede bir küçük bir alanı örnekleme |
+| Ekran Kaydı | macOS 13 ve üzerinde kullanıcı tarafından başlatılan yerel MOV kaydı. HEX büyüteci için tek kare. İstekle seçilen bölgeyi yakalama. İsteğe bağlı kontrast ayarı açıkken menünün arkasında iki saniyede bir küçük bir alanı örnekleme |
 | Renk seçici | Sistem damlalığının döndürdüğü rengi kopyalama |
 | Kamera | Ayna açıkken canlı önizleme |
 | Takvim | Bağlanınca yaklaşan toplantıları bulma |
 | Bluetooth | Etkinleştirildiğinde kulaklık bilgileri. Doğrudan sürümde ayrıca onaylarsan yakındaki Bluetooth yayınlarını sürekli tarar. Yaklaşık kutu yüzdesi eşleştirilmiş cihazı doğrulamaz. Tarayıcı kimlik veya yayın kaydetmez. |
 | Otomasyon | Açık oynatıcıları ve etkin tarayıcı sekmesindeki medyayı sorgulama ve denetleme |
-| Dosyalar | Sürüklenen veya açıkça seçilen dosyaları işleme |
+| Dosyalar | Sürüklenen veya seçilen dosyaları işleme ve Belgeler klasörüne video kaydetme. Belgeler iCloud ile eşzamanlanıyorsa kaydı macOS yükleyebilir. |
 
 Gizli, geçici, otomatik ve tanınan parola yöneticisi işaretleri okunmadan önce filtrelenir. İşaretsiz sırlar kaydedilebilir. Varsayılan geçmiş bellektedir. 30 dakika seçeneği sabitler dahil her pano kaydını kopyalama zamanına göre temizler. Uygulama kapalıysa kontrol sonraki açılıştadır. Eski şifresiz dosyaların yedekleri ayrıca yönetilmelidir.
 
