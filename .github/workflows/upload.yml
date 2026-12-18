@@ -1,0 +1,23 @@
+name: Ada 4.0.1 release upload
+on:
+  push:
+    branches: [distribution/4.0.1]
+permissions:
+  contents: write
+jobs:
+  upload:
+    if: github.repository == 'semihakyz-lab/Ada'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify archive and attach to draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          echo '750c062f08fc6f92619d61466603c8d2946293465b3213f4f314186befbb5a23  Ada-Kur.zip' > SHA256SUMS.txt
+          sha256sum --check SHA256SUMS.txt
+          test "$(gh api repos/semihakyz-lab/Ada/releases/487592700 --jq '.draft')" = true
+          gh release upload v4.0.1 Ada-Kur.zip SHA256SUMS.txt --repo semihakyz-lab/Ada
