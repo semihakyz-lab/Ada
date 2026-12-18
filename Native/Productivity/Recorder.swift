@@ -178,7 +178,7 @@ final class Recorder:ObservableObject {
     @MainActor func begin(_ island:NSPanel,restore:@escaping()->Void)async{
         guard !busy else{return}
         busy=true;defer{if stream==nil {busy=false}}
-        guard ScreenAccess.shared.authorize() else{SetupGuide.open();return}
+        guard ScreenAccess.shared.authorize() else{return}
         guard let screen=island.screen ?? NSScreen.main else{return}
         self.restore=restore
         do {
@@ -202,7 +202,10 @@ final class Recorder:ObservableObject {
             NSApp.activate(ignoringOtherApps:true)
             guard a.runModal() == .alertFirstButtonReturn else{return}
             let withMic=mic.state == .on
-            if withMic {guard await AVCaptureDevice.requestAccess(for:.audio) else{alert("Mikrofon erişimi kapalı.");return}}
+            if withMic {
+                if AVCaptureDevice.authorizationStatus(for:.audio) == .notDetermined {_ = await AVCaptureDevice.requestAccess(for:.audio)}
+                guard AVCaptureDevice.authorizationStatus(for:.audio) == .authorized else{alert("Mikrofon erişimi kapalı.");return}
+            }
             let config=SCStreamConfiguration(),filter:SCContentFilter
             let choice=mode.indexOfSelectedItem
             var size=screen.frame.size

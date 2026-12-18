@@ -23,20 +23,21 @@ private struct LayoutTile:View {
 
 struct MosaicPicker:View {
     @ObservedObject var manager:WindowTilingManager
+    let available:Int
     @State private var count=2
     @State private var patterns=Mosaic.patterns(2)
     @Environment(\.accessibilityReduceMotion) private var reduced
     var body:some View {
         VStack(alignment:.leading,spacing:14){
             Picker("Pencere sayısı",selection:$count){
-                ForEach(1...6,id:\.self){Text(String($0)).tag($0)}
+                ForEach(1...max(1,available),id:\.self){Text(String($0)).tag($0)}
             }.pickerStyle(.segmented)
             HStack{
                 Text("\(patterns.count) düzen").font(.headline)
                 Spacer()
-                Text("İlk pencere koyu alana yerleşir.").foregroundColor(.secondary)
+                Text("Önizle · Sürükle · Esc ile iptal et").foregroundColor(.secondary)
             }
-            let layouts=patterns
+            let layouts=available==0 ? []:patterns
             ScrollView{
                 LazyVGrid(columns:Array(repeating:GridItem(.flexible(),spacing:10),count:4),spacing:10){
                     ForEach(layouts.indices,id:\.self){i in
@@ -48,6 +49,7 @@ struct MosaicPicker:View {
             }.id(count).transition(.opacity.combined(with:.scale(scale:0.97)))
             Text(manager.status).font(.callout).foregroundColor(.secondary)
         }.padding(20).frame(width:556,height:408)
+        .onAppear{count=max(1,available)}
         .onChange(of:count){n in
             let next=Mosaic.patterns(n)
             withAnimation(reduced ? nil:.easeOut(duration:0.18)){patterns=next}

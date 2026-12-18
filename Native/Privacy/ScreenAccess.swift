@@ -7,8 +7,9 @@ final class ScreenAccess:ObservableObject {
     @Published var allowed=CGPreflightScreenCaptureAccess()
     @Published var restart=false
     func refresh(){
-        allowed=CGPreflightScreenCaptureAccess()
-        if allowed {restart=false}
+        let current=CGPreflightScreenCaptureAccess()
+        if current != allowed {allowed=current}
+        if allowed && restart {restart=false}
     }
     @discardableResult func authorize(explicit:Bool=false)->Bool {
         refresh()
@@ -16,15 +17,23 @@ final class ScreenAccess:ObservableObject {
         let defaults=UserDefaults.standard
         let key="permission.screen.requested"
         if !explicit {
-            guard !defaults.bool(forKey:key) else{return false}
-            guard Consent.ask("Ekran ve sistem sesi kaydı","Metin yakalama ve ekran görüntüsü tek kare okur. Video yalnızca kaydı başlattığında alınır. İzni Tercihler → Gizlilik’ten yönetebilirsin.") else{return false}
+            if restart {
+                let alert=NSAlert()
+                alert.messageText="Ekran kaydı için Ada’yı yeniden aç"
+                alert.addButton(withTitle:"Daha sonra")
+                alert.addButton(withTitle:"Yeniden aç")
+                if alert.runModal() == .alertSecondButtonReturn {reopen()}
+                return false
+            }
+            guard Consent.ask("Ekran ve sistem sesi kaydı","Ada seçtiğin ekranı veya pencereyi kaydetmek ve tek kare yakalamak için ekran erişimi kullanır. Gizlilik ve Güvenlik → Ekran ve Sistem Sesi Kaydı bölümünde Ada’yı aç. Zaten açıksa Ada’yı yeniden başlat.") else{return false}
         }
-        if !defaults.bool(forKey:key) {
+        let alreadyRequested=defaults.bool(forKey:key)
+        if !alreadyRequested {
             defaults.set(true,forKey:key)
             let granted=CGRequestScreenCaptureAccess()
             refresh();restart=granted && !allowed
         }
-        if !allowed && !restart,let url=URL(string:"x-apple.systempreferences:com.apple.preference.security?Privacy_ScreenCapture"){NSWorkspace.shared.open(url)}
+        if !allowed && !restart && (explicit || alreadyRequested),let url=URL(string:"x-apple.systempreferences:com.apple.preference.security?Privacy_ScreenCapture"){NSWorkspace.shared.open(url)}
         return allowed
     }
     func reopen(){
@@ -43,6 +52,7 @@ struct ScreenAccessRow:View {
             HStack{
                 Label("Ekran Kaydı",systemImage:"rectangle.dashed.badge.record")
                 Spacer()
+                if access.allowed {Image(systemName:"checkmark.circle.fill").foregroundColor(.green)}
                 Text(access.allowed ? "Verildi":access.restart ? "Yeniden Başlatma Gerekli":"Eksik").font(.caption).foregroundColor(access.allowed ? .mint:.orange)
             }
             Text("Metin yakalama, ekran görüntüsü, renk büyüteci ve isteğe bağlı video kaydı.").font(.caption).foregroundColor(.secondary)
@@ -51,6 +61,6 @@ struct ScreenAccessRow:View {
                 if !access.allowed && !access.restart {Button("Sistem Ayarları"){access.authorize(explicit:true)}}
                 Button("Çık ve Yeniden Aç"){access.reopen()}
             }
-        }.onAppear{access.refresh()}
+        }
     }
 }

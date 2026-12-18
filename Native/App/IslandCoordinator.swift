@@ -252,6 +252,7 @@ final class IslandCoordinator: NSObject,NSWindowDelegate,NSMenuDelegate {
     func surface(_ body:CGRect,cap:CGFloat){
         guard let view=panel.contentView else{return}
         let docked=body.minX>0
+        if !expanded && body.width==684 {MicroSound.play("Tink")}
         expanded=body.width==684
         let shape=store.dictionary(forKey:"style")?["shape"] as? String ?? "auto"
         glass.menuOpen=expanded
@@ -290,7 +291,7 @@ final class IslandCoordinator: NSObject,NSWindowDelegate,NSMenuDelegate {
         if preferences?.isMiniaturized == true {preferences?.deminiaturize(nil)}
         preferences?.makeKeyAndOrderFront(nil)
     }
-    func windowWillClose(_ notification:Notification){ keys.cancel();update();visibility() }
+    func windowWillClose(_ notification:Notification){ if notification.object as? NSWindow === preferences {preferences=nil};keys.cancel();update();visibility() }
 
     func receive(_ command:String,_ value:String){
         switch command {
@@ -299,7 +300,7 @@ final class IslandCoordinator: NSObject,NSWindowDelegate,NSMenuDelegate {
             visibility()
         case "recheck": refreshOverlay()
         case "notchMotion":contour.contract(value=="1")
-        case "sync": login.refresh();visibility();update()
+        case "sync": visibility();update()
         case "login":login.set(value=="1")
         case "styleMode":
             if let mode=GlassMode(rawValue:value) {glass.mode=mode;update()}
@@ -325,6 +326,7 @@ final class IslandCoordinator: NSObject,NSWindowDelegate,NSMenuDelegate {
         case "privacy":placement.section=4;settings()
         case "settings":placement.section=2;settings()
         case "focusLease":tools.focusLease(seconds:Double(value) ?? 0)
+        case "selection":MicroSound.play("Pop")
         case "coffee":tools.toggleAwake()
         case "deskWeather","deskClock":
             store.set(!store.bool(forKey:command),forKey:command);update()

@@ -1,6 +1,21 @@
 import SwiftUI
 import UniformTypeIdentifiers
 
+private struct FavoriteIcon:View {
+    let path:String
+    @State private var icon:NSImage?
+    var body:some View {
+        Group {
+            if let image=icon {Image(nsImage:image).resizable()}
+            else {Image(systemName:"app")}
+        }.frame(width:24,height:24).task(id:path){
+            let location=path
+            let image=await Task.detached(priority:.utility){NSWorkspace.shared.icon(forFile:location)}.value
+            if !Task.isCancelled {icon=image}
+        }
+    }
+}
+
 struct FavoritesPane:View {
     @State var paths=UserDefaults.standard.stringArray(forKey:"wheelApps") ?? []
     var body:some View{
@@ -19,7 +34,7 @@ struct FavoritesPane:View {
             }
             ForEach(paths,id:\.self){path in
                 HStack{
-                    Image(nsImage:NSWorkspace.shared.icon(forFile:path)).resizable().frame(width:24,height:24)
+                    FavoriteIcon(path:path)
                     Text(URL(fileURLWithPath:path).deletingPathExtension().lastPathComponent)
                     Spacer()
                     Button("↑"){if let i=paths.firstIndex(of:path),i>0 {paths.swapAt(i,i-1)}}

@@ -70,3 +70,18 @@ enum Mosaic {
         }
     }
 }
+
+struct PlacementPlan {
+    private(set) var slots:[Int?]
+    init(_ count:Int){slots=Array(repeating:nil,count:count)}
+    mutating func assign(_ window:Int,to index:Int){
+        if let old=slots.firstIndex(of:window){slots[old]=slots[index]}
+        slots[index]=window
+    }
+    var complete:Bool {!slots.isEmpty && !slots.contains(nil)}
+    static func matches(_ actual:CGRect?,_ target:CGRect)->Bool {
+        guard let r=actual else{return false}
+        return abs(r.minX-target.minX)<=2 && abs(r.minY-target.minY)<=2 &&
+               abs(r.width-target.width)<=2 && abs(r.height-target.height)<=2
+    }
+}

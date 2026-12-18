@@ -104,7 +104,7 @@ QUICK_HTML
 <div id="grid"></div><div id="empty"><span></span></div>
 <footer><span id="usage"></span><span id="notice"></span><span id="keys"></span></footer></div>
 </section>
-<section id="focus" class="page" hidden><div id="presets"></div><form id="focusDuration"><input aria-label="Saat" required type="number" min="0" max="23" id="hours" value="0"> sa <input aria-label="Dakika" required type="number" min="0" max="59" id="mins" value="25"> dk <button>Uygula</button></form><div id="dial">25:00</div><button id="start" onclick="run()">Başlat</button> <button onclick="resetTimer(minutes)" data-icon="rotate-ccw">Sıfırla</button><label id="focusAwake"><input type="checkbox" id="keep" onchange="lease()">Bu turda uyanık tut</label></section>
+<section id="focus" class="page" hidden><div id="presets"></div><form id="focusDuration"><div id="hours" role="spinbutton" tabindex="0" aria-label="Saat"></div> sa <div id="mins" role="spinbutton" tabindex="0" aria-label="Dakika"></div> dk <button>Uygula</button></form><div id="dial">25:00</div><button id="start" onclick="run()">Başlat</button> <button onclick="resetTimer(minutes)" data-icon="rotate-ccw">Sıfırla</button><label id="focusAwake"><input type="checkbox" id="keep" onchange="lease()">Bu turda uyanık tut</label></section>
 <section id="sound" class="page" hidden><h2 id="deviceName">Kulaklık bağlı değil</h2><small id="airHint">Kulaklığını bağla ve Ada’ya Bluetooth erişimi ver.</small><div id="meters"></div><button class="primary" data-icon="refresh-cw" id="refresh" aria-label="Pil bilgisini yenile" title="Yenile" onclick="send('refreshAudio')"></button><div id="caseStatus"></div></section>
 <section id="settings" class="page" hidden>
 <div class="row"><div>Tercihler<small>Görünüm, kısayollar, konum ve gizlilik</small></div><button id="nativeSettings" onclick="mod('settings')" data-icon="settings-2">Tercihleri aç</button></div>
@@ -132,7 +132,7 @@ WEATHER_JS
 QUICK_JS
 function send(action,value){if(bridge)bridge.postMessage({action,value:value??null});else demo(action,value)}
 all('[data-icon]').forEach(b=>b.insertAdjacentHTML('afterbegin',icon(b.dataset.icon)))
-all('[data-tab]').forEach(b=>b.onclick=()=>select(b.dataset.tab))
+all('[data-tab]').forEach(b=>b.onclick=()=>{if(bridge&&tab!==b.dataset.tab)mod('selection');select(b.dataset.tab)})
 all('[data-filter]').forEach(b=>b.onclick=()=>{filter=b.dataset.filter;draw();$('grid').scrollTop=0})
 const editable=t=>t?.matches?.('textarea,input:not([type=range]):not([type=checkbox]),[contenteditable=true]')
 document.addEventListener('pointerdown',e=>{if(state.open&&bridge)send('inputFocus',!!editable(e.target))},true)
@@ -143,6 +143,7 @@ function select(name){
  if(name==='skyPanel'||modules.some(m=>m[0]===name))$('toolsNav').classList.add('active')
  $('erase').textContent='Tümünü sil'
  if(name==='sound')renderAudioAccess()
+ if(name==='focus')alignTime()
 
 
 }
@@ -246,13 +247,44 @@ document.addEventListener('keydown',e=>{
  }
 })
 function lease(){if(bridge)mod('focusLease',$('keep').checked&&end?Math.ceil((end-Date.now())/1000):0)}
+function alignTime(){
+ for(const id of ['hours','mins']){
+  const wheel=$(id)
+  wheel.scrollTop=wheel.value*26
+  wheel.setAttribute('aria-valuenow',wheel.value)
+ }
+}
+for(const [id,max] of [['hours',23],['mins',59]]){
+ const wheel=$(id)
+ wheel.setAttribute('aria-valuemin',0)
+ wheel.setAttribute('aria-valuemax',max)
+ wheel.innerHTML=Array.from({length:max+1},(_,i)=>'<span aria-hidden="true">'+String(i).padStart(2,'0')+'</span>').join('')
+ function set(value){
+  wheel.value=Math.min(max,Math.max(0,value))
+  if(!$('hours').value&&!$('mins').value)$('mins').value=1
+  alignTime()
+ }
+ wheel.onclick=e=>{if(e.target!==wheel)set(Number(e.target.textContent))}
+ wheel.onkeydown=e=>{
+  const values={Home:0,End:max,ArrowUp:wheel.value+1,ArrowDown:wheel.value-1,PageUp:wheel.value+5,PageDown:wheel.value-5}
+  if(e.key in values){e.preventDefault();e.stopPropagation();set(values[e.key])}
+ }
+ let settle
+ wheel.onscroll=()=>{
+  if(!wheel.clientHeight)return
+  wheel.value=Math.min(max,Math.max(0,Math.round(wheel.scrollTop/26)))
+  wheel.setAttribute('aria-valuenow',wheel.value)
+  clearTimeout(settle)
+  settle=setTimeout(()=>{if(!$('hours').value&&!$('mins').value)set(wheel.value)},120)
+ }
+}
 $('focusDuration').onsubmit=e=>{
  e.preventDefault()
  const total=Number($('hours').value)*60+Number($('mins').value)
  if(total<1||total>1439||!Number.isInteger(total)){notify('En az 1 dakika seç');return}
  resetTimer(total)
 }
-function resetTimer(n){$('hours').value=Math.floor(n/60);$('mins').value=n%60;if(end&&bridge)mod('focusLease',0);minutes=n;left=n*60;end=0;$('presets').innerHTML=[5,15,25,45,60].map(t=>'<button class="'+(t===n?'active':'')+'" onclick="resetTimer('+t+')">'+t+' dk</button>').join(' ');tick()}
+function resetTimer(n){$('hours').value=Math.floor(n/60);$('mins').value=n%60;alignTime();if(end&&bridge)mod('focusLease',0);minutes=n;left=n*60;end=0;$('presets').innerHTML=[5,15,25,45,60].map(t=>'<button class="'+(t===n?'active':'')+'" onclick="resetTimer('+t+')">'+t+' dk</button>').join(' ');tick()}
 function run(){if(end)end=0;else{if(!left)left=minutes*60;end=Date.now()+left*1000}lease();tick()}
 function tick(){
  if(end){left=Math.max(0,Math.ceil((end-Date.now())/1000));if(!left){end=0;lease();send('bell')}}
@@ -264,7 +296,7 @@ function tick(){
  $('miniTime').hidden=!end
  if(end)$('miniTime').textContent=t
 }
-setTimeout(welcome,200);audioUpdate({});resetTimer(25);setInterval(()=>{if(end||state.open||new Date().getMinutes()!==lastMinute){tick();lastMinute=new Date().getMinutes()}if(sheet)renderVerse();if(chosen)updateProgress();if(meeting.at)countdown()},500);setInterval(()=>{if(state.open)all('.slot span').forEach((el,j)=>el.textContent=age(shown[j].time))},30000)
+setTimeout(welcome,200);audioUpdate({});resetTimer(25);setInterval(()=>{if(end||new Date().getMinutes()!==lastMinute){tick();lastMinute=new Date().getMinutes()}if(sheet)renderVerse();if(chosen)updateProgress();if(meeting.at)countdown()},500);setInterval(()=>{if(state.open)all('.slot span').forEach((el,j)=>el.textContent=age(shown[j].time))},30000)
 DEMO_HERE
 send('ready')
 </script></html>

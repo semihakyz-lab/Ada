@@ -9,7 +9,7 @@ with sync_playwright() as w:
  p.on('pageerror',lambda e:errors.append(str(e)))
  p.set_content(Path('../Ada-Onizleme.html').read_text())
  p.wait_for_timeout(550)
- p.evaluate("select('themes')")
+ p.evaluate("if(!state.open)send('toggle');select('themes')")
  for i,v in enumerate(['Gümüş','Altın','Çelik','Bakır']):
   p.click('#finishes [data-metal="'+v+'"]')
   assert p.get_attribute('body','data-metal')==v

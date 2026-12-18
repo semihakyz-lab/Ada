@@ -22,6 +22,7 @@
     return self;
 }
 - (void)centralManagerDidUpdateState:(CBCentralManager *)central {
+    [NSNotificationCenter.defaultCenter postNotificationName:@"AdaPermissionChanged" object:nil];
     if(stopped)return;
     lastLevel=-1;
     if(central.state==CBManagerStatePoweredOn){

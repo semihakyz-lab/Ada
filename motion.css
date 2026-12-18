@@ -8,7 +8,7 @@
 @keyframes charge{from{stroke-dashoffset:100}}
 @keyframes ping{from{box-shadow:0 0 0 0 #73f1c355}to{box-shadow:0 0 0 11px #73f1c300}}
 @keyframes spin{to{transform:rotate(360deg)}}
-#island.open{animation:unfold .45s cubic-bezier(.19,.89,.26,1.08)}
+#island.open{animation:unfold .52s cubic-bezier(.19,.89,.26,1.08)}
 #island:not(.open):not(.listening){animation:beat .23s}
 #island.folding{animation:unfold .36s .06s reverse both}
 .page:not([hidden]),#toast:not([hidden]),#empty:not([hidden]),.message{animation:rise .23s both}
@@ -53,7 +53,7 @@ button:hover .mark i,.running .mark i{animation-iteration-count:infinite}
  @keyframes enterPanel{from{opacity:0;transform:translateY(9px) scale(.985)}to{opacity:1;transform:none}}
  @keyframes glide{from{opacity:0;transform:translateY(7px)}}
  @keyframes selectTab{0%{transform:scale(.9)}70%{transform:scale(1.025)}}
- #island.open{animation:openIsland .38s var(--soft) backwards}
+ #island.open{animation:openIsland .46s var(--soft) backwards}
  #island.open.folding{animation:openIsland .18s ease-in reverse both}
  #island:not(.open):not(.listening):not(.media){animation:enterPanel .23s var(--spring)}
  #island.open .page:not([hidden]){animation:enterPanel .26s var(--soft) both;transform-origin:50% 0}

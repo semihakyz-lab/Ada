@@ -7,6 +7,7 @@ struct PreferencesView: View {
     @ObservedObject var windows: WindowTilingManager
     @ObservedObject var tools: QuickTools
     @ObservedObject var login: LoginItem
+    @AppStorage("adaSounds") var sounds=true
     @AppStorage("ambient") var line=true
     @AppStorage("adaHaptics") var haptics=true
     @AppStorage("contextTools") var contextTools=false
@@ -64,13 +65,14 @@ struct PreferencesView: View {
                 HStack{sidebar.frame(width:194);Divider();ScrollView{details.padding(12)}}
             }
         }.frame(minWidth:680,minHeight:510)
-        .onAppear{login.refresh()}
+
         .onChange(of:placement.section){_ in keys.cancel()}.onDisappear{keys.cancel()}
     }
     private var appearance: some View {
         Group {
             Toggle("Gizliyken ince ışık çizgisi bırak",isOn:$line)
             Toggle("Trackpad titreşimi",isOn:$haptics)
+            Toggle("Kısa arayüz sesleri",isOn:$sounds)
             Divider()
             Picker("Yüzey",selection:$glass.mode){
                 ForEach(GlassMode.allCases){mode in Text(mode.rawValue).tag(mode)}

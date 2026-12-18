@@ -45,7 +45,7 @@ final class NotchMask {
             let offset=(body.width-old.width)/2+body.minX
             let x=old.width==198 ? small.minX:offset
             let start=CGRect(origin:CGPoint(x:x,y:0),size:old.size)
-            animate(from:path(start,cap:cap,in:view),to:dest,duration:0.42)
+            animate(from:path(start,cap:cap,in:view),to:dest,duration:body.width==684 ? 0.49:0.42)
         }
     }
 

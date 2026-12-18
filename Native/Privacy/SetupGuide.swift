@@ -24,6 +24,15 @@ enum SetupGuide {
 private struct SetupPages:View {
     var finish:()->Void
     @State private var page=0
+    @State private var revision=0
+    private func changed(){DispatchQueue.main.async{revision+=1}}
+    private func av(_ kind:AVMediaType)->String {
+        switch AVCaptureDevice.authorizationStatus(for:kind) {
+        case .denied:return "Reddedildi"
+        case .restricted:return "Kısıtlı"
+        default:return "İzin ver"
+        }
+    }
     @ObservedObject private var screen=ScreenAccess.shared
     @AppStorage("allowMedia") private var media=false
     @AppStorage("allowHeadset") private var audio=false
@@ -64,24 +73,24 @@ private struct SetupPages:View {
         row("record.circle","Ekran ve sistem sesi kaydı","OCR, alan görüntüsü ve isteğe bağlı video kaydı. Ada’ya izin ver. ChatGPT için çıkan istek ayrıdır.",screen.allowed,screen.restart ? "Yeniden aç":"Ayarla"){
             if screen.restart {screen.reopen()}else{screen.authorize(explicit:true)}
         }
-        row("mic","Mikrofon","Yalnızca kayıtta mikrofonu seçtiğinde sesini ekler.",AVCaptureDevice.authorizationStatus(for:.audio) == .authorized){
-            if AVCaptureDevice.authorizationStatus(for:.audio) == .notDetermined {AVCaptureDevice.requestAccess(for:.audio){_ in }}else{settings("Microphone")}
+        row("mic","Mikrofon","Yalnızca kayıtta mikrofonu seçtiğinde sesini ekler.",AVCaptureDevice.authorizationStatus(for:.audio) == .authorized,av(.audio)){
+            if AVCaptureDevice.authorizationStatus(for:.audio) == .notDetermined {AVCaptureDevice.requestAccess(for:.audio){_ in changed()}}else{settings("Microphone")}
         }
     }
     @ViewBuilder private var devices:some View {
-        row("headphones","Bluetooth","Kulaklık bağlantısını ve pil düzeyini takip eder.",audio && CBManager.authorization == .allowedAlways,"Etkinleştir"){
+        row("headphones","Bluetooth","Kulaklık bağlantısını ve pil düzeyini takip eder.",audio && CBManager.authorization == .allowedAlways,CBManager.authorization == .denied ? "Reddedildi":CBManager.authorization == .restricted ? "Kısıtlı":"Etkinleştir"){
             if CBManager.authorization == .denied || CBManager.authorization == .restricted {settings("BluetoothAlways")}
             else {audio=true;event("enableBluetooth")}
         }
-        row("video","Kamera","Ayna modunda yerel önizleme gösterir.",AVCaptureDevice.authorizationStatus(for:.video) == .authorized){
-            if AVCaptureDevice.authorizationStatus(for:.video) == .notDetermined {AVCaptureDevice.requestAccess(for:.video){_ in }}else{settings("Camera")}
+        row("video","Kamera","Ayna modunda yerel önizleme gösterir.",AVCaptureDevice.authorizationStatus(for:.video) == .authorized,av(.video)){
+            if AVCaptureDevice.authorizationStatus(for:.video) == .notDetermined {AVCaptureDevice.requestAccess(for:.video){_ in changed()}}else{settings("Camera")}
         }
         let calendar=EKEventStore.authorizationStatus(for:.event)
-        row("calendar","Takvim","Sıradaki toplantıyı ve katılım bağlantısını gösterir.",agenda && calendar == .authorized,"Etkinleştir"){
+        row("calendar","Takvim","Sıradaki toplantıyı ve katılım bağlantısını gösterir.",agenda && calendar == .authorized,calendar == .denied ? "Reddedildi":calendar == .restricted ? "Kısıtlı":"Etkinleştir"){
             if calendar == .denied || calendar == .restricted {settings("Calendars")}else{event("setupAgenda")}
         }
         #if !APP_STORE
-        row("play.rectangle","Otomasyon","Medya kontrolünü açar. macOS açık oynatıcı ve tarayıcılar için ayrı ayrı onay isteyebilir.",media,"Etkinleştir"){media=true;event("setupMedia")}
+        row("play.rectangle","Otomasyon tercihi","Medya kontrolünü açar. macOS açık oynatıcı ve tarayıcılar için ayrı ayrı onay isteyebilir.",media,"Etkinleştir"){media=true;event("setupMedia")}
         #endif
     }
     private var data:some View {
@@ -109,12 +118,12 @@ private struct SetupPages:View {
                 Spacer();Text("\(page+1) / 3").foregroundColor(.secondary)}
             Text("Tüm izinler isteğe bağlı. Daha sonra Ada → Tercihler → Gizlilik veya Sistem Ayarları → Gizlilik ve Güvenlik’ten değiştirebilirsin.").fixedSize(horizontal:false,vertical:true)
             ScrollView{
-                TimelineView(.periodic(from:Date(),by:1)){ context in
+                Group {
                     VStack(alignment:.leading,spacing:10){
                         if page==0 {desktop}else if page==1 {devices}else{data}
                     }.frame(maxWidth:.infinity,alignment:.leading)
                 }
-            }.id(page)
+            }.id(revision).id(page)
             Divider()
             HStack{
                 Button("Daha sonra",action:finish)
@@ -124,5 +133,10 @@ private struct SetupPages:View {
             }
         }.padding(24).frame(width:630,height:575).animation(reduced ? nil:.easeOut(duration:0.2),value:page)
         .onAppear{screen.refresh()}
+        .onReceive(NotificationCenter.default.publisher(for:NSApplication.didBecomeActiveNotification)){_ in changed()}
+        .onReceive(NotificationCenter.default.publisher(for:Notification.Name("AdaPermissionChanged"))){_ in changed()}
+        .onReceive(NotificationCenter.default.publisher(for:NSWindow.willCloseNotification)){note in
+            if (note.object as? NSWindow)?.title=="Ada’yı ayarla" {page=0}
+        }
     }
 }

@@ -1,5 +1,7 @@
 static NSURL *conference(EKEvent *event){
-    NSDataDetector *detector=[NSDataDetector dataDetectorWithTypes:NSTextCheckingTypeLink error:nil];
+    static NSDataDetector *detector;
+    static dispatch_once_t once;
+    dispatch_once(&once,^{detector=[NSDataDetector dataDetectorWithTypes:NSTextCheckingTypeLink error:nil];});
     for(NSString *s in @[event.URL.absoluteString?:@"",event.location?:@"",event.notes?:@""]){
         for(NSTextCheckingResult *match in [detector matchesInString:s options:0 range:NSMakeRange(0,s.length)]){
             NSURL *u=match.URL;NSString *h=u.host.lowercaseString;
@@ -13,11 +15,22 @@ static NSURL *conference(EKEvent *event){
     BOOL on=[NSUserDefaults.standardUserDefaults boolForKey:@"agenda"];
     EKAuthorizationStatus status=[EKEventStore authorizationStatusForEntityType:EKEntityTypeEvent];
     BOOL allowed=status==EKAuthorizationStatusAuthorized;
+    NSString *reason=@"Eksik";
+    if(status==EKAuthorizationStatusDenied)reason=@"Takvim izni reddedildi";
+    if(status==EKAuthorizationStatusRestricted)reason=@"Takvim erişimi kısıtlı";
+    if(@available(macOS 14.0,*)){
+        allowed=status==EKAuthorizationStatusFullAccess;
+        if(status==EKAuthorizationStatusWriteOnly)reason=@"Yalnızca yazma izni var";
+    }
     if(!on||!allowed){
         joinURL=nil;eventStart=nil;
-        [self emit:@"agenda" data:@{@"on":@NO,@"denied":@(on&&!allowed)}];return;
+        [self emit:@"agenda" data:@{@"on":@NO,@"denied":@(on&&!allowed),@"reason":on?reason:@""}];return;
     }
     if(!events)events=[EKEventStore new];
+    if(![events calendarsForEntityType:EKEntityTypeEvent].count){
+        joinURL=nil;eventStart=nil;
+        [self emit:@"agenda" data:@{@"on":@YES,@"reason":events.sources.count?@"Okunabilir takvim yok":@"Takvim hesabı yok"}];return;
+    }
     NSDate *now=NSDate.date;
     NSPredicate *p=[events predicateForEventsWithStartDate:now endDate:[now dateByAddingTimeInterval:86400] calendars:nil];
     EKEvent *next=nil;joinURL=nil;
@@ -33,12 +46,16 @@ static NSURL *conference(EKEvent *event){
 - (void)allowCalendar:(BOOL)on {
     [NSUserDefaults.standardUserDefaults setBool:on forKey:@"agenda"];
     if(!on){events=nil;[self checkCalendar];return;}
-    if([EKEventStore authorizationStatusForEntityType:EKEntityTypeEvent]!=EKAuthorizationStatusNotDetermined){
+    EKAuthorizationStatus status=[EKEventStore authorizationStatusForEntityType:EKEntityTypeEvent];
+    BOOL request=status==EKAuthorizationStatusNotDetermined;
+    if(@available(macOS 14.0,*))request=request||status==EKAuthorizationStatusWriteOnly;
+    if(!request){
+        if(status==EKAuthorizationStatusDenied)[NSWorkspace.sharedWorkspace openURL:[NSURL URLWithString:@"x-apple.systempreferences:com.apple.preference.security?Privacy_Calendars"]];
         [self checkCalendar];return;
     }
     if(!events)events=[EKEventStore new];
     void (^reply)(BOOL,NSError *)=^(BOOL ok,NSError *error){
-        dispatch_async(dispatch_get_main_queue(),^{[self checkCalendar];});
+        dispatch_async(dispatch_get_main_queue(),^{[NSNotificationCenter.defaultCenter postNotificationName:@"AdaPermissionChanged" object:nil];[self checkCalendar];});
     };
     if(@available(macOS 14.0,*))[events requestFullAccessToEventsWithCompletion:reply];
     else [events requestAccessToEntityType:EKEntityTypeEvent completion:reply];

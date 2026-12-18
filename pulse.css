@@ -94,12 +94,11 @@ body.swiftSurface #island:is(.pulse,.media,.listening):not(.open),body.demo #isl
 #hub #fast button{padding:0 6px;font-size:12px;white-space:nowrap}
 #movie i{border-radius:50%;background:#ff514e;width:10px;height:10px;margin:3px;outline:1.5px solid #ff514e;outline-offset:2px}
 #sound #refresh{width:34px;height:34px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;padding:0;background:#ffffff12}
-#sampler{width:30px;height:30px;flex:none;border-radius:50%;background:conic-gradient(#fa667c,#ffcf58,#70eaac,#5ddfff,#8077ff,#ec65e8,#fa667c);box-shadow:inset 0 1px 2px #ffffff94}
+#sampler{width:30px;height:30px;flex:none;border-radius:50%;padding:0;display:grid;place-items:center;background:transparent}
+#sampler::before{content:"";display:block;width:21px;height:21px;border-radius:50%;background:conic-gradient(#fa667c,#ffcf58,#70eaac,#5ddfff,#8077ff,#ec65e8,#fa667c);box-shadow:inset 0 1px 2px #ffffff94}
 #sampler:hover{transform:scale(1.08)}
 #focus #dial{font-size:76px;letter-spacing:-3px;margin:12px auto}
 #focusDuration{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:14px;color:#ccc}
-#focusDuration input{width:62px;background:#ffffff10;border-radius:9px;text-align:center;padding:8px;color:white;font-variant-numeric:tabular-nums}
-#focusDuration input:focus-visible{outline:2px solid var(--mint)}
 #settings{overflow-y:auto}
 @media(prefers-reduced-motion:reduce){#island.open #desk{animation:none!important}}
 /* AppKit clips the glass, black backing and WebKit content as one surface. */
@@ -107,3 +106,18 @@ body.swiftSurface #island:is(.hardware,.docked)[class]{
  border-radius:0!important;clip-path:none!important;transform:none!important;
  animation:none!important;transition:none!important;background:transparent!important;box-shadow:none!important
 }
+
+#island:is(.hardware,.docked) #sky{display:none!important}
+#island:is(.hardware,.docked) :is(#mini,#weather){background:#000!important;box-shadow:none!important}
+#focus{padding-top:8px}
+#focus #dial{font-size:60px;margin:6px auto}
+#focusDuration{margin-top:9px}
+#focusDuration [role=spinbutton]{
+ width:62px;height:78px;padding:26px 0;overflow-y:auto;scroll-snap-type:y mandatory;
+ font-size:19px;font-weight:560;color:white;font-variant-numeric:tabular-nums;
+ background:linear-gradient(transparent 26px,#ffffff20 26px 52px,transparent 52px);
+ -webkit-mask-image:linear-gradient(transparent,#000 33% 67%,transparent);
+ mask-image:linear-gradient(transparent,#000 33% 67%,transparent)
+}
+#focusDuration span{display:block;height:26px;line-height:26px;scroll-snap-align:center;cursor:pointer}
+#focusDuration [role=spinbutton]:focus-visible{outline:2px solid var(--mint)}

@@ -13,17 +13,17 @@ with sync_playwright() as runner:
     page.set_content(open('Ada.html').read())
     page.evaluate("""receive({open:true,count:0,items:[],note:'',limit:10,paused:true,opted:false,locked:true}); select('settings')""")
     assert page.is_visible('#unlock')
-    for control in ['#persist','#notePolicy','#ttl','#erase','#memo']:
+    for control in ['#persist','#ttl','#erase']:
         assert page.is_disabled(control)
     page.click('#unlock')
-    assert page.evaluate('calls.at(-1).action')=='unlock'
+    assert page.evaluate('calls.filter(c=>c.action!==`inputFocus`).at(-1).action')=='unlock'
     page.evaluate('receive({...state,locked:false})')
     assert page.get_attribute('#boardActive','aria-checked')=='false'
-    for control,action in [('ttl','expire'),('notePolicy','memoryNote'),('persist','save')]:
+    for control,action in [('ttl','expire'),('persist','save')]:
         page.click('#'+control)
-        assert page.evaluate('calls.at(-1).action')==action
+        assert page.evaluate('calls.filter(c=>c.action!==`inputFocus`).at(-1).action')==action
     page.click('#nativeSettings')
-    assert page.evaluate('calls.at(-1).value.name')=='settings'
+    assert page.evaluate('calls.filter(c=>c.action!==`inputFocus`).at(-1).value.name')=='settings'
     page.evaluate("receive({...state,store:true});select('hub')")
     assert page.is_hidden('.directOnly')
     assert page.is_visible('#ocrQuick')

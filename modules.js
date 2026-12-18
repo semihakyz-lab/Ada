@@ -89,10 +89,10 @@ function renderShelf(){
 }
 $('files').onscroll=sendRects
 function renderCalendar(){
- const {on,denied,title,host,at}=meeting
+ const {on,denied,title,host,at,reason}=meeting
  $('connect').textContent=on?'Bağlantıyı kes':'Takvimi bağla'
- $('eventTitle').textContent=denied?'Takvim izni gerekli':!on?'Takvim bağlı değil':at?title||'Toplantı':'Yaklaşan toplantı yok'
- $('eventInfo').textContent=denied?'Sistem Ayarları › Gizlilik ve Güvenlik › Takvimler':!on?'Zoom, Meet ve Teams bağlantıları için takvimini bağla.':at?new Date(at).toLocaleString('tr-TR',{weekday:'long',hour:'2-digit',minute:'2-digit'})+' · '+host:'Önümüzdeki 24 saat içinde bağlantılı etkinlik bulunamadı.'
+ $('eventTitle').textContent=reason || (denied?'Takvim izni gerekli':!on?'Takvim bağlı değil':at?title||'Toplantı':'Yaklaşan toplantı yok')
+ $('eventInfo').textContent=on&&reason?'Takvim uygulamasında bir takvim ekle.':denied?'Sistem Ayarları › Gizlilik ve Güvenlik › Takvimler':!on?'Zoom, Meet ve Teams bağlantıları için takvimini bağla.':at?new Date(at).toLocaleString('tr-TR',{weekday:'long',hour:'2-digit',minute:'2-digit'})+' · '+host:'Önümüzdeki 24 saat içinde bağlantılı etkinlik bulunamadı.'
  $('join').hidden=!at
  countdown()
 }

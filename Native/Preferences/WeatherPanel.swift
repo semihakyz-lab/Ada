@@ -12,14 +12,15 @@ final class IconAccess:ObservableObject {
 }
 
 struct IconAccessStatus:View {
+    @State private var trusted=AXIsProcessTrusted()
     @ObservedObject private var access=IconAccess.shared
     var body:some View {
         #if APP_STORE
         Text("Bu sürümde tek tek simgeler okunmaz.")
         #else
-        TimelineView(.periodic(from:Date(),by:1)) { _ in
+        Group {
             VStack(alignment:.leading,spacing:3){
-                if AXIsProcessTrusted() {
+                if trusted {
                     Label("Erişilebilirlik açık",systemImage:"checkmark.circle.fill").foregroundColor(.mint)
                     Text(access.counts ?? "Simge taraması etkin değil").monospacedDigit()
                 } else {
@@ -31,7 +32,7 @@ struct IconAccessStatus:View {
                     }.buttonStyle(.link)
                 }
             }
-        }
+        }.onReceive(NotificationCenter.default.publisher(for:NSApplication.didBecomeActiveNotification)){_ in trusted=AXIsProcessTrusted()}
         #endif
     }
 }

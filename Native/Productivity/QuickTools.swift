@@ -44,6 +44,7 @@ final class QuickTools: ObservableObject {
     private var weatherCity = ""
     @Published var city = UserDefaults.standard.string(forKey:"approvedWeatherCity.v1") ?? ""
     var onChange: () -> Void = {}
+    private let companion=AwakeCompanion()
     private var assertion = IOPMAssertionID(0)
     private var focusAssertion: IOPMAssertionID?
     private var stopTimer: Timer?
@@ -66,11 +67,11 @@ final class QuickTools: ObservableObject {
     let cities = ["İstanbul":"41.01,28.98","Ankara":"39.93,32.86","İzmir":"38.42,27.14","Antalya":"36.88,30.70","Bursa":"40.19,29.06","Adana":"37.0,35.32","Berlin":"52.52,13.41","Londra":"51.51,-0.13"]
 
     func toggleAwake(){
-        if awake { IOPMAssertionRelease(assertion);awake=false }
+        if awake { IOPMAssertionRelease(assertion);awake=false;companion.hide() }
         else {
-            awake=IOPMAssertionCreateWithName(kIOPMAssertionTypePreventUserIdleSystemSleep as CFString,
+            awake=IOPMAssertionCreateWithName(kIOPMAssertionTypePreventUserIdleDisplaySleep as CFString,
                 IOPMAssertionLevel(kIOPMAssertionLevelOn),"Ada · Uyanık tut" as CFString,&assertion)==kIOReturnSuccess
-            if !awake {result="Uyku engellenemedi."}
+            if awake {companion.show()} else {result="Uyku engellenemedi."}
         }
         onChange()
     }
@@ -81,8 +82,7 @@ final class QuickTools: ObservableObject {
         colorPanel?.orderOut(nil);colorPanel=nil
         if forceLens || UserDefaults.standard.bool(forKey:"pixelLens") {
             if !CGPreflightScreenCaptureAccess() && forceLens {
-                guard Consent.ask("HEX büyüteci için Ekran Kaydı","İmlecin olduğu ekranın tek karesi büyütülür. Görüntü bellekte kalır ve seçim bitince bırakılır. Esc ile iptal edebilirsin. İzin yoksa macOS renk seçici açılır.") else{return}
-                _=CGRequestScreenCaptureAccess()
+                _=ScreenAccess.shared.authorize()
             }
             if CGPreflightScreenCaptureAccess(),let screen=NSScreen.screens.first(where:{$0.frame.contains(NSEvent.mouseLocation)}),
                let id=screen.deviceDescription[NSDeviceDescriptionKey("NSScreenNumber")] as? NSNumber,

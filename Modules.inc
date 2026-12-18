@@ -55,7 +55,12 @@
         if(self->dropActive || self->wasMouseDown || NSEvent.pressedMouseButtons&1)[self dragTick];
     }];
     pointerTimer.tolerance=.012;[NSRunLoop.mainRunLoop addTimer:pointerTimer forMode:NSRunLoopCommonModes];
-    [NSTimer scheduledTimerWithTimeInterval:25 repeats:YES block:^(NSTimer *t){if([defaults boolForKey:@"agenda"])[self checkCalendar];}];
+    for(NSString *key in @[NSApplicationDidBecomeActiveNotification,EKEventStoreChangedNotification]){
+        [NSNotificationCenter.defaultCenter addObserverForName:key object:nil queue:NSOperationQueue.mainQueue usingBlock:^(NSNotification *note){
+            if([defaults boolForKey:@"agenda"])[self checkCalendar];
+        }];
+    }
+    [NSTimer scheduledTimerWithTimeInterval:60 repeats:YES block:^(NSTimer *t){if([defaults boolForKey:@"agenda"])[self checkCalendar];}];
 }
 - (void)loadModules {
     [self emit:@"prefs" data:@{@"theme":[NSUserDefaults.standardUserDefaults dictionaryForKey:@"style"]?:@{},@"quick":quick,@"shotKey":shotKeyLabel?:@""}];
@@ -73,7 +78,7 @@
     if([name isEqual:@"focusLease"]&&[v doubleValue]<=0){AdaCommand("focusLease","0");return;}
     if(!expanded)return;
     if([name isEqual:@"instantOCR"]&&!capturing){quickOCR=YES;[self takeShot];return;}
-    if([@[@"record",@"skyWidget",@"skyToggle",@"skyPick",@"skyLevel",@"skySweep",@"weatherSettings",@"privacy",@"position",@"login",@"styleMode",@"focusLease",@"coffee",@"settings",@"hide",@"pair",@"script",@"pick",@"inspectHex",@"deskClock",@"deskWeather",@"lens"] containsObject:name]){
+    if([@[@"record",@"selection",@"skyWidget",@"skyToggle",@"skyPick",@"skyLevel",@"skySweep",@"weatherSettings",@"privacy",@"position",@"login",@"styleMode",@"focusLease",@"coffee",@"settings",@"hide",@"pair",@"script",@"pick",@"inspectHex",@"deskClock",@"deskWeather",@"lens"] containsObject:name]){
         AdaCommand(name.UTF8String,[[v description] UTF8String]);return;
     }
     if([name isEqual:@"style"]){[prefs setObject:v forKey:@"style"];}

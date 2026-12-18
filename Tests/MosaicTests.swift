@@ -1,6 +1,12 @@
 import Foundation
 @main enum MosaicTests {
     static func main(){
+        var plan=PlacementPlan(3)
+        plan.assign(2,to:0);plan.assign(1,to:1);plan.assign(2,to:1)
+        precondition(plan.slots == [1,2,nil] && !plan.complete)
+        plan.assign(0,to:2)
+        precondition(plan.complete && !PlacementPlan.matches(nil,.zero))
+        precondition(!PlacementPlan.matches(CGRect(x:0,y:0,width:100,height:50),.zero))
         let area=CGRect(x:-1920,y:55,width:1920,height:1001)
         for n in 1...6 {
             let patterns=Mosaic.patterns(n)

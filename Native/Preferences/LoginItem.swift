@@ -10,16 +10,17 @@ final class LoginItem: ObservableObject {
     var onChange: () -> Void = {}
 
     func refresh() {
-        let prior = (enabled, needsApproval)
+        let next: (Bool,Bool)
         if #available(macOS 13.0, *) {
             let status = SMAppService.mainApp.status
-            enabled = status == .enabled
-            needsApproval = status == .requiresApproval
+            next=(status == .enabled,status == .requiresApproval)
         } else {
-            enabled = legacy(nil) == true
-            needsApproval = false
+            next=(legacy(nil) == true,false)
         }
-        if prior != (enabled, needsApproval) { onChange() }
+        guard next != (enabled, needsApproval) else{return}
+        if enabled != next.0 {enabled=next.0}
+        if needsApproval != next.1 {needsApproval=next.1}
+        onChange()
     }
 
     func configureAtLaunch(){
