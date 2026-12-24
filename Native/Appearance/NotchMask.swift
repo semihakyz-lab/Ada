@@ -5,6 +5,7 @@ final class NotchMask {
     private let mask=CAShapeLayer()
     private var full:CGPath?,compact:CGPath?
     private var previous:CGRect?
+    private var previousOrigin:CGFloat?
     private var shrinking=false
 
     private func path(_ body:CGRect,cap:CGFloat,in view:NSView)->CGPath{
@@ -23,6 +24,9 @@ final class NotchMask {
 
     func layout(view:NSView,body:CGRect,cap:CGFloat,smallX:CGFloat){
         let old=previous
+        let origin=view.window?.frame.minX ?? 0
+        let shift=(previousOrigin ?? origin)-origin
+        previousOrigin=origin
         previous=body
         guard body.minX>0 else{
             if view.layer?.mask === mask {view.layer?.mask=nil}
@@ -42,7 +46,7 @@ final class NotchMask {
         full=dest;compact=source;shrinking=false
         mask.path=dest
         if let old=old,old.minX>0,old.width<body.width,old.height<=body.height {
-            let offset=(body.width-old.width)/2+body.minX
+            let offset=old.minX+shift
             let x=old.width==198 ? small.minX:offset
             let start=CGRect(origin:CGPoint(x:x,y:0),size:old.size)
             animate(from:path(start,cap:cap,in:view),to:dest,duration:body.width==684 ? 0.49:0.42)

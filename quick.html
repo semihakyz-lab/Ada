@@ -12,7 +12,7 @@
 <div id="toolbox"></div>
 </section>
 <section id="skyPanel" class="page extra" hidden>
-<div class="heading">Eğlence modu<button onclick="mod('skyWidget')" id="skyWidget">Rüzgâr ve fizik ↗</button><button id="skyToggle" role="switch" aria-label="Eğlence modu" onclick="mod('skyToggle')">Kapalı</button></div>
+<div class="heading">Eğlence modu<button id="skyAudio" data-icon="volume-2" aria-pressed="false" onclick="mod('skyAudio')">Doğa sesleri</button><button onclick="mod('skyWidget')" id="skyWidget">Rüzgâr ve fizik ↗</button><button id="skyToggle" role="switch" aria-label="Eğlence modu" onclick="mod('skyToggle')">Kapalı</button></div>
 <div id="skyChoices"></div>
 <div class="row"><span>Yoğunluk</span><div id="skyLevels" class="flex"><button onclick="mod('skyLevel',0)">Hafif</button><button onclick="mod('skyLevel',1)">Orta</button><button onclick="mod('skyLevel',2)">Yoğun</button></div>
 <button id="skySweep" onclick="mod('skySweep');notify('Birikimler temizlendi')">Birikimleri temizle</button></div>

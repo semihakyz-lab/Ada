@@ -9,6 +9,11 @@ import Foundation
                 let ear=NotchContour.shoulder
                 let rect=CGRect(x:ear,y:0,width:w,height:h)
                 let p=NotchContour(body:rect,cap:cap).points
+                // A real side wall must remain between the reverse curve and
+                // the bottom corner, including the short AirPods banner.
+                precondition(p[5].y-p[4].y >= 8)
+                precondition(abs(p[4].x-p[8].x - (p[8].y-p[5].y)) < 0.001)
+                if width==480 {precondition(p[4].x-p[8].x < 25)}
                 precondition(p.count==17 && p.first==p.last)
                 precondition(p[0] == .zero && p[1]==CGPoint(x:w+2*ear,y:0))
                 for k in 1...8 {
@@ -29,6 +34,7 @@ import Foundation
                     for frame in 0...60 {
                         let t=CGFloat(frame)/60
                         let p=zip(a,b).map { u,v in CGPoint(x:u.x+(v.x-u.x)*t,y:u.y+(v.y-u.y)*t) }
+                        precondition(p[5].y-p[4].y >= 7.999)
                         precondition(p[0]==p[16] && p[2].y==0 && p[15].y==0)
                         precondition(p[3].x==p[4].x && p[4].x==p[5].x && p[5].x==p[6].x)
                         for i in 2...8 {

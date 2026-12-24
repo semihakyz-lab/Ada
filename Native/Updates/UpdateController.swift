@@ -34,6 +34,7 @@ private final class ReleaseTransport:NSObject,URLSessionTaskDelegate {
         let data=try await read(release.archive,archive:true)
         let digest=SHA256.hash(data:data).map{String(format:"%02x",$0)}.joined()
         guard digest==release.digest else{throw UpdateError.invalid}
+        try ArchiveGuard.validate(data,root:"Ada Kurulumu.app")
         let manager=FileManager.default
         let dir=manager.temporaryDirectory.appendingPathComponent("AdaUpdate-"+UUID().uuidString,isDirectory:true)
         try manager.createDirectory(at:dir,withIntermediateDirectories:false,attributes:[.posixPermissions:0o700])

@@ -69,6 +69,7 @@ const exampleDevices=[{options:[{id:1,label:'iMac Hoparlörleri'},{id:2,label:'A
 function simulate(name,v){
  switch(name){
  case 'pick':notify('Örnek · '+({HEX:'#6457ED',RGB:'rgb(100, 87, 237)',HSL:'hsl(245, 81%, 64%)',CMYK:'cmyk(58%, 63%, 0%, 7%)',SwiftUI:'Color(red: 0.3922, green: 0.3412, blue: 0.9294)'})[v]);break
+ case 'skyAudio':updateExtras({...extras,ambientSound:!extras.ambientSound});break
  case 'coffee':updateExtras({...extras,awake:!extras.awake});break
  case 'hide':previewHide();break
  case 'weatherSettings':notify('Şehir seçimi · Mac uygulamasında kullanılabilir');break
@@ -93,7 +94,7 @@ moduleEvent('prefs',{theme:{},quick:['Çalışma modu','WebP’ye çevir'],hot:t
 moduleEvent('shelf',['Proje.pdf','Toplantı notları.txt'])
 document.addEventListener('dragover',e=>{e.preventDefault();if(!state.open)send('toggle');if(tab!=='shelf')select('shelf');moduleEvent('drop',e.target.closest('#airTarget')?'air':'shelf')})
 document.addEventListener('drop',e=>{e.preventDefault();if(e.target.closest('#airTarget'))moduleEvent('airStatus','Önizleme · Gönderim yapılmaz');moduleEvent('drop',false);shelf.push(...Array.from(e.dataTransfer.files,f=>f.name));renderShelf()})
-updateExtras({glass:true,mode:'Otomatik',scripts:[]})
+updateExtras({glass:true,mode:'Takt',scripts:[]})
 $('desk').insertAdjacentHTML('beforeend','<section id="positionDemo" class="page extra" hidden><div class="heading">Tercihler · Konum örneği</div><div id="testPosition"><div></div></div><div class="row"><b>Hizalama</b><div class="flex" id="alignment"></div></div><label class="row">Yatay <input id="axisX" type="range" min="7" max="93" value="50"></label><label class="row">Aşağı <input id="axisY" type="range" min="3" max="141" value="5"></label></section>')
 function movePreview(){
  const pill=$('testPosition').firstChild
@@ -119,7 +120,7 @@ async function previewHide(show=false){
 }
 
 // Local, self-contained motion sampler. No native APIs, file access or network.
-mock.open=false
+mock.open=true
 testButton.remove();demoMedia.remove()
 document.head.insertAdjacentHTML('beforeend',`<style>
 body.demo{background:radial-gradient(ellipse at 26% 130%,#ffbd84 5%,transparent 52%),radial-gradient(ellipse at 85% 85%,#e2738e,transparent 63%),linear-gradient(160deg,#161838,#67619f 55%,#e5a988);padding-top:30px}
@@ -132,7 +133,7 @@ body.demo #island{z-index:3}
 body:has(#island.open) #sampleTray{display:none}
 </style>`)
 const tray=document.createElement('div');tray.id='sampleTray';document.body.append(tray)
-tray.innerHTML='<h1>Ada 3.8</h1><section></section><small>Örnek veriler · Plak ve kaset arasında geçmek için kapağa tıkla.</small>'
+tray.innerHTML='<h1>ADA v2.0</h1><section></section><small>Örnek veriler · Plak ve kaset arasında geçmek için kapağa tıkla.</small>'
 const strip=tray.querySelector('section')
 function example(action){
  clearTimeout(demoIn);clearTimeout(demoOut);activity.clear();stopArrival();closeMedia(true);loadLyrics({})

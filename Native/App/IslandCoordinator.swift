@@ -44,6 +44,7 @@ final class IslandCoordinator: NSObject,NSWindowDelegate,NSMenuDelegate {
     private let skyPanel=WeatherPanel()
     private var weatherVisible=false
     private let skyVisibility=WeatherVisibility()
+    private let ambience=WeatherAmbience()
     private let weatherScene=DesktopWeather()
     private let panel:NSPanel
     private let contour=NotchMask()
@@ -110,6 +111,8 @@ final class IslandCoordinator: NSObject,NSWindowDelegate,NSMenuDelegate {
         let check=NSMenuItem(title:L("Güncellemeleri denetle…"),action:#selector(checkUpdates(_:)),keyEquivalent:"")
         check.target=self;menu.insertItem(check,at:menu.items.count-1)
         #endif
+        let about=NSMenuItem(title:"ADA v2.0",action:#selector(aboutADA),keyEquivalent:"")
+        about.target=self;menu.insertItem(about,at:0)
         menu.delegate=self
         status.menu=menu;item=status
         NSWorkspace.shared.notificationCenter.addObserver(self,selector:#selector(activeApp(_:)),name:NSWorkspace.didActivateApplicationNotification,object:nil)
@@ -193,6 +196,8 @@ final class IslandCoordinator: NSObject,NSWindowDelegate,NSMenuDelegate {
         weatherScene.physics=tools.physics
         let show=skyVisibility.allows(tools.desktopMode == nil ? nil:placement.display){ [weak self] in self?.update() }
         weatherVisible=show
+        ambience.update(mode:show && tools.ambientSound ? tools.desktopMode:nil,
+                        volume:tools.ambientVolume,intensity:tools.intensity)
         weatherScene.update(on:placement.display,mode:show ? tools.desktopMode:nil,wind:tools.fxMode == .live ? tools.wind:10,density:tools.intensity<0.34 ? 0:tools.intensity<0.67 ? 1:2)
     }
     private let widgets=DeskWidgets()
@@ -202,7 +207,7 @@ final class IslandCoordinator: NSObject,NSWindowDelegate,NSMenuDelegate {
         refreshWeatherScene()
         syncLoginMenu()
         post("extras",["deskClock":clock,"deskWeather":sky,"login":login.enabled,"approval":login.needsApproval,"loginError":login.error,
-                       "skyOn":tools.desktopFX,"skyPick":tools.fxMode.rawValue,"skyOptions":SkyMode.allCases.map{$0.rawValue},"skyLevel":tools.intensity<0.34 ? 0:tools.intensity<0.67 ? 1:2,"skyPaused":tools.desktopMode != nil && !weatherVisible,"skyPhysics":tools.physics && weatherVisible,"skyReady":tools.desktopMode != nil,
+                       "ambientSound":tools.ambientSound,"skyOn":tools.desktopFX,"skyPick":tools.fxMode.rawValue,"skyOptions":SkyMode.allCases.map{$0.rawValue},"skyLevel":tools.intensity<0.34 ? 0:tools.intensity<0.67 ? 1:2,"skyPaused":tools.desktopMode != nil && !weatherVisible,"skyPhysics":tools.physics && weatherVisible,"skyReady":tools.desktopMode != nil,
                        "glass":!glass.isBlack && !NSWorkspace.shared.accessibilityDisplayShouldReduceTransparency,
                        "mode":glass.mode.rawValue,"edge":glass.edge,"awake":tools.awake,"amber":tools.keepingAwake,"weather":tools.weather,"weatherCode":tools.weatherCode,
                        "daylight":tools.daylight,"wind":tools.wind,"weatherCity":tools.city,"weatherTime":tools.weatherTime,"context":store.bool(forKey:"contextTools") ? previousApp : "",
@@ -272,6 +277,10 @@ final class IslandCoordinator: NSObject,NSWindowDelegate,NSMenuDelegate {
         if body.width==198 {artworkID="";glass.tint = .clear}
         update()
     }
+    @objc private func aboutADA(){
+        NSApp.activate(ignoringOtherApps:true)
+        NSApp.orderFrontStandardAboutPanel(options:[.applicationName:"ADA",.applicationVersion:"2.0",.version:"6.0.0 · 60"])
+    }
     @objc private func quit(){NSApp.terminate(nil)}
     func windowDidResignKey(_ notification:Notification){keys.cancel()}
     @objc func settings(){
@@ -318,6 +327,7 @@ final class IslandCoordinator: NSObject,NSWindowDelegate,NSMenuDelegate {
             if #available(macOS 13,*) {post("collapse");Task { @MainActor in await Recorder.shared.begin(panel){[weak self] in self?.visibility()} }}else{post("hint",["text":L("Video kaydı macOS 13 gerektirir.")])}
         case "recorderStop":if #available(macOS 13,*) {Recorder.shared.stop()}
         case "skyWidget":skyPanel.open(tools,on:placement.display){[weak self] in self?.weatherScene.sweepAll()}
+        case "skyAudio":tools.ambientSound.toggle()
         case "skyToggle":tools.desktopFX.toggle()
         case "skyPick":if let kind=SkyMode(rawValue:value) {tools.fxMode=kind}
         case "skyLevel":if let level=Int(value),(0...2).contains(level) {tools.intensity=[0.2,0.5,0.8][level]}

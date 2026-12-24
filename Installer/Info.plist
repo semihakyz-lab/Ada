@@ -3,11 +3,11 @@
 <plist version="1.0"><dict>
 <key>CFBundleExecutable</key><string>AdaSetup</string>
 <key>CFBundleIdentifier</key><string>local.ada.setup</string>
-<key>CFBundleName</key><string>Ada Kurulumu</string>
+<key>CFBundleName</key><string>ADA v2.0 Kurulumu</string>
 <key>CFBundleIconFile</key><string>Ada.icns</string>
 <key>CFBundlePackageType</key><string>APPL</string>
-<key>CFBundleShortVersionString</key><string>4.0.4</string>
-<key>CFBundleVersion</key><string>41</string>
+<key>CFBundleShortVersionString</key><string>6.0.0</string>
+<key>CFBundleVersion</key><string>60</string>
 <key>LSMinimumSystemVersion</key><string>12.0</string>
 <key>NSHighResolutionCapable</key><true/>
 <key>NSPrincipalClass</key><string>NSApplication</string>

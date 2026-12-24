@@ -1,9 +1,12 @@
 let extras={scripts:[]}
 function updateExtras(value){
  extras=value
+ document.body.dataset.finish=value.mode||'Pitch Black'
+ $('skyAudio').setAttribute('aria-pressed',String(!!value.ambientSound))
+ if(tab==='focus'&&state.open)tick()
  for(const id of ["deskClock","deskWeather"])$(id).setAttribute("aria-pressed",String(!!value[id]))
  if(value.skyOptions)drawSkyTools(value)
- document.body.classList.toggle('glass',value.glass??!bridge)
+ document.body.classList.toggle('glass',value.mode!=='Takt'&&(value.glass??!bridge))
  document.body.style.setProperty('--glint',String(value.edge??.36))
  const finish=Array.from(all('#finishes button')).find(b=>b.dataset.metal===value.mode)
  document.body.dataset.metal=finish?value.mode:''

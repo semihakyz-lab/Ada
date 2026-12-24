@@ -243,8 +243,8 @@ Hareketi azaltmak için Sistem Ayarları > Erişilebilirlik > Ekran bölümünü
 
 KURULUM
 Ada’dan çıkıp Ada Kurulumu uygulamasını aç. Sözleşmeyi okuduktan sonra
-onaylıyorsan Kur veya Yedekle ve güncelle düğmesine bas. Son adımda Ada’yı aç.
-Mevcut uygulama aynı klasör altında Ada Yedek ile başlayan bir klasöre taşınır.
+onaylıyorsan Kur veya Güncelle düğmesine bas. Son adımda Ada’yı aç.
+Kurucu yalnızca tanınan eski Ada.app uygulamasını günceller. Yeni sürüm doğrulanınca geçici kopya kaldırılır.
 Yerel imzalı paketlerde Apple noter onayı yoktur. macOS açılışı engelleyebilir.
 Çıkışta geçici pano geçmişi kaybolur. Şifreli kayıtlar ve tercihler korunur.
 

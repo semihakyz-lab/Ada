@@ -39,4 +39,25 @@ with sync_playwright() as runner:
             assert widths==sorted(widths,reverse=key=="closing"),widths
             assert abs(min(widths)-198)<1 and abs(max(widths)-480)<1,widths
         print(shape, "centered opening and closing passed")
+    # The native mask alone must define the silhouette throughout arrival.
+    for shape in ["docked", "hardware"]:
+        frames = page.evaluate("""shape => {
+            document.body.classList.add('swiftSurface')
+            const root=$('island')
+            root.classList.remove('docked','hardware')
+            root.classList.add(shape)
+            function snapshot(){
+                const s=getComputedStyle(root)
+                return [s.borderRadius,s.clipPath,s.animationName,s.transform]
+            }
+            const idle=snapshot()
+            showArrival()
+            const arrival=snapshot()
+            dismissAudio()
+            const leaving=snapshot()
+            stopArrival()
+            return [idle,arrival,leaving]
+        }""",shape)
+        assert all(frame==["0px","none","none","none"] for frame in frames),frames
+        print(shape, "single native contour passed")
     browser.close()

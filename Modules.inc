@@ -78,7 +78,7 @@
     if([name isEqual:@"focusLease"]&&[v doubleValue]<=0){AdaCommand("focusLease","0");return;}
     if(!expanded)return;
     if([name isEqual:@"instantOCR"]&&!capturing){quickOCR=YES;[self takeShot];return;}
-    if([@[@"record",@"selection",@"skyWidget",@"skyToggle",@"skyPick",@"skyLevel",@"skySweep",@"weatherSettings",@"privacy",@"position",@"login",@"styleMode",@"focusLease",@"coffee",@"settings",@"hide",@"pair",@"script",@"pick",@"inspectHex",@"deskClock",@"deskWeather",@"lens"] containsObject:name]){
+    if([@[@"record",@"selection",@"skyWidget",@"skyToggle",@"skyAudio",@"skyPick",@"skyLevel",@"skySweep",@"weatherSettings",@"privacy",@"position",@"login",@"styleMode",@"focusLease",@"coffee",@"settings",@"hide",@"pair",@"script",@"pick",@"inspectHex",@"deskClock",@"deskWeather",@"lens"] containsObject:name]){
         AdaCommand(name.UTF8String,[[v description] UTF8String]);return;
     }
     if([name isEqual:@"style"]){[prefs setObject:v forKey:@"style"];}

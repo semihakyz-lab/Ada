@@ -158,8 +158,8 @@ extern int32_t AdaDeferQuit(void), AdaScreenAccess(void);
     NSUserDefaults *prefs=NSUserDefaults.standardUserDefaults;
     archiveQueue=[NSOperationQueue new];archiveQueue.maxConcurrentOperationCount=1;
     archiveQueue.qualityOfService=NSQualityOfServiceUtility;
-    if(![prefs boolForKey:@"terms.v4.0.1"]){
-        if(![NSProcessInfo.processInfo.arguments containsObject:@"--terms-4.0.1"]){
+    if(![prefs boolForKey:@"terms.v5.0.0"]){
+        {
             NSURL *url=[NSBundle.mainBundle URLForResource:@"Sozlesme" withExtension:@"txt"];
             NSString *terms=url?[NSString stringWithContentsOfURL:url encoding:NSUTF8StringEncoding error:nil]:nil;
             if(!terms.length){[NSApp terminate:nil];return;}
@@ -179,7 +179,7 @@ extern int32_t AdaDeferQuit(void), AdaScreenAccess(void);
             if([a runModal]!=NSAlertSecondButtonReturn){[NSApp terminate:nil];return;}
             }
         }
-        [prefs setBool:YES forKey:@"terms.v4.0.1"];
+        [prefs setBool:YES forKey:@"terms.v5.0.0"];
     }
     limit=MAX(5,MIN(50,[prefs integerForKey:@"limit"] ?: 10));
     save=[prefs boolForKey:@"save"];

@@ -46,7 +46,7 @@ Kar ve yağmur, pencere genişliği boyunca birikir ve kenarlardan dökülür. �
 
 ## Kurulum ve çember menü
 
-Ada-Kur.zip içindeki **Ada Kurulumu.app** uygulamasını aç. Sözleşme onayından sonra kurucu uygulamayı doğrular ve varsa eski sürümü yedekler. Yerel imzalı paketlerde macOS açılışı engelleyebilir.
+Ada-Kur.zip içindeki **Ada Kurulumu.app** uygulamasını aç. Sözleşme onayından sonra kurucu uygulamayı doğrular ve yalnızca tanınan eski sürümü değiştirir. Geçici kopya doğrulama başarılı olunca kaldırılır. Yerel imzalı paketlerde macOS açılışı engelleyebilir.
 
 | Kısayol | Çember |
 | --- | --- |

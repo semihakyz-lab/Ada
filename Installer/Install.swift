@@ -8,16 +8,21 @@ struct InstallError: LocalizedError {
 
 struct Destination {
     let target:URL
+    let alternate:URL
     let updating:Bool
     let files=FileManager.default
     init(home:URL, system:URL){
         let local=home.appendingPathComponent("Applications/Ada.app")
         let shared=system.appendingPathComponent("Ada.app")
         target = !FileManager.default.fileExists(atPath:local.path) && FileManager.default.fileExists(atPath:shared.path) ? shared : local
+        alternate=target==local ? shared:local
         updating=FileManager.default.fileExists(atPath:target.path)
     }
     func validate() throws {
-        if (try? files.destinationOfSymbolicLink(atPath:target.path)) != nil {throw InstallError("Hedef bir bağlantı. Kurulum durduruldu.")}
+        if files.fileExists(atPath:alternate.path) || (try? files.destinationOfSymbolicLink(atPath:alternate.path)) != nil {
+            throw InstallError("İki konumu kontrol et. Tek Ada.app bırak.\n"+target.path+"\n"+alternate.path)
+        }
+        if [target,target.deletingLastPathComponent()].contains(where:{(try? files.destinationOfSymbolicLink(atPath:$0.path)) != nil}) {throw InstallError("Hedef bir bağlantı. Kurulum durduruldu.")}
         guard files.fileExists(atPath:target.path)==updating else {throw InstallError("Hedef değişti. Kurucuyu yeniden aç.")}
         if updating {
             let info=target.appendingPathComponent("Contents/Info.plist")
@@ -35,36 +40,51 @@ struct Destination {
         return before.count==2 && after.count==2 && before[0].hasPrefix("ADA ") &&
             after[0].hasPrefix("ADA ") && !after[1].isEmpty && before[1]==after[1]
     }
-    func install(accepted:Bool, running:()->Bool, prepare:(URL)throws->Void) throws -> URL? {
+    func install(accepted:Bool, prepare:(URL)throws->Void,
+                 verify:(URL,Bool)throws->Void, stop:()throws->Void) throws {
         guard accepted else {throw InstallError("Kurulum koşulları kabul edilmedi.")}
-        let close=InstallError("Önce menü çubuğundan Ada’dan çık’ı seç. Ardından yeniden dene.")
-        if running(){throw close}
         try validate()
         let folder=target.deletingLastPathComponent()
         try files.createDirectory(at:folder,withIntermediateDirectories:true)
         let stage=folder.appendingPathComponent(".Ada-"+UUID().uuidString)
         try files.createDirectory(at:stage,withIntermediateDirectories:false,attributes:[.posixPermissions:0o700])
-        defer{try? files.removeItem(at:stage)}
+        var preserve=false
+        defer { if !preserve {try? files.removeItem(at:stage)} }
+        let incoming=stage.appendingPathComponent("Ada.app")
         try prepare(stage)
-        let source=stage.appendingPathComponent("Ada.app")
-        if running(){throw close}
+        try verify(incoming,false)
         try validate()
-        var backup:URL?
-        if updating {
-            let path=folder.appendingPathComponent("Ada Yedek "+String(UUID().uuidString.prefix(8)))
-            try files.createDirectory(at:path,withIntermediateDirectories:false,attributes:[.posixPermissions:0o700])
-            let previous=path.appendingPathComponent("Ada.app")
-            try files.moveItem(at:target,to:previous)
-            backup=previous
+        if updating {try verify(target,true)}
+        try stop()
+        try validate()
+        if updating {try verify(target,true)}
+        func swap() throws {
+            #if os(macOS)
+            guard renamex_np(incoming.path,target.path,UInt32(RENAME_SWAP))==0 else {
+                throw InstallError("Ada değiştirilemedi. Önceki sürüm korundu.")
+            }
+            #else
+            // Portable test harness for the macOS atomic exchange.
+            let tmp=stage.appendingPathComponent("swap")
+            try files.moveItem(at:target,to:tmp)
+            try files.moveItem(at:incoming,to:target)
+            try files.moveItem(at:tmp,to:incoming)
+            #endif
         }
-        do {try files.moveItem(at:source,to:target)}
-        catch {
-            if let previous=backup {
-                do {try files.moveItem(at:previous,to:target)}
-                catch {throw InstallError("Önceki sürüm şu konumda korundu\n"+previous.path)}
+        if updating {try swap()} else {try files.moveItem(at:incoming,to:target)}
+        do {
+            try verify(target,false)
+            if updating {try verify(incoming,true)}
+        } catch {
+            do {
+                if updating {try swap()} else {try files.moveItem(at:target,to:incoming)}
+            } catch {
+                preserve=true
+                throw InstallError("Geri yükleme başarısız. Kurtarma klasörü\n"+stage.path)
             }
             throw error
         }
-        return backup
+        do {try files.removeItem(at:stage)}
+        catch {throw InstallError("Ada kuruldu ancak geçici klasör temizlenemedi.\n"+stage.path)}
     }
 }

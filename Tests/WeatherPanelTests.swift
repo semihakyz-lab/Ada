@@ -2,6 +2,8 @@ import SwiftUI
 
 // Stand-in so a panel test cannot change saved preferences or start weather.
 final class QuickTools:ObservableObject {
+    @Published var ambientSound=false
+    @Published var ambientVolume=0.32
     @Published var desktopFX=true
     @Published var fxMode=SkyMode.snow
     @Published var physics=true

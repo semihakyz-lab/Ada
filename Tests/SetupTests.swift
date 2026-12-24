@@ -1,7 +1,7 @@
 import Foundation
 
 @main enum SetupTests {
-    static func main()throws{
+    static func main()throws {
         let f=FileManager.default
         let home=f.temporaryDirectory.appendingPathComponent(UUID().uuidString)
         let shared=home.appendingPathComponent("System")
@@ -16,14 +16,13 @@ import Foundation
         func fails(_ work:()throws->Void){
             do{try work();fatalError("Expected refusal")}catch{}
         }
-        fails{_=try fresh.install(accepted:false,running:{false},prepare:prepare)}
-        fails{_=try fresh.install(accepted:true,running:{true},prepare:prepare)}
-        assert(!f.fileExists(atPath:home.path))
-        let first=try fresh.install(accepted:true,running:{false},prepare:prepare)
-        assert(first==nil)
+        func valid(_ path:URL,_ old:Bool)throws {
+            guard f.fileExists(atPath:path.appendingPathComponent("Contents/Info.plist").path) else{throw InstallError("missing")}
+        }
+        fails{try fresh.install(accepted:false,prepare:prepare,verify:valid,stop:{})}
+        try fresh.install(accepted:true,prepare:prepare,verify:valid,stop:{})
         let update=Destination(home:home,system:shared)
         let termsDir=update.target.appendingPathComponent("Contents/Resources")
-        assert(!update.sameTerms("ADA 2.9\nTerms"))
         try f.createDirectory(at:termsDir,withIntermediateDirectories:true)
         try "ADA 2.8\nTerms".write(to:termsDir.appendingPathComponent("Sozlesme.txt"),atomically:true,encoding:.utf8)
         assert(update.sameTerms("ADA 2.9\nTerms"))
@@ -31,17 +30,28 @@ import Foundation
         assert(!update.sameTerms(""))
         let marker=update.target.appendingPathComponent("old")
         try Data().write(to:marker)
-        fails{_=try update.install(accepted:true,running:{false},prepare:{_ in throw InstallError("bad signature")})}
-        fails{_=try update.install(accepted:true,running:{false},prepare:{_ in})}
-        assert(f.fileExists(atPath:marker.path))
-        let backup=try update.install(accepted:true,running:{false},prepare:prepare)
-        assert(f.fileExists(atPath:backup!.appendingPathComponent("old").path))
-        assert(!f.fileExists(atPath:marker.path))
+        var stopped=false
+        fails{try update.install(accepted:true,prepare:{_ in},verify:valid,stop:{stopped=true})}
+        fails{try update.install(accepted:true,prepare:prepare,verify:{_,old in if old {throw InstallError("unknown")}},stop:{stopped=true})}
+        precondition(!stopped)
+        fails{try update.install(accepted:true,prepare:prepare,verify:valid,stop:{throw InstallError("running")})}
+        fails{try update.install(accepted:true,prepare:prepare,verify:{path,old in
+            if !old && path==update.target {throw InstallError("post-check")}
+        },stop:{stopped=true})}
+        precondition(stopped && f.fileExists(atPath:marker.path))
+        try update.install(accepted:true,prepare:prepare,verify:valid,stop:{})
+        precondition(!f.fileExists(atPath:marker.path))
+        let items=try f.contentsOfDirectory(atPath:update.target.deletingLastPathComponent().path)
+        precondition(items==["Ada.app"])
+        try f.createDirectory(at:shared,withIntermediateDirectories:true)
+        try f.copyItem(at:update.target,to:update.alternate)
+        fails{try update.validate()}
+        try f.removeItem(at:update.alternate)
         try Data().write(to:update.target.appendingPathComponent("Contents/Info.plist"))
         fails{try update.validate()}
-        try f.moveItem(at:update.target,to:shared)
+        try f.removeItem(at:update.target)
         try f.createSymbolicLink(at:update.target,withDestinationURL:shared)
         fails{try update.validate()}
-        print("Installer checks passed")
+        print("Consent, bad package, unknown identity, quit timeout, post-check rollback, cleanup, duplicate and symlink checks passed")
     }
 }

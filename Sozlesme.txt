@@ -1,10 +1,10 @@
 ADA • KULLANIM KOŞULLARI VE GİZLİLİK BİLDİRİMİ
-Sürüm 3 • Türkçe
+Sürüm 4 • Türkçe
 
 Karar senin. Kurulumu reddedersen kurucu mevcut uygulamayı ve verilerini değiştirmez. Kabul, aşağıdaki işleyişi okuduğunu ve kurulumu istediğini belirtir. Ağ, pano, kamera, takvim, Bluetooth, ekran ve otomasyon izinlerini topluca açmaz. Zorunlu olmayan özellikleri kapalı bırakarak Ada’yı kullanabilirsin.
 
 1. Kurulum ve çalışma
-Kurucu Ada’yı kullanıcı hesabındaki Uygulamalar klasörüne kopyalar. Önceden sistemin Uygulamalar klasörüne kurulduysa orayı kullanabilir. Güncellemede eski uygulama ayrı bir klasöre yedeklenir. Bu bir kullanıcı verisi yedeği değildir. Ada menü çubuğunda çalışır. Oturum açılışında başlatma isteğe bağlıdır. Gizlemek uygulamayı durdurmaz. Çıkmak için Ada’dan çık seçeneğini kullan.
+Kurucu Ada’yı kullanıcı hesabındaki Uygulamalar klasörüne kopyalar. Önceden sistemin Uygulamalar klasörüne kurulduysa orayı kullanabilir. Güncellemede doğrulanan eski uygulama kapatılır. Kurulum sırasında geçici olarak korunur ve başarıdan sonra kaldırılır. Bu bir kullanıcı verisi yedeği değildir. Ada menü çubuğunda çalışır. Oturum açılışında başlatma isteğe bağlıdır. Gizlemek uygulamayı durdurmaz. Çıkmak için Ada’dan çık seçeneğini kullan.
 
 2. Pano
 Yeni pano kaydı ilk onayına kadar kapalıdır. Etkinleştirirsen Ada çalışırken yeni metin, bağlantı, görsel, PDF, biçimlendirilmiş içerik ve dosya yollarını okur. Varsayılan havuz 10 kayıttır. Pano çemberi açıldığında son beş kayıt ekranda görünebilir. Kapalı veya kilitli panoda önizleme gösterilmez. Çember için yalnızca tanımlı kısayollar macOS ile kaydedilir. İşaretli gizli, geçici ve otomatik içerikler, tanınan parola yöneticisi türleri ve kaynakları atlanır. Kaynağı gizlenmiş veya işaretsiz bir parola ya da banka bilgisi yine de kaydedilebilir. Hassas veri kopyalamadan önce Pano’daki Aktif anahtarını kapat. Sistem panosu ve Apple Evrensel Pano ayrı çalışır. Ada geçmişini silmek sistem panosunu temizlemez.

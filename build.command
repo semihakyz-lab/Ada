@@ -14,6 +14,7 @@ esac
 python3 prepare.py
 dest="$app/Contents"
 mkdir -p "$dest"/{Resources,MacOS}
+cp -R Ambience "$dest/Resources/"
 cp Info.plist "$dest/"
 cp -R Localized/*.lproj "$dest/Resources/"
 cp Wheel.html Ada.html Ada.icns Sozlesme.txt Lucide-LICENSE.txt "$dest/Resources/"

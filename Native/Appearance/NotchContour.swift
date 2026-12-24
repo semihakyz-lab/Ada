@@ -8,8 +8,11 @@ struct NotchContour {
     init(body:CGRect,cap:CGFloat){
         let l=body.minX,r=body.maxX,b=body.height+cap
         let s=Self.shoulder
-        let radius=max(0,min(30,body.height/2,b-s))
-        let k:CGFloat=0.55228474983
+        // Grow gently from the idle contour. Short banners retain a
+        // straight side below each shoulder instead of curling into a pill.
+        let radius=max(0,min(30,18+(body.height-36)*0.20,b-s,body.width/2))
+        // Longer handles soften the curvature change at the straight edges.
+        let k:CGFloat=0.66
         points=[
             CGPoint(x:l-s,y:0),CGPoint(x:r+s,y:0),
             CGPoint(x:r+s-k*s,y:0),CGPoint(x:r,y:s-k*s),CGPoint(x:r,y:s),

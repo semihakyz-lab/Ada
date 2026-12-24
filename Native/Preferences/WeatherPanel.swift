@@ -41,6 +41,12 @@ struct SkySliders:View {
     @ObservedObject var tools:QuickTools
     var body:some View {
         VStack(alignment:.leading,spacing:10){
+            HStack {
+                Toggle(L("Doğa sesleri"),isOn:$tools.ambientSound).toggleStyle(.switch)
+                Slider(value:$tools.ambientVolume,in:0...1,step:0.01)
+                    .accessibilityLabel(L("Ses")).disabled(!tools.ambientSound)
+                Text("%\(Int((tools.ambientVolume*100).rounded()))").monospacedDigit()
+            }
             HStack {Text(L("Yoğunluk"));Spacer();Text("%\(Int(tools.intensity*100))").monospacedDigit()}
             Slider(value:$tools.intensity,in:0.01...1,step:0.01).accessibilityLabel(L("Yoğunluk"))
             HStack {

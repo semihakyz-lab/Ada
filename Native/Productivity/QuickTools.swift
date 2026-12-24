@@ -5,6 +5,12 @@ final class QuickTools: ObservableObject {
     @Published var awake = false
     @Published var result = ""
     @Published var scripts = UserDefaults.standard.stringArray(forKey:"userScripts") ?? []
+    @Published var ambientSound=UserDefaults.standard.bool(forKey:"weather.audio") {
+        didSet {UserDefaults.standard.set(ambientSound,forKey:"weather.audio");onChange()}
+    }
+    @Published var ambientVolume=UserDefaults.standard.object(forKey:"weather.volume") as? Double ?? 0.32 {
+        didSet {UserDefaults.standard.set(ambientVolume,forKey:"weather.volume");onChange()}
+    }
     @Published var desktopFX=UserDefaults.standard.bool(forKey:"desktopFX") {
         didSet {UserDefaults.standard.set(desktopFX,forKey:"desktopFX");onChange()}
     }

@@ -215,7 +215,7 @@ function changeModule(name){
 }
 let delta=0,lastWheel=0,rest=0
 $('desk').addEventListener('wheel',e=>{
- if(e.target.closest('#userScripts'))return
+ if(e.target.closest('#userScripts,#knob'))return
  if(Math.abs(e.deltaX)<Math.abs(e.deltaY)||!e.deltaX||e.ctrlKey)return
  e.preventDefault()
  const now=Date.now()

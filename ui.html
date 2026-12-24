@@ -89,7 +89,7 @@ GLASS_CSS
 </section>
 <button id="arrival" onclick="inspectAudio()" aria-live="polite"><span class="badge" data-icon="earbuds"></span><span class="arrivalTitle"><strong id="arrivalName"></strong><small>✓ Kulaklık bağlandı</small></span><span id="miniLevels"></span><span id="nearTitle">Yakındaki kutu</span><b id="nearValue"></b></button>
 <div id="desk">
-<header><div class="row brand"><span class="mark"><i></i><i></i><i></i><i></i></span>Ada</div>
+<header><div class="row brand"><span class="mark"><i></i><i></i><i></i><i></i></span>ADA v2.0</div>
 <nav><button data-tab="board" data-icon="layers">Pano</button><button data-tab="focus" data-icon="timer">Odak</button><button id="toolsNav" title="Araçlar · ⌘K" data-tab="hub" data-icon="layout-grid">Araçlar</button></nav>
 <div class="row"><button class="icon" data-tab="settings" data-icon="settings-2" title="Ayarlar"></button><button class="icon" data-icon="chevron-up" onclick="fold()" title="Küçült · Esc"></button></div></header>
 <section id="forecast" class="page extra" hidden><div class="heading"><span id="forecastTitle"></span></div><div id="forecastCard"><strong id="forecastValue"></strong><b id="condition"></b><span id="conditionsInfo"></span><button onclick="mod('weatherSettings')">Şehir seçimi</button></div></section>
@@ -104,7 +104,17 @@ QUICK_HTML
 <div id="grid"></div><div id="empty"><span></span></div>
 <footer><span id="usage"></span><span id="notice"></span><span id="keys"></span></footer></div>
 </section>
-<section id="focus" class="page" hidden><div id="presets"></div><form id="focusDuration"><div id="hours" role="spinbutton" tabindex="0" aria-label="Saat"></div> sa <div id="mins" role="spinbutton" tabindex="0" aria-label="Dakika"></div> dk <button>Uygula</button></form><div id="dial">25:00</div><button id="start" onclick="run()">Başlat</button> <button onclick="resetTimer(minutes)" data-icon="rotate-ccw">Sıfırla</button><label id="focusAwake"><input type="checkbox" id="keep" onchange="lease()">Bu turda uyanık tut</label></section>
+<section id="focus" class="page" hidden><div class="deck">
+<div class="screen">
+<div class="status"><i></i><b id="phase">Odak</b><span id="stamp"></span></div>
+<output id="digits">25:00</output>
+<div id="scale"></div><div class="legend"><span>00</span><span>15</span><span>30</span><span>45</span><span>60</span></div>
+</div>
+<div class="unit">
+<div id="ticks"></div><button id="knob" role="slider" aria-valuemin="1" aria-valuemax="60" aria-label="Dakika"><i></i></button>
+<button id="manual" onclick="editMinutes()">Süre</button>
+</div></div>
+<div id="presets"></div><form id="focusDuration"><button type="button" id="cancelEdit" onclick="editMinutes()" data-icon="x" title="Vazgeç"></button><div id="hours" role="spinbutton" tabindex="0" aria-label="Saat"></div> sa <div id="mins" role="spinbutton" tabindex="0" aria-label="Dakika"></div> dk <button>Uygula</button></form><div id="dial">25:00</div><button id="start" onclick="run()">Başlat</button> <button id="rewindFocus" onclick="resetTimer(minutes)" data-icon="rotate-ccw">Sıfırla</button><label id="focusAwake"><input type="checkbox" id="keep" onchange="lease()">Bu turda uyanık tut</label></section>
 <section id="sound" class="page" hidden><h2 id="deviceName">Kulaklık bağlı değil</h2><small id="airHint">Kulaklığını bağla ve Ada’ya Bluetooth erişimi ver.</small><div id="meters"></div><button class="primary" data-icon="refresh-cw" id="refresh" aria-label="Pil bilgisini yenile" title="Yenile" onclick="send('refreshAudio')"></button><div id="caseStatus"></div></section>
 <section id="settings" class="page" hidden>
 <div class="row"><div>Tercihler<small>Görünüm, kısayollar, konum ve gizlilik</small></div><button id="nativeSettings" onclick="mod('settings')" data-icon="settings-2">Tercihleri aç</button></div>
@@ -143,7 +153,7 @@ function select(name){
  if(name==='skyPanel'||modules.some(m=>m[0]===name))$('toolsNav').classList.add('active')
  $('erase').textContent='Tümünü sil'
  if(name==='sound')renderAudioAccess()
- if(name==='focus')alignTime()
+ if(name==='focus'){alignTime();tick()}
 
 
 }
@@ -156,7 +166,7 @@ function receive(next){
  if(next.open||next.paused||next.locked)activity.clear()
  if(next.open!==state.open){closeMedia(true);stopArrival()}
  state=next;renderPeek();renderAudioAccess();$('island').classList.toggle('open',state.open)
- if(opening){$('query').value='';filter='all';select(openForecast?'forecast':openAudio?'sound':'board');openForecast=false;openAudio=false;$('grid').scrollTop=0}
+ if(opening){$('query').value='';filter='all';select(openForecast?'forecast':openAudio?'sound':document.body.dataset.finish==='Takt'?'focus':'board');openForecast=false;openAudio=false;$('grid').scrollTop=0}
  if(!state.open && (shown.length||$('grid').childElementCount||$('query').value)){$('grid').replaceChildren();shown=[];$('query').value=''}
  if(state.open){
  const active=!state.paused&&!state.locked
@@ -282,7 +292,7 @@ $('focusDuration').onsubmit=e=>{
  e.preventDefault()
  const total=Number($('hours').value)*60+Number($('mins').value)
  if(total<1||total>1439||!Number.isInteger(total)){notify('En az 1 dakika seç');return}
- resetTimer(total)
+ resetTimer(total);$('focus').classList.remove('adjusting')
 }
 function resetTimer(n){$('hours').value=Math.floor(n/60);$('mins').value=n%60;alignTime();if(end&&bridge)mod('focusLease',0);minutes=n;left=n*60;end=0;$('presets').innerHTML=[5,15,25,45,60].map(t=>'<button class="'+(t===n?'active':'')+'" onclick="resetTimer('+t+')">'+t+' dk</button>').join(' ');tick()}
 function run(){if(end)end=0;else{if(!left)left=minutes*60;end=Date.now()+left*1000}lease();tick()}
@@ -295,7 +305,9 @@ function tick(){
  $('sampleClock').textContent=now
  $('miniTime').hidden=!end
  if(end)$('miniTime').textContent=t
+ paintDial(t)
 }
+DIAL_JS
 setTimeout(welcome,200);audioUpdate({});resetTimer(25);setInterval(()=>{if(end||new Date().getMinutes()!==lastMinute){tick();lastMinute=new Date().getMinutes()}if(sheet)renderVerse();if(chosen)updateProgress();if(meeting.at)countdown()},500);setInterval(()=>{if(state.open)all('.slot span').forEach((el,j)=>el.textContent=age(shown[j].time))},30000)
 DEMO_HERE
 send('ready')

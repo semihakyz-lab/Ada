@@ -13,20 +13,64 @@ private func run(_ path:String,_ arguments:[String])throws{
 }
 private func extract(_ stage:URL)throws{
     let zip=Bundle.main.bundleURL.appendingPathComponent("Contents/Resources/Payload.zip")
-    let digest=SHA256.hash(data:try Data(contentsOf:zip)).map{String(format:"%02x",$0)}.joined()
-    guard digest==payloadDigest else {throw InstallError("Kurulum paketi bozuk.")}
-    try run("/usr/bin/ditto",["-x","-k",zip.path,stage.path])
-    let app=stage.appendingPathComponent("Ada.app")
-    try run("/usr/bin/codesign",["--verify","--strict",app.path])
-    guard Bundle(url:app)?.bundleIdentifier=="local.ada.island",
-          try String(contentsOf:app.appendingPathComponent("Contents/Resources/Sozlesme.txt"),encoding:.utf8)==terms else {throw InstallError("Paket veya sözleşme uyuşmuyor.")}
+    let data=try Data(contentsOf:zip)
+    guard hash(data)==payloadDigest else {throw InstallError("Kurulum paketi bozuk.")}
+    try ArchiveGuard.validate(data,root:"Ada.app")
+    let verified=stage.appendingPathComponent("Payload.zip")
+    try data.write(to:verified,options:.withoutOverwriting)
+    try run("/usr/bin/ditto",["-x","-k",verified.path,stage.path])
+}
+private func hash(_ data:Data)->String {
+    SHA256.hash(data:data).map{String(format:"%02x",$0)}.joined()
+}
+private func verify(_ app:URL,_ old:Bool)throws {
+    let fail=InstallError("Ada kimliği, sürümü veya imzası doğrulanamadı.\n"+app.path)
+    let exe=app.appendingPathComponent("Contents/MacOS/Ada")
+    guard exe.resolvingSymlinksInPath().path==exe.standardizedFileURL.path else{throw fail}
+    let data=try Data(contentsOf:app.appendingPathComponent("Contents/Info.plist"))
+    guard let p=try PropertyListSerialization.propertyList(from:data,format:nil) as? [String:Any],
+          p["CFBundleIdentifier"] as? String=="local.ada.island",
+          p["CFBundleExecutable"] as? String=="Ada",
+          let v=p["CFBundleShortVersionString"] as? String,
+          let b=p["CFBundleVersion"] as? String,let build=Int(b),
+          let version=Bundle.main.object(forInfoDictionaryKey:"CFBundleShortVersionString") as? String,
+          let number=Bundle.main.object(forInfoDictionaryKey:"CFBundleVersion") as? String,
+          let current=Int(number) else{throw fail}
+    let actual=hash(try Data(contentsOf:exe))
+    if old {
+        guard build<current,v.compare(version,options:.numeric) == .orderedAscending,
+              trustedExecutables[v+"/"+b]==actual else{throw fail}
+    } else {
+        guard v==version,b==number,actual==executableDigest,
+              try String(contentsOf:app.appendingPathComponent("Contents/Resources/Sozlesme.txt"),encoding:.utf8)==terms else{throw fail}
+    }
+    try run("/usr/bin/codesign",["--verify","--strict","--all-architectures",app.path])
+}
+private func stopInstalled()throws {
+    func running()->[NSRunningApplication] {
+        NSRunningApplication.runningApplications(withBundleIdentifier:"local.ada.island")
+    }
+    try DispatchQueue.main.sync {
+        let apps=running()
+        for app in apps {
+            guard destination.updating,app.executableURL?.standardizedFileURL.path==destination.target.appendingPathComponent("Contents/MacOS/Ada").standardizedFileURL.path else {
+                throw InstallError("Diğer Ada kopyasını kapat.\n"+(app.bundleURL?.path ?? "Finder"))
+            }
+        }
+        for app in apps {_ = app.terminate()}
+    }
+    for _ in 0..<100 {
+        if running().isEmpty {return}
+        Thread.sleep(forTimeInterval:0.1)
+    }
+    throw InstallError("Ada kapanmadı. Kaydını tamamlayıp Ada’dan çık ve tekrar dene.")
 }
 final class Model:ObservableObject {
     @Published var step=0
     let unchanged=destination.sameTerms(terms)
     @Published var accepted=false
     @Published var problem=""
-    @Published var backup:URL?
+
     func start(){
         guard step==1,(accepted || unchanged),!terms.isEmpty else{return}
         problem=""; step=2
@@ -34,22 +78,20 @@ final class Model:ObservableObject {
         let rememberAcceptance=accepted
         DispatchQueue.global(qos:.userInitiated).async{
             do {
-                let previous=try destination.install(accepted:consent,running:{
-                    !NSRunningApplication.runningApplications(withBundleIdentifier:"local.ada.island").isEmpty
-                },prepare:extract)
+                try destination.install(accepted:consent,prepare:extract,verify:verify,stop:stopInstalled)
                 if rememberAcceptance {
                     // A user may finish the installer and open Ada later in Finder.
                     let folder=FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent("Library/Application Support/AdaIsland")
                     try? FileManager.default.createDirectory(at:folder,withIntermediateDirectories:true,attributes:[.posixPermissions:0o700])
                     try? terms.write(to:folder.appendingPathComponent("accepted-terms.txt"),atomically:true,encoding:.utf8)
                 }
-                DispatchQueue.main.async{self.backup=previous;self.step=3}
+                DispatchQueue.main.async{self.step=3}
             }catch{DispatchQueue.main.async{self.problem=error.localizedDescription;self.step=1}}
         }
     }
     func open(){
         let config=NSWorkspace.OpenConfiguration()
-        config.arguments=accepted ? ["--terms-4.0.1"] : []
+
         NSWorkspace.shared.openApplication(at:destination.target,configuration:config){app,error in
             DispatchQueue.main.async{
                 if app != nil {NSApp.terminate(nil)}
@@ -67,8 +109,8 @@ struct Setup:View {
             HStack(spacing:12){
                 Image(nsImage:NSApp.applicationIconImage).resizable().frame(width:52,height:52)
                 VStack(alignment:.leading,spacing:3){
-                    Text("Ada").font(.title.bold())
-                    Text("Ada Gökçeada   /   4.0").foregroundColor(.secondary)
+                    Text("ADA v2.0").font(.title.bold())
+                    Text("6.0.0   /   60").foregroundColor(.secondary)
                 }
                 Spacer()
                 ForEach(0..<4){i in Capsule().fill(i<=model.step ? mint : Color.white.opacity(0.14)).frame(width:26,height:4)}
@@ -86,7 +128,7 @@ struct Setup:View {
                     Text("Yerleşim Erişilebilirlik, Eject Giriş İzleme, OCR ve video Ekran Kaydı iznini kullanır. Bluetooth kulaklık, Kamera ayna, Takvim toplantı, Mikrofon ses ve Otomasyon medya içindir.").font(.callout).fixedSize(horizontal:false,vertical:true)
                     Text("Kurulum konumu").font(.headline)
                     Text(destination.target.path).foregroundColor(.secondary).textSelection(.enabled)
-                    if destination.updating {Text("Eski sürüm aynı klasöre yedeklenecek. Ada’dan çıkınca yalnızca bellekte tutulan pano geçmişi silinir.").fixedSize(horizontal:false,vertical:true)}
+                    if destination.updating {Text("Ada kapanacak. Bellekteki pano geçmişi silinir. Doğrulama sonrası eski uygulama kaldırılır.").fixedSize(horizontal:false,vertical:true)}
                 } else if model.step==1 {
                     Text("Koşullar ve gizlilik").font(.title2.bold())
                     ScrollView{Text(terms.isEmpty ? "Sözleşme bulunamadı.":terms).textSelection(.enabled).lineSpacing(4).frame(maxWidth:.infinity,alignment:.leading).padding(13)}
@@ -105,9 +147,6 @@ struct Setup:View {
                     Image(systemName:"checkmark.circle.fill").font(.system(size:54)).foregroundColor(mint)
                     Text("Ada hazır").font(.largeTitle.bold())
                     Text("Ada’yı açınca isteğe bağlı izinleri kurulu uygulamanın kendisinde ayarlayabilirsin. Daha sonra Tercihler → Gizlilik → İzin kurulumunu aç yolunu kullan.")
-                    if let backup=model.backup {
-                        Button("Önceki sürümü Finder’da göster"){NSWorkspace.shared.activateFileViewerSelecting([backup])}
-                    }
                 }
             }.transition(.opacity)
             Spacer(minLength:0)
@@ -118,7 +157,7 @@ struct Setup:View {
                 Spacer()
                 if model.step==1 {Button("Geri"){model.step=0;model.problem=""}}
                 if model.step != 2 {
-                    Button(model.step==0 ? "Devam et":model.step==3 ? "Ada’yı aç":destination.updating ? "Yedekle ve güncelle":"Kur"){
+                    Button(model.step==0 ? "Devam et":model.step==3 ? "Ada’yı aç":destination.updating ? "Güncelle":"Kur"){
                         switch model.step {case 0:model.step=1;case 1:model.start();case 3:model.open();default:break}
                     }.buttonStyle(.borderedProminent).keyboardShortcut(.defaultAction)
                      .disabled(model.step==1 && ((!model.accepted && !model.unchanged) || terms.isEmpty))
@@ -142,7 +181,7 @@ struct Setup:View {
     func applicationDidFinishLaunching(_ n:Notification){
         window=NSWindow(contentRect:NSRect(x:0,y:0,width:578,height:508),styleMask:[.titled,.closable,.miniaturizable],backing:.buffered,defer:false)
         window.appearance=NSAppearance(named:.darkAqua)
-        window.title="Ada Kurulumu"
+        window.title="ADA v2.0 Kurulumu"
         window.titlebarAppearsTransparent=true
         window.backgroundColor=NSColor(calibratedRed:0.07,green:0.15,blue:0.15,alpha:1)
         window.delegate=self;window.isReleasedWhenClosed=false
