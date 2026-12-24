@@ -6,6 +6,8 @@ with sync_playwright() as runner:
     browser = runner.chromium.launch(executable_path=os.environ.get("CHROMIUM", "/usr/bin/chromium"))
     page = browser.new_page(viewport={"width": 960, "height": 540})
     page.set_content(Path("../Ada-Onizleme.html").read_text())
+    page.evaluate("if(state.open)send('toggle')")
+    page.wait_for_timeout(500)
     for shape in ["pill", "notch"]:
         result = page.evaluate("""shape => {
             stopArrival()
