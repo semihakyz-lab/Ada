@@ -1,0 +1,22 @@
+name: ADA v2.0
+on:
+  push:
+    branches: [distribution/6.0.0]
+permissions:
+  contents: write
+jobs:
+  upload:
+    if: github.repository == 'semihakyz-lab/Ada'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify archive and attach to draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          sha256sum --check SHA256SUMS.txt
+          test "$(gh api repos/semihakyz-lab/Ada/releases/496060211 --jq '.draft')" = true
+          gh release upload v6.0.0 ADA-v2.0.dmg Ada-Kur.zip SHA256SUMS.txt --repo semihakyz-lab/Ada
